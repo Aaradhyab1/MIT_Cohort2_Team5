@@ -92,13 +92,20 @@ final class PictureChoiceViewModel {
         "Question \(roundIndex + 1) of \(max(items.count, 1))"
     }
 
+    /// Before the sound plays the title invites the child to listen; once it has played
+    /// it asks the question ("Which instrument did you hear?").
     var title: String {
-        currentItem?.prompt ?? "Which one did you hear?"
+        switch phase {
+        case .ready, .playing(replay: false):
+            return "Tap play to hear the \(scene.noun)"
+        default:
+            return currentItem?.prompt ?? "Which \(scene.noun) did you hear?"
+        }
     }
 
     var helper: String {
         switch phase {
-        case .ready: return "Tap play to hear the sound."
+        case .ready: return "Listen carefully, then pick the one you heard."
         case .playing: return "Listening…"
         case .choosing: return "Tap the \(scene.noun) you heard."
         case .wrong: return "Not quite — try again!"
