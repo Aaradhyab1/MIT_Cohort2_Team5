@@ -16,6 +16,18 @@ struct WordsPracticeView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .echoExerciseBackground()
             .exerciseChrome(showsBack: !isFinished, onBack: vm.didTapBack)
+            .toolbar {
+                // "Word 1" in the navigation bar, on the same line as the back chevron.
+                if !isFinished {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Text(vm.positionText)
+                            .echoFont(.body, .bold)
+                            .foregroundStyle(EchoColor.textPrimary)
+                            .fixedSize()
+                    }
+                    .sharedBackgroundVisibility(.hidden)   // plain text, no glass bubble (iOS 26)
+                }
+            }
             .task { await vm.onAppear() }
             .onDisappear { vm.stopAll() }
     }
@@ -29,11 +41,6 @@ struct WordsPracticeView: View {
 
     private var practiceView: some View {
         VStack(spacing: EchoSpacing.l) {
-            Text(vm.positionText)
-                .echoFont(.supporting)
-                .foregroundStyle(EchoColor.speakingBody)
-                .frame(maxWidth: .infinity, alignment: .trailing)
-
             SpeakingHeader(title: vm.word, subtitle: vm.instruction)
             SpeakingAvatar(imageName: "img_mia_calling", size: 200)
             middle
@@ -62,12 +69,14 @@ struct WordsPracticeView: View {
         case .notUnderstood:
             RecordingReplayRow(duration: vm.recordingDuration, isPlaying: vm.isPlayingRecording,
                                action: vm.didTapPlayRecording)
+                .frame(maxWidth: 220)   // compact pill, not full width
         case .recording:
             SpeakingControlButton(control: .stop, action: vm.didTapStop)
             RecordingWaveform()
         case .result(.correct):
             RecordingReplayRow(duration: vm.recordingDuration, isPlaying: vm.isPlayingRecording,
                                action: vm.didTapPlayRecording)
+                .frame(maxWidth: 220)   // compact pill, not full width
             heardLabel
         case .result:
             SpeakingReplayButton(label: "Retry", action: vm.didTapTryAgain)

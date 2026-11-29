@@ -86,7 +86,6 @@ struct VowelPracticeViewModelTests {
 
     @Test func theWrongSoundKeepsThePlaneInPlace() async {
         let (vm, _) = makeViewModel(vowelMatches: false)
-        vm.didTapStart()
         await say(into: vm)
         #expect(vm.goodTries == 0)
         #expect(vm.pathProgress == 0)
@@ -95,7 +94,6 @@ struct VowelPracticeViewModelTests {
 
     @Test func theRightSoundMovesThePlane() async {
         let (vm, _) = makeViewModel(vowelMatches: true)
-        vm.didTapStart()
         await say(into: vm)
         #expect(vm.goodTries == 1)
         #expect(vm.phase == .ready)

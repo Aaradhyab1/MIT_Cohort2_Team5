@@ -124,9 +124,9 @@ struct ExerciseInstructions {
 
     /// Vowel sounds: the sound-friend game, the only one with stars.
     private static let soundFriendSteps = makeSteps([
-        ("Listen", "Hear how your sound friend says its sound."),
-        ("Say it 3 times", "Tap the microphone and say the sound. Each good try moves your friend along."),
-        ("Help your friend get home", "Collect a star each time, until your friend reaches its goal.")
+        ("Meet a sound friend", "Tap play to hear the sound your friend makes, like “aaa” for Plane."),
+        ("Say it 3 times", "Tap the microphone and copy the sound. Each good try moves your friend one step closer to home."),
+        ("Collect stars", "Every good try lights up a star. Bring all 3 friends home to finish.")
     ])
 
     // MARK: - Helpers

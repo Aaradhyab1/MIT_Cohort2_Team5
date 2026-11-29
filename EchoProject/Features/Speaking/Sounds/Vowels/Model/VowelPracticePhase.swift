@@ -2,8 +2,6 @@ import Foundation
 
 /// Every state of the Vowel sounds practice (Figma: speech_temp › 14 · Speech — Sounds flow v2).
 enum VowelPracticePhase: Equatable {
-    /// "How it works".
-    case intro
     /// "Meet Plane", play button.
     case meet
     /// Echo is saying the sound.
