@@ -18,6 +18,13 @@ struct ComprehensionTests {
         )
     }
 
+    /// Plays the story to the end and taps the button under it.
+    private func finishStory(_ vm: StoryPlayerViewModel, _ narrator: MockStoryNarrationService) {
+        vm.didTapPlay()
+        narrator.send(.finished)
+        vm.didTapNext()
+    }
+
     /// A story on its first page, with the narrator the test controls.
     private func makeStoryPage() -> (StoryPlayerViewModel, MockStoryNarrationService) {
         let narrator = MockStoryNarrationService(simulatesPlayback: false)
@@ -56,9 +63,10 @@ struct ComprehensionTests {
 
     @Test func questionsComeInOrderAndEndOnStoryComplete() {
         let router = AppRouter(isOnboardingComplete: true)
-        let vm = makeStory(router: router)
+        let narrator = MockStoryNarrationService(simulatesPlayback: false)
+        let vm = makeStory(router: router, narrator: narrator)
 
-        vm.didTapStartQuestions()
+        finishStory(vm, narrator)
         #expect(vm.state == .ordering)
         #expect(vm.questionLabel == "Question 1 of 2")
 
@@ -74,16 +82,17 @@ struct ComprehensionTests {
     @Test func retriesStillEndOnGreatJobWhenEveryQuestionIsSolved() {
         let content = InMemoryContentRepository()
         let progress = InMemoryProgressRepository(content: content, sessions: [], progress: [])
+        let narrator = MockStoryNarrationService(simulatesPlayback: false)
         let vm = StoryPlayerViewModel(
             exerciseId: storyId,
             content: content,
-            narrator: MockStoryNarrationService(simulatesPlayback: false),
+            narrator: narrator,
             progress: progress,
             router: AppRouter(isOnboardingComplete: true)
         )
 
         // Both questions are solved, but neither on the first try.
-        vm.didTapStartQuestions()
+        finishStory(vm, narrator)
         vm.ordering?.didTapContinue()
         vm.matching?.didTapContinue()
 
@@ -204,15 +213,17 @@ struct ComprehensionTests {
         #expect(vm.playback == .ready)
     }
 
-    @Test func nextStopsTheStoryAndMovesOn() {
+    @Test func nextStopsTheStoryAndOpensTheFirstQuestion() {
         let (vm, narrator) = makeStoryPage()
         vm.didTapPlay()
         narrator.send(.finished)
+        #expect(vm.nextButtonTitle == "Answer the questions")
 
         vm.didTapNext()
 
+        // No "Great!" screen in between: the first question opens straight away.
         #expect(narrator.calls.last == .stop)
-        #expect(vm.state == .storyFinished)
+        #expect(vm.state == .ordering)
     }
 
     @Test func storyIsSplitIntoSentencesWithTheirPositions() {

@@ -8,7 +8,6 @@ final class StoryPlayerViewModel {
     enum State: Equatable {
         case loading
         case listening(pageIndex: Int)
-        case storyFinished
         case ordering
         case matching
         case complete(allCorrectFirstTime: Bool)
@@ -156,7 +155,21 @@ final class StoryPlayerViewModel {
         guard case .listening(let index) = state, canGoNext else { return }
         narrator.stop()
         resetPlayback()
-        state = index + 1 < pages.count ? .listening(pageIndex: index + 1) : .storyFinished
+        if index + 1 < pages.count {
+            state = .listening(pageIndex: index + 1)
+        } else {
+            // The story is over: go straight to the first question.
+            startQuestions()
+        }
+    }
+
+    /// Title of the button under the story: "Next" between pages,
+    /// "Answer the questions" on the last page.
+    var nextButtonTitle: String {
+        guard case .listening(let index) = state, index + 1 < pages.count else {
+            return "Answer the questions"
+        }
+        return "Next"
     }
 
     /// Called when the story page goes away (back button, or moving on).
@@ -171,7 +184,7 @@ final class StoryPlayerViewModel {
         errorMessage = nil
     }
 
-    func didTapStartQuestions() {
+    private func startQuestions() {
         if ordering != nil {
             state = .ordering
         } else if matching != nil {
@@ -249,7 +262,11 @@ final class StoryPlayerViewModel {
         }
 
         // Before you start already explains the story, so it opens on the first page.
-        state = pages.isEmpty ? .storyFinished : .listening(pageIndex: 0)
+        if pages.isEmpty {
+            startQuestions()
+        } else {
+            state = .listening(pageIndex: 0)
+        }
     }
 
     private func questionDone(correct: Bool, next: State?) {
