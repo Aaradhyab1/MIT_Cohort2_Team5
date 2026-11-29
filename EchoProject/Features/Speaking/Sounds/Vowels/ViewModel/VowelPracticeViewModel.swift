@@ -23,16 +23,11 @@ final class VowelPracticeViewModel {
     /// One try stops recording on its own after this long.
     static let maxRecordingSeconds = 3
 
-    let introSteps: [IntroStep] = [
-        IntroStep(id: 0, icon: .image("icon_vowel_listen"), title: "Listen"),
-        IntroStep(id: 1, icon: .image("icon_vowel_mic"), title: "Say it 3 times"),
-        IntroStep(id: 2, icon: .image("img_vowel_plane_travel"), title: "Help your friend get home"),
-        IntroStep(id: 3, icon: .image("icon_vowel_stars"), title: "Collect a star each time"),
-    ]
-
     let friends: [SoundFriend]
 
-    private(set) var phase: VowelPracticePhase = .intro
+    /// Starts on "Meet Plane": the how-to-play steps are on the shared Before you start
+    /// screen, so there is no second instructions screen here.
+    private(set) var phase: VowelPracticePhase = .meet
     private(set) var friendIndex = 0
     /// Good tries for the current friend (0 ... 3).
     private(set) var goodTries = 0
@@ -93,7 +88,6 @@ final class VowelPracticeViewModel {
 
     var title: String {
         switch phase {
-        case .intro: "How it works"
         case .meet, .playing: "Meet \(friend.name)"
         case .ready, .listening: readyTitle
         case .tryAgain: "So close!"
@@ -105,7 +99,6 @@ final class VowelPracticeViewModel {
 
     var subtitle: String {
         switch phase {
-        case .intro: "One sound friend for each sound."
         case .meet, .playing: "\(friend.name) says “\(friend.vowel)”."
         case .ready: readySubtitle
         case .listening: "Listening…"
@@ -142,10 +135,6 @@ final class VowelPracticeViewModel {
     var nextButtonTitle: String { isLastFriend ? "Finish" : "Next sound" }
 
     // MARK: - Intro and meet
-
-    func didTapStart() {
-        phase = .meet
-    }
 
     func didTapPlay() {
         task?.cancel()

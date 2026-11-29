@@ -38,7 +38,7 @@ struct VowelPracticeView: View {
 
     @ViewBuilder
     private var positionLabel: some View {
-        let showsPosition = ![.intro, .finished].contains(vm.phase)
+        let showsPosition = vm.phase != .finished
         Text(vm.positionText)
             .echoFont(.supporting)
             .foregroundStyle(EchoColor.speakingBody)
@@ -63,15 +63,6 @@ struct VowelPracticeView: View {
     @ViewBuilder
     private var artwork: some View {
         switch vm.phase {
-        case .intro:
-            VStack(spacing: EchoSpacing.m) {
-                ForEach(vm.introSteps) { step in
-                    VowelIntroRow(step: step)
-                }
-            }
-            .padding(.top, EchoSpacing.xl)
-            .frame(maxHeight: .infinity, alignment: .top)
-
         case .meet, .playing, .micDenied:
             VStack(spacing: EchoSpacing.l) {
                 EchoAssetImage(name: vm.friend.meetImage)
@@ -127,9 +118,6 @@ struct VowelPracticeView: View {
     @ViewBuilder
     private var controls: some View {
         switch vm.phase {
-        case .intro:
-            Button("Let’s start", action: vm.didTapStart)
-                .buttonStyle(.echoPrimary)
         case .meet:
             SpeakingControlButton(control: .play, action: vm.didTapPlay)
         case .playing:
