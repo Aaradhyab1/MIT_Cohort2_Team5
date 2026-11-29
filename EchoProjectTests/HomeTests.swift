@@ -33,7 +33,8 @@ struct ListeningHomeViewModelTests {
     @Test func todaysPracticeIsTheFirstUnfinishedExercise() {
         let vm = makeViewModel()
 
-        #expect(vm.todaysPractice?.exerciseId == "identification.animals")
+        // Nothing is started yet, so it's the first exercise of the level.
+        #expect(vm.todaysPractice?.exerciseId == "identification.instruments")
         #expect(vm.todaysPractice?.badgeText == "You're at Level 3")
         #expect(vm.todaysPractice?.countText == "10 sounds")
     }

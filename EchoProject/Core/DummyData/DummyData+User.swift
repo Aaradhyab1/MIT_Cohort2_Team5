@@ -39,9 +39,9 @@ extension DummyData {
         ),
         QuickCheckQuestion(
             id: "qc-6",
-            text: "Can your child identify the picture for each Ling sound?",
+            text: "Can your child identify each Ling sound just by hearing it?",
             levelOrder: 3,
-            choices: ["M", "AH", "OO", "E", "SH", "S"]
+            hint: "Without seeing your mouth: m, ah, oo, ee, sh, s"
         ),
         QuickCheckQuestion(
             id: "qc-7",
@@ -83,6 +83,7 @@ extension DummyData {
     }
 
     /// Starting values for the "3/10" counters on exercise cards.
-    /// Empty: a new child starts every exercise at 0, and counters fill as they play.
+    /// Empty: every exercise starts at 0, so the demo looks like a first-time user.
+    /// Add `ExerciseProgress(...)` entries here to show progress again.
     static let exerciseProgress: [ExerciseProgress] = []
 }

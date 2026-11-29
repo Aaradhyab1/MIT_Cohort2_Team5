@@ -41,7 +41,7 @@ extension DummyData {
             track: .listening,
             order: 3,
             title: "Identification",
-            subtitle: "Name the sound you hear",                    // TODO(copy)
+            subtitle: "Identify the sound you hear",                    // TODO(copy)
             illustration: "level_identification",
             exerciseIds: [
                 "identification.animals",
