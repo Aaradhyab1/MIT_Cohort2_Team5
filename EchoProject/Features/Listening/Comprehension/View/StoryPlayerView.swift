@@ -68,9 +68,12 @@ private struct StoryPageView: View {
     let vm: StoryPlayerViewModel
 
     var body: some View {
-        // The whole illustration is always visible: it is scaled to fit (never stretched)
-        // inside its own rounded corners, between the navigation bar and the audio bar.
-        // A soft, blurred copy fills the rest of the screen, so pages of any shape look the same.
+        // Full-screen story picture (Figma "Story player"): the illustration spans the full
+        // width from the very top of the screen, behind the back button, keeping its shape
+        // (never stretched, nothing cut off at the sides). Below it, a soft blurred copy of the
+        // same picture fills the rest of the screen, and the picture's bottom edge fades into it,
+        // so every story covers the whole screen whatever its proportions.
+        // The audio player sits on top, at the same place on every story.
         Color.clear
             .background {
                 if let page = vm.currentPage {
@@ -78,21 +81,25 @@ private struct StoryPageView: View {
                         .resizable()
                         .scaledToFill()
                         .blur(radius: 24)
-                        .overlay(Color.white.opacity(0.25))
                         .clipped()
                         .ignoresSafeArea()
                         .accessibilityHidden(true)
                 }
             }
-            .overlay {
+            .overlay(alignment: .top) {
                 if let page = vm.currentPage {
                     Image(page.image)
                         .resizable()
                         .scaledToFit()
-                        .clipShape(.rect(cornerRadius: EchoRadius.hero, style: .continuous))
-                        .shadow(color: .black.opacity(0.12), radius: 12, y: 6)
-                        .padding(.horizontal, EchoSpacing.screenHorizontal)
-                        .padding(.vertical, EchoSpacing.m)
+                        .mask {
+                            LinearGradient(
+                                stops: [.init(color: .black, location: 0.88), .init(color: .clear, location: 1)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        }
+                        .frame(maxWidth: .infinity)
+                        .ignoresSafeArea(edges: .top)
                         .accessibilityLabel(page.text)
                 }
             }
