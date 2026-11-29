@@ -49,8 +49,6 @@ struct StoryPlayerView: View {
                 .foregroundStyle(EchoColor.textSecondary)
         case .listening:
             StoryPageView(vm: vm)
-        case .storyFinished:
-            StoryFinishedView(onContinue: vm.didTapStartQuestions)
         case .ordering:
             if let ordering = vm.ordering {
                 OrderingQuestionView(vm: ordering)
@@ -102,7 +100,7 @@ private struct StoryPageView: View {
             VStack(spacing: EchoSpacing.l) {
                 StoryAudioBar(vm: vm)
                     .padding(.horizontal, 26)
-                ComprehensionBottomButton(title: "Next", action: vm.didTapNext)
+                ComprehensionBottomButton(title: vm.nextButtonTitle, action: vm.didTapNext)
                     .opacity(vm.canGoNext ? 1 : 0)
                     .disabled(!vm.canGoNext)
                     .accessibilityHidden(!vm.canGoNext)
@@ -171,35 +169,6 @@ private struct StoryAudioBar: View {
         .background(ComprehensionColor.frostedCard, in: Capsule())
         .overlay(Capsule().stroke(Color.white.opacity(0.6), lineWidth: 1))
         .echoShadow(ComprehensionColor.frostedCardShadow)
-    }
-}
-
-private struct StoryFinishedView: View {
-    let onContinue: () -> Void
-
-    var body: some View {
-        VStack(spacing: 11) {
-            Text("Great!")
-                .echoFont(.title, .bold)
-                .foregroundStyle(EchoColor.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-            Text("You've finished the story.\nNow let's answer some questions.")
-                .echoFont(.body)
-                .foregroundStyle(EchoColor.textSecondary)
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: 280)
-            Image("img_pip_cheer")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 296, height: 226)
-                .accessibilityHidden(true)
-            Spacer(minLength: 0)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 130)
-        .safeAreaInset(edge: .bottom) {
-            ComprehensionBottomButton(title: "Let's go", action: onContinue)
-        }
     }
 }
 
