@@ -1,6 +1,7 @@
 import SwiftUI
 
-/// The solid white card used for charts and lists.
+/// The card used for charts and lists. Same translucent `echoCard()` surface as the
+/// Listening and Speaking home tiles, so every tab looks alike.
 struct ProgressPlainCard<Content: View>: View {
     var padding: CGFloat = 16
     @ViewBuilder let content: Content
@@ -9,7 +10,6 @@ struct ProgressPlainCard<Content: View>: View {
         content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ProgressPalette.card, in: .rect(cornerRadius: 20))
-            .shadow(color: ProgressPalette.cardShadow, radius: 8, y: 4)
+            .echoCard()
     }
 }
