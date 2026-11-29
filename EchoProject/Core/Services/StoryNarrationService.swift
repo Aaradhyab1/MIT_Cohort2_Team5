@@ -36,10 +36,11 @@ enum NarrationSpeed: String, CaseIterable, Identifiable {
     }
 
     /// `AVSpeechUtterance.rate`, where 0.5 is the system default.
+    /// Normal is the app's standard voice pace (`EchoVoice`), the same as in Words.
     var rate: Float {
         switch self {
-        case .slow: 0.36
-        case .normal: 0.42
+        case .slow: EchoVoice.slowRate
+        case .normal: EchoVoice.normalRate
         case .fast: 0.48
         }
     }
@@ -62,14 +63,19 @@ protocol StoryNarrationService: AnyObject {
     func pause()
     func resume()
     func stop()
+    /// How long reading `text` really takes with the app's voice, in seconds, including
+    /// the pause after each sentence. `nil` when it can't be measured (previews, tests).
+    func measuredDuration(of text: String, speed: NarrationSpeed) async -> TimeInterval?
 }
 
 extension StoryNarrationService {
-    /// Length shown on the audio bar, in seconds, including the short pause after each sentence.
+    /// Rough length from the word count, used until the real length has been measured.
     func estimatedDuration(of text: String, speed: NarrationSpeed) -> TimeInterval {
-        let words = text.split { $0.isWhitespace }.count
-        let sentences = StoryText.sentences(in: text).count
-        return Double(words) / speed.wordsPerMinute * 60 + Double(sentences) * StoryText.pauseAfterSentence
+        StoryText.estimatedDuration(of: text, speed: speed)
+    }
+
+    func measuredDuration(of text: String, speed: NarrationSpeed) async -> TimeInterval? {
+        nil
     }
 }
 
@@ -83,6 +89,12 @@ struct StorySentence: Equatable {
 enum StoryText {
     /// Seconds of silence after each sentence, so young listeners can follow along.
     static let pauseAfterSentence: TimeInterval = 0.35
+
+    /// Rough reading time in seconds from the word count, plus the pause after each sentence.
+    static func estimatedDuration(of text: String, speed: NarrationSpeed = .normal) -> TimeInterval {
+        let words = text.split { $0.isWhitespace }.count
+        return Double(words) / speed.wordsPerMinute * 60 + Double(sentences(in: text).count) * pauseAfterSentence
+    }
 
     static func sentences(in text: String) -> [StorySentence] {
         var result: [StorySentence] = []

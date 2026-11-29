@@ -110,8 +110,6 @@ struct WordsPracticeView: View {
             case .result(.correct):
                 Button(vm.isLastItem ? "Finish" : "Next word", action: vm.didTapNext)
                     .buttonStyle(.echoPrimary)
-                Button("Hear pronunciation", action: vm.didTapHearPronunciation)
-                    .buttonStyle(.speakingSecondary)
             case .result:
                 Button("Continue", action: vm.didTapNext)
                     .buttonStyle(.echoPrimary)
@@ -134,6 +132,10 @@ struct WordsPracticeView: View {
                 EmptyView()
             }
         }
+        // Room for two buttons is always kept, with the main button at the top. So
+        // "Hear pronunciation" (shown only after a wrong answer) appears in space that is
+        // already there: the main button and everything above it never move.
+        .frame(minHeight: EchoSize.buttonHeight * 2 + EchoSpacing.buttonStack, alignment: .top)
         .padding(.horizontal, 40)
     }
 }
