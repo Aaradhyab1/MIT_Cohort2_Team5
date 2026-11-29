@@ -13,6 +13,8 @@ struct AccuracyChartCard: View {
 
     private let tint = ProgressPalette.blue
     private let floor = 0.6
+    /// Top of the y scale, a little above 100%, so the latest-day callout has room.
+    private let headroom = 1.12
 
     var body: some View {
         ProgressPlainCard {
@@ -78,7 +80,9 @@ struct AccuracyChartCard: View {
                             .strokeBorder(isLatest ? .white : tint, lineWidth: isLatest ? 3 : 2.5)
                             .frame(width: isLatest ? 14 : 9, height: isLatest ? 14 : 9)
                     }
-                    .annotation(position: .top, spacing: 6) {
+                    // Keep the callout inside the chart so it never runs into the axis labels.
+                    .annotation(position: .top, spacing: 6,
+                                overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
                         if day.id == latestDayId, let accuracy = day.value {
                             Text(accuracy, format: .percent.precision(.fractionLength(0)))
                                 .font(.footnote.weight(.semibold))
@@ -94,7 +98,8 @@ struct AccuracyChartCard: View {
             }
         }
         .chartXScale(domain: -0.5...(Double(days.count) - 0.5))
-        .chartYScale(domain: floor...1.0)
+        // Headroom above 100% so a high latest value leaves room for its callout.
+        .chartYScale(domain: floor...headroom)
         .chartXAxis {
             AxisMarks(values: days.map { Double($0.id) }) { value in
                 if let position = value.as(Double.self), let day = days.first(where: { Double($0.id) == position }) {
