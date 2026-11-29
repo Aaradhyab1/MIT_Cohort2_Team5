@@ -36,7 +36,7 @@ struct ListeningHomeView: View {
 
                 if !vm.reviewCards.isEmpty {
                     VStack(spacing: EchoSpacing.m) {
-                        EchoSectionHeader(title: "Practise what you've learned", subtitle: vm.reviewSubtitle)
+                        EchoSectionHeader(title: vm.reviewTitle, subtitle: vm.reviewSubtitle)
                             .padding(.horizontal, EchoSpacing.screenHorizontal)
                         ReviewCarousel(groups: vm.reviewCards, onSelect: vm.didTapGroup)
                     }

@@ -50,7 +50,7 @@ struct ListeningHomeViewModelTests {
     @Test func reviewShowsGamesFromEarlierLevels() {
         let vm = makeViewModel()
 
-        #expect(vm.reviewSubtitle == "Replay games from Levels 1 and 2.")
+        #expect(vm.reviewTitle == "Exercises from Levels 1 and 2")
         #expect(vm.reviewCards.allSatisfy { $0.levelNumber < 3 })
         #expect(vm.reviewCards.first?.title == "Story Hide & Seek")
     }
