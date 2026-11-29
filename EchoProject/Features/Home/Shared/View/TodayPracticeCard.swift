@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The big card at the top of Home: level badge, the character on the grass,
-/// the exercise name and line, time and count pills, and Start.
+/// the exercise name and line, time and count pills, and Start exercise.
 /// Figma: "Hero (single image)" in Home · Listening and Home · Speaking.
 struct TodayPracticeCard<Art: View>: View {
     let practice: TodaysPractice
@@ -28,7 +28,7 @@ struct TodayPracticeCard<Art: View>: View {
             }
             .padding(.top, EchoSpacing.xs)
 
-            Button("Start", action: onStart)
+            Button("Start exercise", action: onStart)
                 .buttonStyle(.echoPrimary)
                 .frame(maxWidth: 264)
                 .padding(.top, EchoSpacing.xs)
