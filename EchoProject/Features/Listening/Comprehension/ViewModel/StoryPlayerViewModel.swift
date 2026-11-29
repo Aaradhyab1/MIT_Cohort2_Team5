@@ -40,6 +40,10 @@ final class StoryPlayerViewModel {
     private(set) var hasHeardPage = false
     private(set) var errorMessage: String?
     private var isDraggingSlider = false
+    /// The story's real length with the app's voice, once measured. Until then the bar
+    /// shows an estimate from the word count.
+    private var measuredDuration: TimeInterval?
+    private var measuring: Task<Void, Never>?
 
     private let content: any ContentRepository
     private let narrator: any StoryNarrationService
@@ -127,6 +131,7 @@ final class StoryPlayerViewModel {
     func didSelectSpeed(_ newSpeed: NarrationSpeed) {
         guard newSpeed != speed else { return }
         speed = newSpeed
+        measureCurrentPage()
         guard let page = currentPage else { return }
         switch playback {
         case .playing:
@@ -157,6 +162,7 @@ final class StoryPlayerViewModel {
         resetPlayback()
         if index + 1 < pages.count {
             state = .listening(pageIndex: index + 1)
+            measureCurrentPage()
         } else {
             // The story is over: go straight to the first question.
             startQuestions()
@@ -198,7 +204,21 @@ final class StoryPlayerViewModel {
 
     private var storyDuration: TimeInterval {
         guard let page = currentPage else { return 0 }
-        return narrator.estimatedDuration(of: page.text, speed: speed)
+        return measuredDuration ?? narrator.estimatedDuration(of: page.text, speed: speed)
+    }
+
+    /// Measures how long the current page really takes to read, for the audio bar.
+    private func measureCurrentPage() {
+        measuring?.cancel()
+        measuredDuration = nil
+        guard let page = currentPage else { return }
+        let text = page.text
+        let speed = speed
+        measuring = Task { [weak self, narrator] in
+            let seconds = await narrator.measuredDuration(of: text, speed: speed)
+            guard !Task.isCancelled, let self, self.currentPage?.text == text, self.speed == speed else { return }
+            self.measuredDuration = seconds
+        }
     }
 
     private static func timeText(_ seconds: TimeInterval) -> String {
@@ -266,6 +286,7 @@ final class StoryPlayerViewModel {
             startQuestions()
         } else {
             state = .listening(pageIndex: 0)
+            measureCurrentPage()
         }
     }
 

@@ -30,7 +30,7 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
 
     func speak(_ text: String, slowly: Bool) async {
         let utterance = AVSpeechUtterance(string: text)
-        utterance.rate = slowly ? 0.3 : 0.42     // 0.5 is normal speed; children need it slower
+        EchoVoice.apply(to: utterance, rate: slowly ? EchoVoice.slowRate : EchoVoice.normalRate)
         await say(utterance)
     }
 
@@ -39,15 +39,14 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
         let ipaKey = NSAttributedString.Key(rawValue: AVSpeechSynthesisIPANotationAttribute)
         let sound = NSAttributedString(string: text, attributes: [ipaKey: ipa])
         let utterance = AVSpeechUtterance(attributedString: sound)
-        utterance.rate = 0.3
+        EchoVoice.apply(to: utterance, rate: EchoVoice.slowRate)
         await say(utterance)
     }
 
-    /// Speaks one utterance with the US English voice and returns when it has finished.
+    /// Speaks one utterance (already set up by `EchoVoice`) and returns when it has finished.
     private func say(_ utterance: AVSpeechUtterance) async {
         stop()
         EchoAudioSession.activate()
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
         currentUtterance = utterance
 
         await withCheckedContinuation { continuation in

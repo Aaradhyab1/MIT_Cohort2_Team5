@@ -7,7 +7,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
     var onEvent: ((NarrationEvent) -> Void)?
 
     private var synthesizer = AVSpeechSynthesizer()
-    private var voice: AVSpeechSynthesisVoice?
 
     private var text = ""
     private var speed: NarrationSpeed = .normal
@@ -24,7 +23,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
 
     override init() {
         super.init()
-        voice = Self.storytellerVoice()
         synthesizer.delegate = self
         observeAudioSession()
     }
@@ -63,9 +61,7 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
 
         for index in first..<sentences.count {
             let utterance = AVSpeechUtterance(string: sentences[index].text)
-            utterance.voice = voice
-            utterance.rate = speed.rate
-            utterance.pitchMultiplier = 1.1
+            EchoVoice.apply(to: utterance, rate: speed.rate)   // same voice as the rest of the app
             utterance.postUtteranceDelay = StoryText.pauseAfterSentence
             utterances.append(utterance)
             queued[ObjectIdentifier(utterance)] = index
@@ -105,6 +101,42 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         deactivateAudioSession()
     }
 
+    /// Renders each sentence silently with the same voice and rate, adds up the audio, and
+    /// adds the pause after each sentence, so the audio bar shows the story's real length.
+    func measuredDuration(of text: String, speed: NarrationSpeed) async -> TimeInterval? {
+        let sentences = StoryText.sentences(in: text)
+        guard !sentences.isEmpty else { return nil }
+        var total: TimeInterval = 0
+        for sentence in sentences {
+            guard let seconds = await Self.audioLength(of: sentence.text, rate: speed.rate) else { return nil }
+            total += seconds + StoryText.pauseAfterSentence
+        }
+        return total
+    }
+
+    /// Length of one sentence's speech, from `AVSpeechSynthesizer.write`, which produces the
+    /// audio without playing it. Gives up after a few seconds if the voice doesn't answer.
+    nonisolated private static func audioLength(of sentence: String, rate: Float) async -> TimeInterval? {
+        let utterance = AVSpeechUtterance(string: sentence)
+        EchoVoice.apply(to: utterance, rate: rate)
+        let synthesizer = AVSpeechSynthesizer()
+        let meter = SpeechLengthMeter()
+        let seconds = await withCheckedContinuation { (continuation: CheckedContinuation<TimeInterval?, Never>) in
+            meter.start(continuation)
+            synthesizer.write(utterance) { buffer in
+                guard let pcm = buffer as? AVAudioPCMBuffer else { return }
+                if pcm.frameLength == 0 {
+                    meter.finish()     // an empty buffer marks the end
+                } else {
+                    meter.add(Double(pcm.frameLength) / pcm.format.sampleRate)
+                }
+            }
+            DispatchQueue.global().asyncAfter(deadline: .now() + 5) { meter.giveUp() }
+        }
+        withExtendedLifetime(synthesizer) {}
+        return seconds
+    }
+
     // MARK: - Private
 
     private var isReading: Bool {
@@ -129,27 +161,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
 
     private func deactivateAudioSession() {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
-    }
-
-    /// The best English voice on the device: highest quality first, then the device's
-    /// own English (for example en-IN), then US English. Novelty and personal voices are skipped.
-    private static func storytellerVoice() -> AVSpeechSynthesisVoice? {
-        let deviceLanguage = AVSpeechSynthesisVoice.currentLanguageCode()
-        let candidates = AVSpeechSynthesisVoice.speechVoices().filter { voice in
-            voice.language.hasPrefix("en")
-                && !voice.voiceTraits.contains(.isNoveltyVoice)
-                && !voice.voiceTraits.contains(.isPersonalVoice)
-        }
-        func score(_ voice: AVSpeechSynthesisVoice) -> Int {
-            var score = voice.quality.rawValue * 10
-            if voice.language == deviceLanguage {
-                score += 5
-            } else if voice.language == "en-US" {
-                score += 2
-            }
-            return score
-        }
-        return candidates.max { score($0) < score($1) } ?? AVSpeechSynthesisVoice(language: "en-US")
     }
 
     // MARK: - Synthesizer callbacks
@@ -266,5 +277,37 @@ extension SpeechStoryNarrationService: AVSpeechSynthesizerDelegate {
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {
         Task { @MainActor [weak self] in self?.reportIfReading(.resumed) }
+    }
+}
+
+/// Adds up rendered speech for `audioLength(of:rate:)` and answers exactly once.
+/// The synthesizer calls back on its own thread, so the state is behind a lock.
+nonisolated private final class SpeechLengthMeter: @unchecked Sendable {
+    private let lock = NSLock()
+    private var seconds: TimeInterval = 0
+    private var continuation: CheckedContinuation<TimeInterval?, Never>?
+
+    func start(_ continuation: CheckedContinuation<TimeInterval?, Never>) {
+        lock.withLock { self.continuation = continuation }
+    }
+
+    func add(_ more: TimeInterval) {
+        lock.withLock { seconds += more }
+    }
+
+    func finish() {
+        let (waiting, total) = lock.withLock { () -> (CheckedContinuation<TimeInterval?, Never>?, TimeInterval) in
+            defer { continuation = nil }
+            return (continuation, seconds)
+        }
+        waiting?.resume(returning: total > 0 ? total : nil)
+    }
+
+    func giveUp() {
+        let waiting = lock.withLock { () -> CheckedContinuation<TimeInterval?, Never>? in
+            defer { continuation = nil }
+            return continuation
+        }
+        waiting?.resume(returning: nil)
     }
 }

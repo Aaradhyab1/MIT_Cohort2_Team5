@@ -48,7 +48,8 @@ struct ExercisePlan: Equatable {
         case .storyPlayer:
             rounds = override ?? questions.count
             word = "questions"
-            let narration = storyPages.reduce(0.0) { $0 + Self.readingSeconds($1.text) + 4 }
+            // Same estimate as the story player's audio bar (the app's voice at normal pace).
+            let narration = storyPages.reduce(0.0) { $0 + StoryText.estimatedDuration(of: $1.text ?? "") + 4 }
             seconds = narration + Double(rounds) * 40
         case .ordering, .matching:
             rounds = override ?? items.count
