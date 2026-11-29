@@ -68,7 +68,10 @@ struct ConversationView: View {
     private var content: some View {
         switch vm.phase {
         case .intro:
-            ConversationIntroView(onStart: vm.didTapStart)
+            // No second instructions screen: the shared Before you start screen already
+            // explained the game, so the conversation begins as soon as this screen opens.
+            Color.clear
+                .task { vm.didTapStart() }
         case .finished:
             iceCreamReady
         case .micDenied:
@@ -111,9 +114,9 @@ struct ConversationView: View {
         .padding(.bottom, EchoSpacing.bottomAction)
     }
 
-    /// The child's last answer, on the right like a chat message.
+    /// The child's last answer, centred so it is easy to see.
     private func childBubble(_ text: String) -> some View {
-        VStack(alignment: .trailing, spacing: EchoSpacing.xxs) {
+        VStack(alignment: .center, spacing: EchoSpacing.xxs) {
             Text("YOU")
                 .echoFont(.caption, .semibold)
                 .foregroundStyle(EchoColor.textOnAccent.opacity(0.8))
@@ -124,7 +127,7 @@ struct ConversationView: View {
         .padding(.horizontal, EchoSpacing.l)
         .padding(.vertical, EchoSpacing.s)
         .background(EchoColor.accentFill, in: .rect(cornerRadius: 22))
-        .frame(maxWidth: .infinity, alignment: .trailing)
+        .frame(maxWidth: .infinity, alignment: .center)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("You said \(text)")
     }
