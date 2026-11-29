@@ -71,12 +71,13 @@ final class ListeningHomeViewModel {
             )
         }
 
-        // This level's categories, with today's one first (as in Figma).
-        levelTitle = "Level \(current.order) - \(ListeningLevelCopy.title(forLevel: current.order))"
+        // This level's other categories. Today's one is already in the hero card, so it
+        // is left out here instead of being shown twice.
+        levelTitle = "Explore more exercises of Level \(current.order)"
         levelSubtitle = ListeningLevelCopy.subtitle(forLevel: current.order)
         var levelGroups = groups(in: current)
-        if let pick, let index = levelGroups.firstIndex(where: { $0.id == (pick.collection ?? pick.id) }) {
-            levelGroups.insert(levelGroups.remove(at: index), at: 0)
+        if let pick {
+            levelGroups.removeAll { $0.id == (pick.collection ?? pick.id) }
         }
         categories = levelGroups
 

@@ -30,7 +30,7 @@ struct ListeningHomeViewModelTests {
         )
     }
 
-    @Test func todaysPracticeIsTheExerciseInProgress() {
+    @Test func todaysPracticeIsTheFirstUnfinishedExercise() {
         let vm = makeViewModel()
 
         #expect(vm.todaysPractice?.exerciseId == "identification.animals")
@@ -38,13 +38,13 @@ struct ListeningHomeViewModelTests {
         #expect(vm.todaysPractice?.countText == "10 sounds")
     }
 
-    @Test func categoriesStartWithTodaysOne() {
+    @Test func categoriesLeaveOutTodaysOne() {
         let vm = makeViewModel()
 
-        #expect(vm.levelTitle == "Level 3 - Identify more sounds")
-        #expect(vm.categories.map(\.title) == ["Animals", "Instruments", "Nature", "Objects"])
-        #expect(vm.categories.first?.detailText == "4 of 10")
-        #expect(vm.categories.last?.detailText == "New")
+        #expect(vm.levelTitle == "Explore more exercises of Level 3")
+        // Animals is in the hero card, so the row shows the other three.
+        #expect(vm.categories.map(\.title) == ["Instruments", "Nature", "Objects"])
+        #expect(vm.categories.allSatisfy { $0.detailText == "New" })
     }
 
     @Test func reviewShowsGamesFromEarlierLevels() {

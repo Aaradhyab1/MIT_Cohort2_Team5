@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The current level's categories as round tiles with progress rings, spread across the row.
-/// The first tile (today's category) is highlighted.
+/// The current level's other categories as round tiles with progress rings, spread across
+/// the row. Today's category is in the hero card, so no tile here is highlighted.
 struct CategoryTilesRow: View {
     let groups: [PracticeGroup]
     let onSelect: (PracticeGroup) -> Void
@@ -14,7 +14,7 @@ struct CategoryTilesRow: View {
                     detail: group.detailText,
                     imageName: group.imageName,
                     progress: group.progressFraction,
-                    isCurrent: group.id == groups.first?.id,
+                    isCurrent: false,
                     artworkOpacity: ListeningHomeStyle.artworkOpacity,
                     action: { onSelect(group) }
                 )

@@ -44,8 +44,8 @@ extension DummyData {
             subtitle: "Name the sound you hear",                    // TODO(copy)
             illustration: "level_identification",
             exerciseIds: [
-                "identification.instruments",
                 "identification.animals",
+                "identification.instruments",
                 "identification.nature",
                 "identification.objects"
             ]
