@@ -1,23 +1,28 @@
 import SwiftUI
 
-/// Colours from the Figma "Progress v2" frames.
+/// Colours for the Progress tab, taken from the app-wide tokens (`EchoColor`) and the
+/// Echo Paper illustration palette, so Progress matches the Listening and Speaking tabs.
 enum ProgressPalette {
-    static let textPrimary = rgb(0x1F1F21)
-    static let textSecondary = rgb(0x6B6B73)
-    static let blue = rgb(0x007AFF)
-    static let green = rgb(0x1A996B)
-    static let greenText = rgb(0x0E7A55)
-    static let greenSoft = rgb(0xDBF5EB)
-    static let blueSoft = rgb(0xE5F2FF)
-    static let purple = rgb(0x7A5AF5)
-    static let purpleSoft = rgb(0xF0E8FF)
-    static let orange = rgb(0xE8800F)
-    static let orangeSoft = rgb(0xFFEFE0)
-    static let track = rgb(0xE9ECF2)
+    static let textPrimary = EchoColor.textPrimary
+    static let textSecondary = EchoColor.textSecondary
+    /// Listening: the same blue as the rest of the app.
+    static let blue = EchoColor.accent
+    static let blueSoft = EchoColor.heroSurface
+    /// Speaking: a softer mint-green from the illustration palette.
+    static let green = Color(hex: 0x3FA77E)
+    static let greenText = Color(hex: 0x2B7F5E)
+    static let greenSoft = Color(hex: 0xE3F4EC)
+    /// Gentle periwinkle instead of a strong purple.
+    static let purple = Color(hex: 0x5B7BE0)
+    static let purpleSoft = Color(hex: 0xE8EDFC)
+    /// Warm honey (Echo Paper "sunshine" family) instead of a bright orange.
+    static let orange = Color(hex: 0xE0A93A)
+    static let orangeSoft = EchoColor.Paper.cream
+    static let track = EchoColor.ringTrack
     static let hairline = rgb(0xEDEFF4)
     static let divider = rgb(0xE6E8EE)
-    static let streakFill = rgb(0xFFF1DC)
-    static let streakText = rgb(0xA85A00)
+    static let streakFill = EchoColor.Paper.cream
+    static let streakText = Color(hex: 0x9A6A14)
     static let dayUpcoming = rgb(0x1F1F21, 0.06)
     static let connectorIdle = rgb(0xDCE1EA)
     static let markerIdle = rgb(0xEEF0F5)
@@ -27,7 +32,7 @@ enum ProgressPalette {
     static let glassStroke = Color.white.opacity(0.85)
 
     static let background = LinearGradient(
-        colors: [rgb(0xF3F9FF), rgb(0xE6F2FD), rgb(0xD2E7F9)],
+        colors: [EchoColor.backgroundTop, EchoColor.backgroundMiddle, EchoColor.backgroundBottom],
         startPoint: .top,
         endPoint: .bottom
     )
@@ -45,8 +50,8 @@ enum ProgressPalette {
 
     static func iconGradient(_ track: ProgressTrack) -> LinearGradient {
         let colors = track == .listening
-            ? [rgb(0x2F8BFF), rgb(0x4F5BE8)]
-            : [rgb(0x25B98C), rgb(0x0E8E9B)]
+            ? [Color(hex: 0x5C9DFF), EchoColor.accent]
+            : [EchoColor.Paper.mint, Color(hex: 0x3FA77E)]
         return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
 
