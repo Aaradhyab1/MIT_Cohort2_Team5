@@ -58,7 +58,7 @@ struct LearningPathCard: View {
                 PathStatsRow(stats: path.stats)
             }
         }
-        .contentShape(.rect(cornerRadius: 24))
+        .contentShape(.rect(cornerRadius: EchoRadius.card))
         .accessibilityElement(children: .combine)
         .accessibilityHint("Shows \(path.track.title.lowercased()) progress")
     }
