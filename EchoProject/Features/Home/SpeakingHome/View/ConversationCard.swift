@@ -1,11 +1,21 @@
 import SwiftUI
 
-/// "Conversation time": the ice cream shop picture, "SPEAK TOGETHER", and a Start talking button.
+/// "Conversation time": the ice cream shop picture, "SPEAK TOGETHER", and a Start talking pill.
+/// The whole card is one button, so tapping anywhere on it starts the conversation.
 struct ConversationCard: View {
     let info: ConversationInfo
     let onStart: () -> Void
 
     var body: some View {
+        Button(action: onStart) {
+            cardContent
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Starts the conversation")
+    }
+
+    private var cardContent: some View {
         HStack(spacing: 14) {
             EchoArtwork(imageName: info.imageName, cornerRadius: 20)
                 .frame(width: 124, height: 124)
@@ -19,13 +29,13 @@ struct ConversationCard: View {
                 Text(info.detail)
                     .echoFont(.supporting)
                     .foregroundStyle(EchoColor.textSecondary)
-                Button("Start talking", action: onStart)
+                // Looks like a button; the tap is handled by the whole card.
+                Text("Start talking")
                     .echoFont(.supporting, .semibold)
                     .foregroundStyle(EchoColor.accent)
                     .padding(.horizontal, EchoSpacing.l)
                     .padding(.vertical, EchoSpacing.m)
                     .background(EchoColor.symbolTile, in: Capsule())
-                    .buttonStyle(.plain)
                     .padding(.top, EchoSpacing.xs)
             }
             Spacer(minLength: 0)
@@ -34,5 +44,6 @@ struct ConversationCard: View {
         .padding(.trailing, 14)
         .padding(.vertical, EchoSpacing.m)
         .echoCard(cornerRadius: EchoRadius.cardLarge)
+        .contentShape(.rect(cornerRadius: EchoRadius.cardLarge))
     }
 }
