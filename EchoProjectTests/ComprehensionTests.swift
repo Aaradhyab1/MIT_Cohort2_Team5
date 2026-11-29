@@ -71,6 +71,26 @@ struct ComprehensionTests {
         #expect(router.listeningPath.count == 1)   // the shared completion screen
     }
 
+    @Test func retriesStillEndOnGreatJobWhenEveryQuestionIsSolved() {
+        let content = InMemoryContentRepository()
+        let progress = InMemoryProgressRepository(content: content, sessions: [], progress: [])
+        let vm = StoryPlayerViewModel(
+            exerciseId: storyId,
+            content: content,
+            narrator: MockStoryNarrationService(simulatesPlayback: false),
+            progress: progress,
+            router: AppRouter(isOnboardingComplete: true)
+        )
+
+        // Both questions are solved, but neither on the first try.
+        vm.didTapStartQuestions()
+        vm.ordering?.didTapContinue()
+        vm.matching?.didTapContinue()
+
+        #expect(vm.state == .complete(allCorrectFirstTime: false))
+        #expect(progress.progress(for: storyId).bestOutcome == .greatJob)
+    }
+
     @Test func backOpensTheSharedLeaveOverlay() {
         let router = AppRouter(isOnboardingComplete: true)
         let vm = makeStory(router: router)

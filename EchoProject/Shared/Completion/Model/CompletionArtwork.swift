@@ -13,8 +13,13 @@ struct CompletionArtwork {
     var height: CGFloat = 174
     /// Moves the art up, so more of a tall picture shows above the card.
     var lift: CGFloat = 0
-    /// Crops the picture to a circle with a white ring (Differentiation's elephant).
+    /// Crops the picture to a circle with a white ring.
     var circular = false
+
+    /// Echo holding a star card (Figma "Story practice complete"). The picture is cut off
+    /// where the card starts, so it sits right on the card's top edge: legs and tail
+    /// are hidden behind the card.
+    static let echoStarCard = CompletionArtwork(images: ["img_echo_star_card"], width: 188, height: 121)
 
     static func artwork(exerciseId: String, levelId: String?, outcome: Outcome) -> CompletionArtwork {
         // Exercises whose story has no animals get their own picture.
@@ -40,13 +45,11 @@ struct CompletionArtwork {
             case .keepPractising: return CompletionArtwork(images: [])
             }
         case "listening.differentiation":
-            // Echo with a checklist, in a white ring (Figma "Differentiation / Completion").
-            return CompletionArtwork(images: ["img_elephant_practice"], width: 172, height: 172, lift: 45, circular: true)
+            return .echoStarCard
         case "listening.identification":
-            // Echo with a checklist, in a white ring (Figma "Instruments / Completion").
-            return CompletionArtwork(images: ["img_elephant_practice"], width: 172, height: 172, lift: 45, circular: true)
+            return .echoStarCard
         case "listening.comprehension":
-            return CompletionArtwork(images: ["img_story-complete"])
+            return .echoStarCard
         case "speaking.words":
             return CompletionArtwork(images: [outcome == .greatJob ? "img_speaking_girl_proud" : "img_speaking_cheer_girl"])
         default:

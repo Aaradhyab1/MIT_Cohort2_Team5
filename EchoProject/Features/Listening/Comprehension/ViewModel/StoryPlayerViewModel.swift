@@ -47,6 +47,9 @@ final class StoryPlayerViewModel {
     private let progress: any ProgressRepository
     private let router: AppRouter
     private var correctFirstTime = 0
+    /// Questions the child finished. A question can only be finished once it is answered
+    /// correctly (Continue appears only then), so retries along the way don't lower this.
+    private var solvedCount = 0
 
     init(
         exerciseId: String,
@@ -250,6 +253,7 @@ final class StoryPlayerViewModel {
     }
 
     private func questionDone(correct: Bool, next: State?) {
+        solvedCount += 1
         if correct { correctFirstTime += 1 }
         if next == .matching, matching != nil {
             state = .matching
@@ -261,7 +265,9 @@ final class StoryPlayerViewModel {
     /// Saves the score and opens the shared completion screen.
     private func finish() {
         let total = max(questionCount, 1)
-        let outcome = progress.finish(exerciseId: exerciseId, correct: correctFirstTime, total: total)
+        // The feedback rewards getting there: all questions solved is Great Job, even if
+        // some took more than one try.
+        let outcome = progress.finish(exerciseId: exerciseId, correct: solvedCount, total: total)
         state = .complete(allCorrectFirstTime: correctFirstTime == total)
         router.go(.completion(exerciseId: exerciseId, outcome: outcome))
     }

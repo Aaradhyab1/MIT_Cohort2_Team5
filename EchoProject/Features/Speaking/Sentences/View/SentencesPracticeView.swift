@@ -30,6 +30,18 @@ struct SentencesPracticeView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .echoExerciseBackground()
         .exerciseChrome(showsBack: vm.result == nil, onBack: vm.didTapBack)
+        .toolbar {
+            // "Sentence 1 of 5" on the same line as the back chevron, like Words.
+            if vm.result == nil, let position = vm.positionText {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Text(position)
+                        .echoFont(.body, .bold)
+                        .foregroundStyle(EchoColor.textPrimary)
+                        .fixedSize()
+                }
+                .sharedBackgroundVisibility(.hidden)   // plain text, no glass bubble (iOS 26)
+            }
+        }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: vm.readCount)
         .animation(reduceMotion ? nil : .snappy(duration: 0.25), value: vm.phase)
         .sheet(item: $vm.selectedWord, onDismiss: vm.didCloseSheet) { word in
@@ -50,27 +62,22 @@ struct SentencesPracticeView: View {
     // MARK: - Reading
 
     private var practice: some View {
-        VStack(spacing: 0) {
-            if let position = vm.positionText {
-                Text(position)
-                    .echoFont(.supporting)
-                    .foregroundStyle(EchoColor.speakingBody)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    .padding(.horizontal, EchoSpacing.screenHorizontal)
-            }
-
-            ScrollView {
-                VStack(spacing: 20) {
-                    passage
-                    controls
-                }
+        // Only the passage scrolls; the mic and its status stay pinned at the bottom,
+        // whatever the length of the sentence or paragraph.
+        ScrollView {
+            passage
                 .padding(.horizontal, EchoSpacing.screenHorizontal + 4)
                 .padding(.top, 20)
                 .padding(.bottom, EchoSpacing.xl)
-            }
-            .scrollBounceBehavior(.basedOnSize)
         }
-        .safeAreaInset(edge: .bottom) { bottomButtons }
+        .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 20) {
+                controls
+                bottomButtons
+            }
+            .padding(.top, EchoSpacing.m)
+        }
     }
 
     // MARK: - Leo and the passage (Figma "Reading content")
