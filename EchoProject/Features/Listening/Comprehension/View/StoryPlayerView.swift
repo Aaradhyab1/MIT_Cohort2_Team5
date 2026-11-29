@@ -17,12 +17,9 @@ struct StoryPlayerView: View {
                         Text(label)
                             .echoFont(.caption)
                             .foregroundStyle(EchoColor.textSecondary)
+                            .fixedSize()
                     }
-                }
-                if vm.isOnStoryPage {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        StorySpeedMenu(vm: vm)
-                    }
+                    .sharedBackgroundVisibility(.hidden)   // plain text, no glass bubble (iOS 26)
                 }
             }
             .alert("Story sound", isPresented: errorIsShown) {
@@ -73,17 +70,34 @@ private struct StoryPageView: View {
     let vm: StoryPlayerViewModel
 
     var body: some View {
+        // The whole illustration is always visible: it is scaled to fit (never stretched)
+        // inside its own rounded corners, between the navigation bar and the audio bar.
+        // A soft, blurred copy fills the rest of the screen, so pages of any shape look the same.
         Color.clear
-            .overlay {
+            .background {
                 if let page = vm.currentPage {
                     Image(page.image)
                         .resizable()
                         .scaledToFill()
+                        .blur(radius: 24)
+                        .overlay(Color.white.opacity(0.25))
+                        .clipped()
+                        .ignoresSafeArea()
+                        .accessibilityHidden(true)
+                }
+            }
+            .overlay {
+                if let page = vm.currentPage {
+                    Image(page.image)
+                        .resizable()
+                        .scaledToFit()
+                        .clipShape(.rect(cornerRadius: EchoRadius.hero, style: .continuous))
+                        .shadow(color: .black.opacity(0.12), radius: 12, y: 6)
+                        .padding(.horizontal, EchoSpacing.screenHorizontal)
+                        .padding(.vertical, EchoSpacing.m)
                         .accessibilityLabel(page.text)
                 }
             }
-            .clipped()
-            .ignoresSafeArea()
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: EchoSpacing.l) {
                 StoryAudioBar(vm: vm)
@@ -95,28 +109,6 @@ private struct StoryPageView: View {
             }
         }
         .onDisappear(perform: vm.didLeaveStoryPage)
-    }
-}
-
-private struct StorySpeedMenu: View {
-    let vm: StoryPlayerViewModel
-
-    private var selection: Binding<NarrationSpeed> {
-        Binding(get: { vm.speed }, set: { vm.didSelectSpeed($0) })
-    }
-
-    var body: some View {
-        Menu {
-            Picker("Reading speed", selection: selection) {
-                ForEach(NarrationSpeed.allCases) { speed in
-                    Label(speed.label, systemImage: speed.symbol)
-                        .tag(speed)
-                }
-            }
-        } label: {
-            Image(systemName: vm.speed.symbol)
-        }
-        .accessibilityLabel("Reading speed, \(vm.speed.label)")
     }
 }
 
