@@ -42,7 +42,7 @@ struct ExerciseInstructions {
         case .pictureChoice:
             return ExerciseInstructions(
                 steps: makeSteps([
-                    ("Hear each sound", "Tap each picture to hear its sound, then start the game."),
+                    ("Hear each sound", "Tap each picture to hear its sound, then start the exercise."),
                     ("Play the sound", "Tap play. You can replay it as often as you like."),
                     ("Tap the picture", "Tap the picture that made the sound.")
                 ]),
