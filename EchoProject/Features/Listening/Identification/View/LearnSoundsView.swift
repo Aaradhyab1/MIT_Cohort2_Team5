@@ -31,17 +31,19 @@ struct LearnSoundsView: View {
                     .padding(.top, 20)
 
                 Spacer(minLength: 0)
-
-                if vm.showsStart {
-                    // Standard bottom action, the same size and position as the app's other buttons.
-                    Button("Start the game", action: vm.startTapped)
-                        .buttonStyle(.echoGlassProminent)
-                        .padding(.bottom, EchoSpacing.bottomAction)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
             }
             .multilineTextAlignment(.center)
             .padding(.horizontal, EchoSpacing.screenHorizontal)
+            // The app's shared bottom-button placement (same size, margins and distance
+            // from the home indicator as every other screen).
+            .echoBottomActions {
+                if vm.showsStart {
+                    Button("Start exercise", action: vm.startTapped)
+                        .buttonStyle(.echoGlassProminent)
+                        .frame(height: EchoSize.buttonHeight)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
         }
         .animation(.easeInOut(duration: 0.25), value: vm.playingId)
         .animation(.easeInOut(duration: 0.25), value: vm.showsStart)
