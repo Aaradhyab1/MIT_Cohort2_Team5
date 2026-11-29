@@ -15,7 +15,10 @@ final class ListeningHomeViewModel {
     private(set) var levelTitle = ""
     private(set) var levelSubtitle = ""
     private(set) var categories: [PracticeGroup] = []
-    private(set) var reviewSubtitle = ""
+    /// "Exercises from Levels 1 and 2". Says nothing about having played them, because a
+    /// child placed straight into a later level never did.
+    private(set) var reviewTitle = ""
+    let reviewSubtitle = "Play them any time."
     private(set) var reviewCards: [PracticeGroup] = []
     private(set) var upNext: UpNextInfo?
 
@@ -81,7 +84,7 @@ final class ListeningHomeViewModel {
         // so the child can jump straight back into it.
         let earlier = levels.filter { $0.order < current.order }
         reviewCards = earlier.flatMap { reviewGroups(in: $0) }
-        reviewSubtitle = Self.replayLine(for: Array(Set(reviewCards.map(\.levelNumber))).sorted())
+        reviewTitle = Self.reviewTitle(for: Array(Set(reviewCards.map(\.levelNumber))).sorted())
 
         // The next level stays locked until this level's games are done.
         if let next = levels.first(where: { $0.order == current.order + 1 }) {
@@ -182,14 +185,18 @@ final class ListeningHomeViewModel {
     private static let replayableExerciseIds: Set<String> = [
         "detection.hide-and-seek.animal",       // Level 1 · Listen for the Animal
         "detection.hide-and-seek.doorbell",     // Level 1 · Hear the Doorbell
-        "differentiation.odd-sound-out"         // Level 2 · Odd Sound Out
+        "differentiation.odd-sound-out",        // Level 2 · Odd Sound Out
+        "identification.animals",               // Level 3 · Animals
+        "identification.instruments",           // Level 3 · Instruments
+        "identification.nature",                // Level 3 · Nature
+        "identification.objects"                // Level 3 · Objects
     ]
 
-    /// [1, 2] → "Replay games from Levels 1 and 2."
-    private static func replayLine(for numbers: [Int]) -> String {
+    /// [1, 2] → "Exercises from Levels 1 and 2"; [1, 2, 3] → "Exercises from Levels 1, 2 and 3".
+    private static func reviewTitle(for numbers: [Int]) -> String {
         guard let last = numbers.last else { return "" }
-        if numbers.count == 1 { return "Replay games from Level \(last)." }
+        if numbers.count == 1 { return "Exercises from Level \(last)" }
         let firstPart = numbers.dropLast().map(String.init).joined(separator: ", ")
-        return "Replay games from Levels \(firstPart) and \(last)."
+        return "Exercises from Levels \(firstPart) and \(last)"
     }
 }

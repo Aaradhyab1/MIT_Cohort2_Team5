@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Practise what you've learned": compact cards that scroll sideways, edge to edge.
+/// "Exercises from Levels 1 and 2": compact cards that scroll sideways, edge to edge.
 struct ReviewCarousel: View {
     let groups: [PracticeGroup]
     let onSelect: (PracticeGroup) -> Void
