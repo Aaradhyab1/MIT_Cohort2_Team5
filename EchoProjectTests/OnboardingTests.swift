@@ -242,13 +242,12 @@ struct QuickCheckViewModelTests {
         #expect(router.onboardingPath.count == 1)
     }
 
-    @Test func questionSixHasTheLingSoundChips() {
+    @Test func questionSixIsAboutHearingWithAPlainHint() {
         let vm = makeViewModel()
         for _ in 0..<5 { vm.goToNextQuestion() }
 
-        #expect(vm.currentQuestion?.choices == ["M", "AH", "OO", "E", "SH", "S"])
-        vm.didToggleChoice("SH")
-        #expect(vm.isChoiceSelected("SH"))
+        #expect(vm.currentQuestion?.text == "Can your child identify each Ling sound just by hearing it?")
+        #expect(vm.currentQuestion?.choices == nil)   // no tappable-looking chips
     }
 
     @Test func afterTheLastQuestionTheResultIsSavedAndShown() {
@@ -284,7 +283,7 @@ struct QuickCheckResultViewModelTests {
         let vm = makeViewModel(profile: profile)
 
         #expect(vm.recommendation?.heading == "Level 3 \u{00B7} Identification")
-        #expect(vm.recommendation?.blurb == "Identify everyday sounds, animals and voices.")
+        #expect(vm.recommendation?.blurb == "Name everyday sounds, animals and voices.")
         #expect(vm.revealedStep == 1)
         #expect(!vm.isContinueVisible)
     }

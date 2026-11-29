@@ -39,9 +39,9 @@ extension DummyData {
         ),
         QuickCheckQuestion(
             id: "qc-6",
-            text: "Can your child identify the picture for each Ling sound?",
+            text: "Can your child identify each Ling sound just by hearing it?",
             levelOrder: 3,
-            choices: ["M", "AH", "OO", "E", "SH", "S"]
+            hint: "Without seeing your mouth: m, ah, oo, ee, sh, s"
         ),
         QuickCheckQuestion(
             id: "qc-7",
@@ -83,13 +83,7 @@ extension DummyData {
     }
 
     /// Starting values for the "3/10" counters on exercise cards.
-    static let exerciseProgress: [ExerciseProgress] = [
-        ExerciseProgress(exerciseId: "detection.hide-and-seek.animal", completedCount: 10, targetCount: 10, bestOutcome: .greatJob),
-        ExerciseProgress(exerciseId: "detection.hide-and-seek.doorbell", completedCount: 3, targetCount: 10, bestOutcome: .almostThere),
-        ExerciseProgress(exerciseId: "differentiation.odd-sound-out", completedCount: 1, targetCount: 10, bestOutcome: .greatJob),
-        // Animals in progress, so Home's Today's practice shows "Animals · 4 of 10" as in the prototype.
-        ExerciseProgress(exerciseId: "identification.animals", completedCount: 4, targetCount: 10, bestOutcome: .almostThere),
-        ExerciseProgress(exerciseId: "words.three-letter", completedCount: 2, targetCount: 10, bestOutcome: .greatJob)
-        // Speaking › Words exercises start at 0/10 (no entry here).
-    ]
+    /// Empty: every exercise starts at 0, so the demo looks like a first-time user.
+    /// Add `ExerciseProgress(...)` entries here to show progress again.
+    static let exerciseProgress: [ExerciseProgress] = []
 }
