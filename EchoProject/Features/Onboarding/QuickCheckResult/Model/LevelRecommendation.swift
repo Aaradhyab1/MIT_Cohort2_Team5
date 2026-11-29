@@ -5,7 +5,7 @@ import Foundation
 struct LevelRecommendation: Hashable {
     let number: Int
     let heading: String         // "Level 3 · Identification"
-    let blurb: String           // "Name everyday sounds, animals and voices."
+    let blurb: String           // "Identify everyday sounds, animals and voices."
     let symbol: String          // SF Symbol in the tile
 
     init(level: Level) {
@@ -20,7 +20,7 @@ struct LevelRecommendation: Hashable {
     private static let copy: [Int: (blurb: String, symbol: String)] = [
         1: ("Notice when sounds start and stop.", "ear"),
         2: ("Tell different sounds apart.", "waveform.path"),
-        3: ("Name everyday sounds, animals and voices.", "magnifyingglass"),
+        3: ("Identify everyday sounds, animals and voices.", "magnifyingglass"),
         4: ("Understand stories, questions and directions.", "brain")
     ]
 }
