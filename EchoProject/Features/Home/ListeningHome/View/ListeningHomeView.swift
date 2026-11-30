@@ -43,9 +43,14 @@ struct ListeningHomeView: View {
                 }
 
                 if let upNext = vm.upNext {
-                    EchoLockedCard(eyebrow: upNext.eyebrow, title: upNext.title,
-                                   detail: upNext.detail, imageName: upNext.imageName)
-                        .padding(.horizontal, EchoSpacing.screenHorizontal)
+                    Button(action: vm.didTapUpNext) {
+                        EchoLockedCard(eyebrow: upNext.eyebrow, title: upNext.title,
+                                       detail: upNext.detail, imageName: upNext.imageName)
+                            .contentShape(.rect(cornerRadius: EchoRadius.cardLarge))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint("Opens a preview of this level")
+                    .padding(.horizontal, EchoSpacing.screenHorizontal)
                 }
             }
             .padding(.top, 10)

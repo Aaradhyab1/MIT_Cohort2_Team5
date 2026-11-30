@@ -32,20 +32,12 @@ struct ExerciseCollectionView: View {
                     }
                 }
                 .padding(.top, EchoSpacing.l)
-                .padding(.bottom, 160)       // room above the wave footer
+                .padding(.bottom, EchoSpacing.section)
             }
             .scrollIndicators(.hidden)
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(alignment: .bottom) {
-            // "Gentle Cloud Backdrop" from Figma.
-            Image("img_wave_footer")
-                .resizable()
-                .frame(height: 170)
-                .ignoresSafeArea()
-                .accessibilityHidden(true)
-        }
         .echoScreenBackground()
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
