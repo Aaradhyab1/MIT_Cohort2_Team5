@@ -130,6 +130,8 @@ struct EchoCategoryTile: View {
                 Text(title)
                     .echoFont(.supporting, .semibold)
                     .foregroundStyle(isCurrent ? EchoColor.accent : EchoColor.textPrimary)
+                    .lineLimit(1)
+                    .fixedSize()   // one line ("Instruments"), even if wider than the ring
                 Text(detail)
                     .echoFont(.caption)
                     .foregroundStyle(EchoColor.textSecondary)

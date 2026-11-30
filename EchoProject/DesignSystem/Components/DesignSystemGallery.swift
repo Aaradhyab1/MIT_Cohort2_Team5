@@ -13,7 +13,7 @@ private struct DesignSystemGallery: View {
                 heroCard
                 EchoSectionHeader(
                     title: "Level 3 - Identify more sounds",
-                    subtitle: "Pick a category, then name what you hear.",
+                    subtitle: "Pick a category.",
                     actionTitle: "See all",
                     action: {}
                 )

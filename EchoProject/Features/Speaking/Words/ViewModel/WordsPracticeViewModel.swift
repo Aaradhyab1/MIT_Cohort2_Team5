@@ -1,44 +1,49 @@
 import Foundation
 import Observation
 
-/// Words: hear the word, say it once, and the app checks it with speech recognition.
-///
-/// Flow per word: listen → record → checking → result. From the result the child can
-/// get pronunciation help (each sound, then the word, said slowly) and try again.
-/// The screen's states are listed in `WordsPracticePhase`.
-@Observable
+/* Words: hear the word, say it once, and the app checks it with speech recognition.
+Flow per word: listen → record → checking → result. From the result the child canget pronunciation help (each sound, then the word, said slowly) and try again.
+The screen's states are listed in `WordsPracticePhase`.
+ */
+
+@Observable /// Marks this class so SwiftUI can observe its properties and refresh the screen when relevant values change.
 @MainActor
 final class WordsPracticeViewModel {
-    /// Below this loudness (0 ... 1) the recording counts as silence.
-    static let voiceThreshold = 0.01
-    /// Recording stops on its own after this long.
-    static let maxRecordingSeconds = 5
-    /// How many words one practice uses. They are picked at random from the
-    /// exercise's word list, so each practice shows a different mix.
-    static let wordsPerSession = 5
 
-    private(set) var phase: WordsPracticePhase = .preparing
-    private(set) var itemIndex = 0
-    private(set) var heardText = ""
-    private(set) var highlightedSoundIndex: Int?
-    private(set) var isPlayingRecording = false
+    static let voiceThreshold = 0.01     /// Below this loudness (0 ... 1) the recording counts as silence.
 
-    private let exerciseId: String
-    private let items: [WordPracticeItem]
+    static let maxRecordingSeconds = 5     /// Recording stops on its own after this long.
+
+    static let wordsPerSession = 5     /* How many words one practice uses. They are picked at random from the exercise's word list, so each practice shows a different mix. */
+
+    private(set) var phase: WordsPracticePhase = .preparing /// Stores the current phase, starting with .preparing. Other code can read it, but only this class can change it.
+    private(set) var itemIndex = 0 /// Stores the position of the current word. It starts at 0
+    private(set) var heardText = "" /// Stores the words speech recognition understood.
+    private(set) var highlightedSoundIndex: Int? /// Stores which sound chip is highlighted during pronunciation help.
+    private(set) var isPlayingRecording = false /// Tracks whether the child’s recording is currently playing.
+
+    private let exerciseId: String /// Stores the ID of the exercise being practised.
+    private let items: [WordPracticeItem] /// Stores the selected words for this session.Stores the selected words for this session.
     private let recording: any RecordingService
     private let speech: any SpeechRecognitionService
     private let voice: any SpeechSynthesisService
     private let progress: any ProgressRepository
-    private let router: AppRouter
+    private let router: AppRouter /* These are tools the view model relies on:
+                                   - recording records and plays audio.
+                                   - speech prepares speech recognition and transcribes recordings.
+                                   - voice speaks words aloud.
+                                   - progress saves the result.
+                                   - router navigates between screens.
+                                   any means the property can hold an instance of a type that conforms to that service protocol. */
 
-    private var lastRecording: RecordingResult?
-    private var correctItemIds: Set<String> = []
-    private var task: Task<Void, Never>?
-    /// Live captions while recording; used to stop by itself once the child has spoken.
-    private var lastLiveText = ""
-    private var silenceTask: Task<Void, Never>?
-    /// Recording stops this long after the child's last word.
-    static let stopAfterSpeech: Duration = .seconds(1)
+    private var lastRecording: RecordingResult? /// Stores the most recent recording, if one exists.
+    private var correctItemIds: Set<String> = [] /// Keeps the IDs of words answered correctly.
+    private var task: Task<Void, Never>? /* Stores the current asynchronous task, such as speaking a word. The view model can cancel it when needed. Void means it returns no value; Never means it doesn’t throw an error. */
+
+    private var lastLiveText = "" /// Stores the latest words recognized while the child is speaking.
+    private var silenceTask: Task<Void, Never>? /// Stores a timer task that stops recording after the child has stopped speaking.
+
+    static let stopAfterSpeech: Duration = .seconds(1) /// Sets how long the app waits after speech stops before it ends the recording.
 
     init(
         exerciseId: String,
@@ -48,12 +53,18 @@ final class WordsPracticeViewModel {
         voice: any SpeechSynthesisService,
         progress: any ProgressRepository,
         router: AppRouter
-    ) {
+    ) { /// Defines how to create this view model. It receives the exercise ID and the services it needs.
+        
         self.exerciseId = exerciseId
-        let allWords = (content.exercise(id: exerciseId)?.items ?? []).map(WordPracticeItem.init)
-        // 5 random words, then shortest first, so each practice moves from easy to harder.
+        let allWords = (content.exercise(id: exerciseId)?.items ?? []).map(WordPracticeItem.init) /* Gets the exercise’s items from the content repository and converts each one into a WordPracticeItem.
+                                                                                                   - content.exercise(id: exerciseId) looks up the exercise.
+                                                                                                   - ?.items gets its items if the exercise exists.
+                                                                                                   - ?? [] uses an empty list if it doesn’t.
+                                                                                                   - .map(WordPracticeItem.init) converts each item. */
+
         self.items = Array(allWords.shuffled().prefix(Self.wordsPerSession))
-            .sorted { $0.word.count < $1.word.count }
+            .sorted { $0.word.count < $1.word.count } /// Shuffles the words, takes up to five, then sorts those selected words from shortest to longest. Self.wordsPerSession refers to the constant on this type.
+        
         self.recording = recording
         self.speech = speech
         self.voice = voice
@@ -61,30 +72,29 @@ final class WordsPracticeViewModel {
         self.router = router
     }
 
-    // MARK: - Current word
+    // Current word
 
     private var currentItem: WordPracticeItem? {
         items.indices.contains(itemIndex) ? items[itemIndex] : nil
-    }
+    } /// Returns the word at itemIndex if that index exists. Otherwise, it returns nil. This avoids trying to read outside the array.
 
-    var word: String { currentItem?.word ?? "" }
+    var word: String { currentItem?.word ?? "" } /// Provides the current word, or an empty string if there is no current item.
 
-    var positionText: String { "Word \(itemIndex + 1)" }
+    var positionText: String { "Word \(itemIndex + 1)" } /// Builds the position label shown on the screen. The index starts at zero, so it adds one for display.
 
-    var soundChips: [String] { currentItem?.soundChips ?? [] }
+    var soundChips: [String] { currentItem?.soundChips ?? [] } /// Provides the current word’s chip labels, or an empty list if there is no current item.
 
-    var hint: String { currentItem?.hint ?? "" }
+    var hint: String { currentItem?.hint ?? "" } /// Provides the current word’s pronunciation hint, or an empty string.
 
-    var isLastItem: Bool { itemIndex >= items.count - 1 }
+    var isLastItem: Bool { itemIndex >= items.count - 1 } /// Checks whether the current word is the last one in the session.
 
-    /// Number of words in this practice.
-    var wordCount: Int { items.count }
+    var wordCount: Int { items.count } /// Returns the number of selected words in the session.
 
-    private var acceptedAnswers: [String] { currentItem?.acceptedAnswers ?? [] }
+    private var acceptedAnswers: [String] { currentItem?.acceptedAnswers ?? [] } /// Provides the answers that should count as correct for this word, or an empty list if there’s no current item.
 
-    private var parts: [WordPart] { currentItem?.parts ?? [] }
+    private var parts: [WordPart] { currentItem?.parts ?? [] } /// Provides the pronunciation parts for this word, or an empty list.
 
-    // MARK: - Screen text
+    // Screen text
 
     var instruction: String {
         switch phase {
@@ -107,31 +117,31 @@ final class WordsPracticeViewModel {
         }
     }
 
-    /// Shown under a result, so the parent can see what the app understood.
     var heardDescription: String? {
         heardText.isEmpty ? nil : "We heard: “\(heardText)”"
-    }
+    } /// If heardText is empty, this returns nil and there’s nothing to display. Otherwise, it creates a sentence showing the recognized words. ? on String? means the returned value may be missing.
 
     var recordingDuration: String {
         let seconds = Int((lastRecording?.duration ?? 0).rounded())
         return String(format: "0:%02d", seconds)
     }
 
-    // MARK: - Lifecycle
+    // Lifecycle
 
-    /// Downloads the speech model the first time (needs internet once).
     func onAppear() async {
+        
         guard phase == .preparing else { return }
-        phase = await speech.prepare() ? .listen : .unavailable
-    }
+        phase = await speech.prepare() ? .listen : .unavailable /// Waits for speech recognition to prepare. If it succeeds, the phase becomes .listen; if it fails, the phase becomes .unavailable.
+    
+    } ///Defines an asynchronous method called when the screen appears.
 
-    // MARK: - Listening
+    // Listening
 
     func didTapPlay() {
-        phase = .playing
-        task?.cancel()
+        phase = .playing /// When the child taps Play, change the phase to .playing.
+        task?.cancel() /// Cancel any earlier task, if one exists.
         task = Task {
-            await voice.speak(word, slowly: false)
+            await voice.speak(word, slowly: false) /// Start a new asynchronous task that speaks the current word at normal speed.
             if phase == .playing { phase = .listened }
         }
     }
@@ -147,39 +157,42 @@ final class WordsPracticeViewModel {
         didTapMicrophone()
     }
 
-    // MARK: - Recording
+    // Recording
 
-    func didTapMicrophone() {
+    func didTapMicrophone() { /// When the microphone is tapped, cancel the current task and stop any spoken audio.
         task?.cancel()
         voice.stop()
         task = Task {
             let micAllowed = await recording.requestPermission()
-            let speechAllowed = await speech.requestPermission()
+            let speechAllowed = await speech.requestPermission() /// Ask for microphone permission and speech-recognition permission.
             guard micAllowed, speechAllowed else {
                 phase = .micDenied
                 return
-            }
+            } /// If either permission is missing, show the microphone-permission phase and stop this task.
             heardText = ""
             recording.startRecording()
             guard recording.isRecording else {
                 phase = .recordingFailed
                 return
-            }
+            } /// Check whether recording actually started. If it didn’t, set the failure phase and stop here.
             phase = .recording
             lastLiveText = ""
+            
             speech.startListening(expecting: acceptedAnswers) { [weak self] text in
-                self?.heardWhileRecording(text)
-            }
+                self?.heardWhileRecording(text) /// [weak self] avoids the callback strongly retaining the view model, which could keep it in memory longer than needed. self? means call the method only if the view model still exists.
+            
+            } /// Start live speech recognition, telling it which answers are expected. Each time it returns recognized text, call heardWhileRecording.
 
             try? await Task.sleep(for: .seconds(Self.maxRecordingSeconds))
             if !Task.isCancelled { await finishRecording() }
         }
     }
 
-    /// Live captions: each time new words arrive, restart a 1-second timer. When the
-    /// child has stopped talking for 1 second, recording stops by itself.
-    private func heardWhileRecording(_ text: String) {
-        guard phase == .recording, !PronunciationScorer.normalized(text).isEmpty else { return }
+    /// Live captions: each time new words arrive, restart a 1-second timer. When the child has stopped talking for 1 second, recording stops by itself.
+    
+    private func heardWhileRecording(_ text: String) { /// Handles text received from live speech recognition.
+        guard phase == .recording, !PronunciationScorer.normalized(text).isEmpty else { return } /// Continue only if the app is recording and the recognized text contains something meaningful after normalization. Otherwise, return without doing anything.
+        
         lastLiveText = text
         silenceTask?.cancel()
         silenceTask = Task {
@@ -194,9 +207,9 @@ final class WordsPracticeViewModel {
         silenceTask = nil
         task?.cancel()
         task = Task { await finishRecording() }
-    }
+    } /// When Stop is tapped—or the silence timer calls this method—it cancels the silence timer and recording timeout task, then starts the recording-finish process.
 
-    private func finishRecording() async {
+    private func finishRecording() async { /// Stops live speech recognition.
         speech.stopListening()
         silenceTask?.cancel()
         silenceTask = nil
@@ -207,18 +220,17 @@ final class WordsPracticeViewModel {
         guard result.peakLevel >= Self.voiceThreshold else {
             phase = .noVoice
             return
-        }
+        } /// Check whether the recording was loud enough to count as speech. If it was too quiet, show the “no voice” phase and stop here.
 
         phase = .checking
-        heardText = await speech.transcribe(result, expecting: acceptedAnswers)
-        if PronunciationScorer.normalized(heardText).isEmpty { heardText = lastLiveText }
+        heardText = await speech.transcribe(result, expecting: acceptedAnswers) /// Ask speech recognition to transcribe the recording, using the accepted answers as context.
+        if PronunciationScorer.normalized(heardText).isEmpty { heardText = lastLiveText } /// If the final transcription is empty, use the words recognized live while recording.
         guard !PronunciationScorer.normalized(heardText).isEmpty else {
             phase = .notUnderstood
             return
-        }
+        } /// If there is still no recognized text, show the “not understood” phase and stop here.
 
-        var verdict = PronunciationScorer.judge(heard: heardText, accepted: acceptedAnswers)
-        // The live captions sometimes catch a short word the file check misses: keep the better one.
+        var verdict = PronunciationScorer.judge(heard: heardText, accepted: acceptedAnswers) /// Compare the recognized text with the accepted answers. The result is a verdict such as correct, close, or incorrect.
         if verdict != .correct, !lastLiveText.isEmpty {
             let liveVerdict = PronunciationScorer.judge(heard: lastLiveText, accepted: acceptedAnswers)
             if liveVerdict == .correct || (liveVerdict == .close && verdict == .incorrect) {
@@ -230,7 +242,7 @@ final class WordsPracticeViewModel {
         phase = .result(verdict)
     }
 
-    func didTapPlayRecording() {
+    func didTapPlayRecording() { /// Defines what happens when the child taps the recording replay button.
         guard let lastRecording, !isPlayingRecording else { return }
         isPlayingRecording = true
         Task {
@@ -239,7 +251,7 @@ final class WordsPracticeViewModel {
         }
     }
 
-    // MARK: - Pronunciation help
+    // Pronunciation help
 
     func didTapHearPronunciation() {
         playGuidedHelp()
@@ -295,7 +307,7 @@ final class WordsPracticeViewModel {
         phase = .readyToRecord
     }
 
-    // MARK: - Moving on
+    // Moving on
 
     func didTapNext() {
         task?.cancel()
@@ -338,7 +350,7 @@ final class WordsPracticeViewModel {
         if recording.isRecording { _ = recording.stopRecording() }
     }
 
-    // MARK: - Private
+    // Private
 
     private func markCurrentWordCorrect() {
         if let id = currentItem?.id { correctItemIds.insert(id) }
