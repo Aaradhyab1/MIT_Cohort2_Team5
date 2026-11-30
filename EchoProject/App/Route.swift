@@ -16,6 +16,7 @@ enum Route: Hashable {
     case beforeYouStart(exerciseId: String)
     case exercise(exerciseId: String)
     case completion(exerciseId: String, outcome: Outcome)
+    case comprehensionHub       // Level 4 "Sound Comprehension" categories (Stories, …)
 
     // Progress
     case listeningProgress

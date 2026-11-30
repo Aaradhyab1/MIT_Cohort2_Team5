@@ -31,6 +31,8 @@ struct RouteDestinationView: View {
             exerciseScreen(for: exerciseId)
         case .completion(let exerciseId, let outcome):
             CompletionView(vm: container.makeCompletionViewModel(exerciseId: exerciseId, outcome: outcome))
+        case .comprehensionHub:
+            ComprehensionHubView(vm: container.makeComprehensionHubViewModel())
 
         // Progress — Features/Progress
         case .listeningProgress:

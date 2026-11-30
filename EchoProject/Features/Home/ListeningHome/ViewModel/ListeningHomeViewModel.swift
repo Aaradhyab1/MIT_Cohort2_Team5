@@ -91,6 +91,7 @@ final class ListeningHomeViewModel {
         if let next = levels.first(where: { $0.order == current.order + 1 }) {
             let remaining = exercises.filter { !progress.progress(for: $0.id).isComplete }.count
             upNext = UpNextInfo(
+                levelId: next.id,
                 eyebrow: "Up next \u{00B7} Level \(next.order)",
                 title: ListeningLevelCopy.title(forLevel: next.order),
                 detail: "Play \(remaining) more game\(remaining == 1 ? "" : "s") to unlock.",
@@ -113,6 +114,17 @@ final class ListeningHomeViewModel {
             router.go(.exerciseCollection(levelId: group.levelId, collection: collection))
         } else {
             router.go(.beforeYouStart(exerciseId: group.firstExerciseId))
+        }
+    }
+
+    /// The grey "Up next" card: opens the next level so it can be explored before it's
+    /// unlocked. Level 4 has its own category screen; other levels use their library.
+    func didTapUpNext() {
+        guard let upNext else { return }
+        if upNext.levelId == ComprehensionHubViewModel.levelId {
+            router.go(.comprehensionHub)
+        } else {
+            router.go(.levelLibrary(levelId: upNext.levelId))
         }
     }
 

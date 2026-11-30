@@ -68,11 +68,10 @@ private struct StoryPageView: View {
     let vm: StoryPlayerViewModel
 
     var body: some View {
-        // Full-screen story picture (Figma "Story player"): the illustration spans the full
-        // width from the very top of the screen, behind the back button, keeping its shape
-        // (never stretched, nothing cut off at the sides). Below it, a soft blurred copy of the
-        // same picture fills the rest of the screen, and the picture's bottom edge fades into it,
-        // so every story covers the whole screen whatever its proportions.
+        // Full-screen story picture (Figma "Story player"): one sharp copy of the illustration
+        // fills the whole screen, edge to edge, behind the back button. It keeps its shape
+        // (never stretched); if its proportions differ from the screen, a little is trimmed
+        // at the sides rather than blurring or fading any part of it.
         // The audio player sits on top, at the same place on every story.
         Color.clear
             .background {
@@ -80,26 +79,8 @@ private struct StoryPageView: View {
                     Image(page.image)
                         .resizable()
                         .scaledToFill()
-                        .blur(radius: 24)
                         .clipped()
                         .ignoresSafeArea()
-                        .accessibilityHidden(true)
-                }
-            }
-            .overlay(alignment: .top) {
-                if let page = vm.currentPage {
-                    Image(page.image)
-                        .resizable()
-                        .scaledToFit()
-                        .mask {
-                            LinearGradient(
-                                stops: [.init(color: .black, location: 0.88), .init(color: .clear, location: 1)],
-                                startPoint: .top,
-                                endPoint: .bottom
-                            )
-                        }
-                        .frame(maxWidth: .infinity)
-                        .ignoresSafeArea(edges: .top)
                         .accessibilityLabel(page.text)
                 }
             }
