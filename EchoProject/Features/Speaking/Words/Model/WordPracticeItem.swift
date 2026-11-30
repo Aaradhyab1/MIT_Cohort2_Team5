@@ -1,39 +1,37 @@
 import Foundation
 
-/// One part of a word for pronunciation help: a syllable ("PLE" in apple) or, for short
-/// words, the first sound or the rest ("S", "UN" in sun).
-struct WordPart: Equatable {
-    /// Shown on the chip, e.g. "UN".
-    let chip: String
-    /// How to say the part, spelled the way it sounds so the voice reads it as one
-    /// smooth syllable, e.g. "wah" for "WA". Nil means the voice reads the chip text.
-    let sound: String?
+/* The below struct is used when we need to hear pronounciation of a word */
+
+struct WordPart: Equatable /* Equatable lets swift compare  values of 2 different objects of the same type with ==  */{
+    
+    let chip: String /* the word part shown on screen . Ex: "WA" */
+    
+    let sound: String? /* how the voice agent actually says the word part aloud . Ex: "WAH" */
 }
 
-/// One word to practise, in the shape the Words screen needs.
-///
-/// Built from the shared `ExerciseItem`, so the Words View and ViewModel never depend on
-/// how content is stored. Plain data only: no services, no UI state.
-struct WordPracticeItem: Identifiable, Equatable {
-    let id: String
-    /// The word shown and spoken, e.g. "Sun".
-    let word: String
-    /// The word broken into parts, e.g. "S" + "UN".
-    let parts: [WordPart]
-    /// How to say it, e.g. "s · un → sun".
-    let hint: String
-    /// What counts as said right, e.g. ["sun", "son"].
-    let acceptedAnswers: [String]
+/* The below structure holds the word and its pronounciation details, built from an ExerciseItem struct in Exercise.swift
+ */
+
+struct WordPracticeItem: Identifiable, Equatable /* Identifiable protocol lets a value have a stable ID that SWIFTUI can use to tell apart other values  */{
+    
+    let id: String /// The property needed to adopt Identifiable protocol
+    
+    let word: String /// The actual word
+    
+    let parts: [WordPart] /// how the word is actually broken down. EX: "BA" + "LOON"
+    
+    let hint: String /// How to say that word. EX: Ba . loon -> Baloon
+
+    let acceptedAnswers: [String] /// what counts as right words . EX: ["baloon","balun"]
 
     init(_ item: ExerciseItem) {
         let word = item.text ?? ""
         self.id = item.id
         self.word = word
-        self.parts = (item.options ?? []).map { WordPart(chip: $0.label, sound: $0.pronunciation) }
+        self.parts = (item.options ?? []).map { WordPart(chip: $0.label, sound: $0.pronunciation) } /* Gets the exercise options, or an empty list if there are none. It turns each option into a WordPart: the option’s label becomes the visible chip, and its pronunciation becomes the sound spoken aloud. */
         self.hint = item.hint ?? ""
         self.acceptedAnswers = item.acceptedAnswers ?? [word]
     }
 
-    /// Chip texts, e.g. ["S", "UN"].
-    var soundChips: [String] { parts.map(\.chip) }
+    var soundChips: [String] { parts.map(\.chip) }     /* For example, if parts contains chips "S" and "UN", then soundChips returns ["S", "UN"]. parts.map(\.chip) means: “go through every part and collect its chip value.” */
 }

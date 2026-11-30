@@ -18,7 +18,7 @@ enum ListeningLevelCopy {
         switch number {
         case 1: "Pick a game, then listen for the sound."
         case 2: "Pick a game, then find the one that's different."
-        case 3: "Pick a category, then name what you hear."
+        case 3: "Pick a category."
         case 4: "Pick a story, then answer the questions."
         default: ""
         }

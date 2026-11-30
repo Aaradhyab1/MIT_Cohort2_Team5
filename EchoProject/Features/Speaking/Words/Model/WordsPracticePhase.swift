@@ -1,11 +1,9 @@
 import Foundation
 
-/// Every state of the Words practice screen, in order. The ViewModel exposes exactly one
-/// of these, and the View draws the matching Figma frame
-/// (PRECODING › 12 · Speech — Words).
+/* Every state of the Words practice screen, in order. The ViewModel exposes exactly one of these */
 enum WordsPracticePhase: Equatable {
-    /// Downloading the speech model the first time.
-    case preparing
+
+    case preparing     /// Downloading the speech model the first time.
 
     // Listening
     case listen         // "Tap play to hear the word."

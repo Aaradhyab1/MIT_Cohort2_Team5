@@ -1,20 +1,20 @@
-// xcode: set sdk=iOS
-
 import Foundation
 import Observation
 
-/// The composition root: creates every service once and builds ViewModels with them.
-///
-/// Views never create services or reach into repositories. A screen gets its ViewModel
-/// from a factory method in its own folder, for example
-/// `Features/Listening/Detection/AppContainer+Detection.swift`:
-///
-///     func makeListenAndRespondViewModel(exerciseId: String) -> ListenAndRespondViewModel {
-///         ListenAndRespondViewModel(exerciseId: exerciseId, content: content,
-///                                   audio: audio, progress: progress, router: router)
-///     }
-///
-/// Swapping dummy data for real storage later means changing only `dummy()` below.
+/* The composition root: creates every service once and builds ViewModels with them.
+
+ Views never create services or reach into repositories. A screen gets its ViewModel
+ from a factory method in its own folder, for example
+ `Features/Listening/Detection/AppContainer+Detection.swift`:
+
+     func makeListenAndRespondViewModel(exerciseId: String) -> ListenAndRespondViewModel {
+         ListenAndRespondViewModel(exerciseId: exerciseId, content: content,
+                                   audio: audio, progress: progress, router: router)
+     }
+Swapping dummy data for real storage later means changing only `dummy()` below.
+
+ */
+
 @Observable
 @MainActor
 final class AppContainer {
@@ -109,7 +109,7 @@ final class AppContainer {
         )
     }
 
-    // MARK: - Navigation support
+    // Navigation support
 
     /// Which template plays an exercise. Lets RouteDestinationView pick a screen
     /// without reading a repository itself.

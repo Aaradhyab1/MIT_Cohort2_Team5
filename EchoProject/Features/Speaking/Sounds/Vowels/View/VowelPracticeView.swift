@@ -34,7 +34,7 @@ struct VowelPracticeView: View {
         .onDisappear(perform: vm.onDisappear)
     }
 
-    // MARK: - Top
+    // Top
 
     @ViewBuilder
     private var positionLabel: some View {
@@ -58,7 +58,7 @@ struct VowelPracticeView: View {
         }
     }
 
-    // MARK: - Middle
+    // Middle
 
     @ViewBuilder
     private var artwork: some View {
@@ -113,7 +113,7 @@ struct VowelPracticeView: View {
         }
     }
 
-    // MARK: - Bottom
+    // Bottom
 
     @ViewBuilder
     private var controls: some View {
