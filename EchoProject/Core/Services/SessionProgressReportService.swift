@@ -108,7 +108,7 @@ final class SessionProgressReportService: ProgressReportService {
         return Double(sessions.reduce(0) { $0 + $1.correctCount }) / Double(total)
     }
 
-    /// Last 7 days vs the 7 before, plus Mon…Sun of this week for the chart.
+    /// This week (Mon…today) vs last week, plus Mon…Sun for the chart.
     private func weekly() -> (Double, Double, [ProgressDayValue]) {
         let cal = Calendar.current
         let today = cal.startOfDay(for: now())
@@ -119,12 +119,13 @@ final class SessionProgressReportService: ProgressReportService {
                 return d >= from && d < to
             }
         }
-        let thisWeek = Self.accuracy(range(0, 7)) ?? 0
-        let lastWeek = Self.accuracy(range(7, 14)) ?? thisWeek
-
         let letters = ["M", "T", "W", "T", "F", "S", "S"]
         let names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
         let todayIndex = (cal.component(.weekday, from: today) + 5) % 7   // Monday = 0
+
+        // Same days as the chart: Monday up to today. Last week = the 7 days before Monday.
+        let thisWeek = Self.accuracy(range(0, todayIndex + 1)) ?? 0
+        let lastWeek = Self.accuracy(range(todayIndex + 1, todayIndex + 8)) ?? thisWeek
         let daily = (0..<7).map { index -> ProgressDayValue in
             let day = cal.date(byAdding: .day, value: index - todayIndex, to: today) ?? today
             let value = index <= todayIndex
