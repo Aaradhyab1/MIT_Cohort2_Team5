@@ -72,11 +72,19 @@ final class AppContainer {
     /// `liveSpeech: true` swaps in the iPhone's microphone, speech recognition,
     /// sound playback and voice. The data stays hardcoded either way.
     /// Previews and tests leave it off, so they never touch the microphone.
-    static func dummy(startPastOnboarding: Bool = false, liveSpeech: Bool = false) -> AppContainer {
+    ///
+    /// `demo` seeds one of the two demo children (history, and profile if past onboarding).
+    /// nil keeps the original sample data.
+    static func dummy(startPastOnboarding: Bool = false, liveSpeech: Bool = false,
+                      demo: DemoProfile? = nil) -> AppContainer {
         let content = InMemoryContentRepository()
         let router = AppRouter(isOnboardingComplete: startPastOnboarding)
-        let profile = InMemoryProfileRepository(profile: startPastOnboarding ? DummyData.sampleProfile : nil)
-        let progress = InMemoryProgressRepository(content: content)
+        let startProfile = demo?.profile ?? DummyData.sampleProfile
+        let profile = InMemoryProfileRepository(profile: startPastOnboarding ? startProfile : nil)
+        let progress = InMemoryProgressRepository(
+            content: content,
+            sessions: demo?.sessions() ?? DummyData.sessionHistory()
+        )
 
         if liveSpeech {
             return AppContainer(

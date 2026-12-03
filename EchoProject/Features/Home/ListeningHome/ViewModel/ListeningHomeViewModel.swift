@@ -21,10 +21,13 @@ final class ListeningHomeViewModel {
     let reviewSubtitle = "Play them any time."
     private(set) var reviewCards: [PracticeGroup] = []
     private(set) var upNext: UpNextInfo?
+    /// Parent-facing nudge to try an easier or harder level. nil most of the time.
+    private(set) var suggestionCard: LevelSuggestionCard?
 
     private let content: any ContentRepository
     private let profile: any ProfileRepository
     private let progress: any ProgressRepository
+    private let engine: any ProgressEngine
     private let router: AppRouter
     private let now: () -> Date
 
@@ -32,12 +35,14 @@ final class ListeningHomeViewModel {
         content: any ContentRepository,
         profile: any ProfileRepository,
         progress: any ProgressRepository,
+        engine: (any ProgressEngine)? = nil,
         router: AppRouter,
         now: @escaping () -> Date = Date.init
     ) {
         self.content = content
         self.profile = profile
         self.progress = progress
+        self.engine = engine ?? SessionProgressEngine(content: content, progress: progress)
         self.router = router
         self.now = now
         refresh()
@@ -84,7 +89,15 @@ final class ListeningHomeViewModel {
         // Replay games from the levels before this one: one card per finished game,
         // so the child can jump straight back into it.
         let earlier = levels.filter { $0.order < current.order }
+        // Weakest first, so what needs practice is up front. Unplayed games go last.
         reviewCards = earlier.flatMap { reviewGroups(in: $0) }
+            .enumerated()
+            .sorted { a, b in
+                let ra = a.element.stage?.rawValue ?? Int.max
+                let rb = b.element.stage?.rawValue ?? Int.max
+                return ra != rb ? ra < rb : a.offset < b.offset
+            }
+            .map(\.element)
         reviewTitle = Self.reviewTitle(for: Array(Set(reviewCards.map(\.levelNumber))).sorted())
 
         // The next level stays locked until this level's games are done.
@@ -100,9 +113,42 @@ final class ListeningHomeViewModel {
         } else {
             upNext = nil
         }
+
+        // Gentle level nudge for the parent, unless they already said "stay".
+        let suggestion = engine.suggestion(forLevelOrder: current.order)
+        suggestionCard = (suggestion == dismissedSuggestion ? nil : suggestion).map {
+            LevelSuggestionCard(suggestion: $0, childName: profile.currentProfile()?.name)
+        }
     }
 
     // MARK: - Actions
+
+    /// "Try Level 2" / "Go to Level 4": move the child's level and rebuild the screen.
+    func didAcceptSuggestion() {
+        guard let card = suggestionCard, var child = profile.currentProfile() else { return }
+        child.recommendedLevel = card.targetLevel
+        profile.save(child)
+        dismissedSuggestion = nil
+        refresh()
+    }
+
+    /// "Stay on Level 3" / "Not yet": hide the card until something changes.
+    func didDeclineSuggestion() {
+        dismissedSuggestion = suggestionCard?.suggestion
+        suggestionCard = nil
+    }
+
+#if DEBUG
+    /// Hidden demo switcher (long-press the profile button).
+    let demoProfiles = DemoProfile.allCases
+
+    func switchDemo(to demo: DemoProfile) {
+        profile.save(demo.profile)
+        progress.replaceSessions(demo.sessions(now: now()))
+        dismissedSuggestion = nil
+        refresh()
+    }
+#endif
 
     func didTapStart() {
         guard let todaysPractice else { return }
@@ -136,6 +182,8 @@ final class ListeningHomeViewModel {
     func didTapProfile() {}
 
     // MARK: - Private
+
+    private var dismissedSuggestion: LevelSuggestion?
 
     private func isInProgress(_ exerciseId: String) -> Bool {
         let p = progress.progress(for: exerciseId)
@@ -188,7 +236,8 @@ final class ListeningHomeViewModel {
                     imageName: exercise.illustration,
                     durationMinutes: exercise.durationMinutes,
                     completed: p.completedCount,
-                    target: p.targetCount
+                    target: p.targetCount,
+                    stage: engine.skillState(forExercise: exercise.id)?.stage
                 )
             }
     }

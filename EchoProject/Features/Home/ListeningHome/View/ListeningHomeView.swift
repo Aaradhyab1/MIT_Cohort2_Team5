@@ -5,16 +5,31 @@ import SwiftUI
 /// Figma: Precoding_FINAL › 03 v3 · Home › Home · Listening.
 struct ListeningHomeView: View {
     @State private var vm: ListeningHomeViewModel
+    @State private var isDemoSwitcherShown = false
 
     init(vm: ListeningHomeViewModel) {
         _vm = State(initialValue: vm)
     }
 
+    private func showDemoSwitcher() {
+#if DEBUG
+        isDemoSwitcherShown = true
+#endif
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: EchoSpacing.section) {
-                HomeGreetingRow(greeting: vm.greeting, onProfile: vm.didTapProfile)
+                HomeGreetingRow(greeting: vm.greeting, onProfile: vm.didTapProfile,
+                                onProfileDoubleTap: showDemoSwitcher)
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
+
+                if let card = vm.suggestionCard {
+                    LevelSuggestionCardView(card: card, onAccept: vm.didAcceptSuggestion,
+                                            onDecline: vm.didDeclineSuggestion)
+                        .padding(.horizontal, EchoSpacing.screenHorizontal)
+                        .transition(.opacity)
+                }
 
                 if let practice = vm.todaysPractice {
                     TodayPracticeCard(practice: practice, onStart: vm.didTapStart) {
@@ -58,6 +73,15 @@ struct ListeningHomeView: View {
         }
         .echoScreenBackground()
         .toolbar(.hidden, for: .navigationBar)
+        .animation(.default, value: vm.suggestionCard)
+#if DEBUG
+        // Hidden demo switcher: double-tap the profile button. TODO: move somewhere final.
+        .confirmationDialog("Demo child", isPresented: $isDemoSwitcherShown) {
+            ForEach(vm.demoProfiles) { demo in
+                Button(demo.displayName) { vm.switchDemo(to: demo) }
+            }
+        }
+#endif
         .onAppear(perform: vm.refresh)
     }
 }

@@ -4,6 +4,8 @@ import SwiftUI
 struct HomeGreetingRow: View {
     let greeting: String
     let onProfile: () -> Void
+    /// Temporary: double-tap the profile button (used for the demo switcher).
+    var onProfileDoubleTap: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: EchoSpacing.m) {
@@ -13,6 +15,7 @@ struct HomeGreetingRow: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             EchoIconButton(systemImage: "person.fill", accessibilityLabel: "Profile", action: onProfile)
+                .simultaneousGesture(TapGesture(count: 2).onEnded { onProfileDoubleTap?() })
         }
     }
 }

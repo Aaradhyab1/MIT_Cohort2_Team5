@@ -23,4 +23,7 @@ struct ProgressSkill: Identifiable, Hashable {
 
     /// 75% and above counts as going strong.
     var status: Status { score >= 0.75 ? .goingStrong : .growing }
+
+    /// Just starting (0–35%), Getting there (36–79%), Got it! (80%+).
+    var stage: SkillStage { SkillStage(score: score) }
 }

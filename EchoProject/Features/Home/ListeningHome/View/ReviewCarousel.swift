@@ -12,6 +12,7 @@ struct ReviewCarousel: View {
                     EchoExerciseCard(title: group.title, meta: group.metaText,
                                      imageName: group.imageName,
                                      artworkOpacity: ListeningHomeStyle.artworkOpacity,
+                                     tag: group.stage?.label,
                                      action: { onSelect(group) })
                 }
             }

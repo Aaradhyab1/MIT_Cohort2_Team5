@@ -13,6 +13,8 @@ struct EchoExerciseCard: View {
     let imageName: String
     /// Lets a screen soften the artwork slightly (1 = fully opaque).
     var artworkOpacity: Double = 1
+    /// Optional small pill on the artwork, e.g. "Getting there".
+    var tag: String? = nil
     let action: () -> Void
 
     var body: some View {
@@ -21,6 +23,18 @@ struct EchoExerciseCard: View {
                 EchoArtwork(imageName: imageName, cornerRadius: EchoRadius.thumbnailSmall)
                     .opacity(artworkOpacity)
                     .frame(height: 104)
+                    .overlay(alignment: .topLeading) {
+                        if let tag {
+                            Text(tag)
+                                .echoFont(.caption, .semibold)
+                                .foregroundStyle(EchoColor.textPrimary)
+                                .lineLimit(1)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(EchoColor.pillSurface, in: .capsule)
+                                .padding(6)
+                        }
+                    }
                 Text(title)
                     .echoFont(.supporting, .semibold)
                     .foregroundStyle(EchoColor.textPrimary)
