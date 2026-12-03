@@ -12,7 +12,17 @@ struct AccuracyChartCard: View {
     @State private var isRevealed = false
 
     private let tint = ProgressPalette.blue
-    private let floor = 0.6
+    /// Bottom of the y scale: 60% normally, lowered in 20% steps when a day scored
+    /// lower, so the line never drops below the axis (e.g. a child who is struggling).
+    private var floor: Double {
+        let lowest = scored.compactMap(\.value).min() ?? 0.6
+        return min(0.6, max(0, (lowest * 5).rounded(.down) / 5))
+    }
+
+    /// Grid lines every 20% from the floor up to 100%.
+    private var yMarks: [Double] {
+        Array(stride(from: floor, through: 1.0001, by: 0.2))
+    }
     /// Top of the y scale, a little above 100%, so the latest-day callout has room.
     private let headroom = 1.12
 
@@ -112,7 +122,7 @@ struct AccuracyChartCard: View {
             }
         }
         .chartYAxis {
-            AxisMarks(position: .leading, values: [0.6, 0.8, 1.0]) { value in
+            AxisMarks(position: .leading, values: yMarks) { value in
                 AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [4, 4]))
                     .foregroundStyle(ProgressPalette.divider)
                 AxisValueLabel {
