@@ -10,6 +10,17 @@ struct ProgressPlainCard<Content: View>: View {
         content
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .echoCard()
+            .progressGlassSurface()
+    }
+}
+
+extension View {
+    /// Same surface as the Listening hero card (`echoHeroCard()`): heroSurface fill,
+    /// white hairline and hero shadow, at the normal card corner radius.
+    func progressGlassSurface(cornerRadius: CGFloat = EchoRadius.card) -> some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        return background(EchoColor.heroSurface, in: shape)
+            .overlay(shape.stroke(EchoColor.surfaceStroke, lineWidth: 1))
+            .echoShadow(.hero)
     }
 }
