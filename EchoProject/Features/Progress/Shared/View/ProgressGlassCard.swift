@@ -9,6 +9,6 @@ struct ProgressGlassCard<Content: View>: View {
         content
             .padding(21)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .echoCard()
+            .progressGlassSurface()
     }
 }
