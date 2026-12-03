@@ -310,6 +310,7 @@ private struct OrderingCardView: View {
     var body: some View {
         HStack(spacing: 13) {
             EchoArtwork(imageName: card.image ?? "", cornerRadius: 12)
+                .echoSoftContrast()
                 .frame(width: 48, height: 48)
             Text(card.text)
                 .echoFont(.supporting, .semibold)

@@ -10,6 +10,7 @@ struct ComprehensionCategoryCard: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: EchoSpacing.s) {
                 EchoAssetImage(name: category.imageName)
+                    .echoSoftContrast()
                     .aspectRatio(1, contentMode: .fit)
                     .clipShape(.rect(cornerRadius: EchoRadius.card))
 

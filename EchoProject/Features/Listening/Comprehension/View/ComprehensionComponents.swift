@@ -148,3 +148,14 @@ struct ComprehensionBottomButton: View {
             .padding(.bottom, ComprehensionLayout.bottomButtonBottomInset)
     }
 }
+
+extension View {
+    /// Softens bright, high-contrast artwork so it sits calmly on screen. Used for every
+    /// Comprehension picture: hub categories, story pages, matching and ordering cards.
+    func echoSoftContrast() -> some View {
+        self
+            .contrast(0.85)
+            .saturation(0.9)
+            .brightness(0.03)
+    }
+}

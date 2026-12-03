@@ -29,7 +29,8 @@ struct ReadingPassageCard: View {
     }
 }
 
-/// One word: 44 pt tall, 6 pt corners, green once read, blue while it is being read.
+/// One word: 44 pt tall, 6 pt corners. Light blue before it is read (so it looks tappable),
+/// darker blue while it is being read, then green if said right or red if not.
 private struct WordChip: View {
     let word: ReadingWord
     let highlight: WordHighlight
@@ -53,7 +54,7 @@ private struct WordChip: View {
 
     private var fill: Color {
         switch highlight {
-        case .none: .clear
+        case .none: SentencesStyle.untouched
         case .read: SentencesStyle.read
         case .incorrect: SentencesStyle.incorrect
         case .current: SentencesStyle.current
@@ -128,6 +129,8 @@ enum SentencesStyle {
     static let read = Color(hex: 0xA3E6C1)
     /// The word being read now, #A8D4FF.
     static let current = Color(hex: 0xA8D4FF)
+    /// Words not reached yet: a light blue box, so every word looks tappable, #DCEBFF.
+    static let untouched = Color(hex: 0xDCEBFF)
     /// Words not said correctly yet, soft red #F8C4C4.
     static let incorrect = Color(hex: 0xF8C4C4)
 }
