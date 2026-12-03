@@ -10,6 +10,14 @@ protocol ProgressRepository: AnyObject {
     func finish(exerciseId: String, correct: Int, total: Int) -> Outcome
     func progress(for exerciseId: String) -> ExerciseProgress
     func summary(for track: Track) -> TrackSummary
+    /// Every session so far, oldest first. Read by `ProgressEngine`.
+    func allSessions() -> [SessionRecord]
+    /// Days in a row with practice, ending today or yesterday.
+    func streakDays() -> Int
+#if DEBUG
+    /// Demo switcher only: swap in another child's history.
+    func replaceSessions(_ sessions: [SessionRecord])
+#endif
 }
 
 @MainActor
@@ -50,6 +58,16 @@ final class InMemoryProgressRepository: ProgressRepository {
         progressByExercise[exerciseId] = current
         return outcome
     }
+
+    func allSessions() -> [SessionRecord] {
+        sessions.sorted { $0.startedAt < $1.startedAt }
+    }
+
+#if DEBUG
+    func replaceSessions(_ sessions: [SessionRecord]) {
+        self.sessions = sessions
+    }
+#endif
 
     func progress(for exerciseId: String) -> ExerciseProgress {
         if let stored = progressByExercise[exerciseId] {

@@ -13,6 +13,8 @@ struct PracticeGroup: Identifiable, Hashable {
     let durationMinutes: Int
     var completed: Int
     var target: Int
+    /// How the child is doing on this game. nil until it has been played.
+    var stage: SkillStage? = nil
 
     /// 0…1 for the progress ring.
     var progressFraction: Double {

@@ -13,9 +13,9 @@ struct SkillRow: View {
                     Text(skill.name)
                         .font(.headline)
                         .foregroundStyle(ProgressPalette.textPrimary)
-                    Text(skill.status.title)
-                        .font(skill.status == .goingStrong ? .footnote.weight(.semibold) : .footnote)
-                        .foregroundStyle(skill.status == .goingStrong ? ProgressPalette.greenText : ProgressPalette.textSecondary)
+                    Text(skill.stage.label)
+                        .font(skill.stage == .gotIt ? .footnote.weight(.semibold) : .footnote)
+                        .foregroundStyle(skill.stage == .gotIt ? ProgressPalette.greenText : ProgressPalette.textSecondary)
                 }
                 Spacer(minLength: 8)
                 Text(skill.score, format: .percent.precision(.fractionLength(0)))

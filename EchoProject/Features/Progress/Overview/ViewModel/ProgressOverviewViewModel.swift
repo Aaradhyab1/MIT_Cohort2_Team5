@@ -37,7 +37,7 @@ final class ProgressOverviewViewModel {
     // MARK: - User actions
 
     func load() async {
-        if state.value != nil { return }
+        // Always refetch: results change after every game (and with the demo switcher).
         await fetch()
     }
 
