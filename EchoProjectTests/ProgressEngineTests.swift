@@ -43,7 +43,7 @@ struct ProgressEngineTests {
         let (vm, _) = make(.riya)
         let card = try! #require(vm.suggestionCard)
         #expect(card.suggestion == .stepDown(from: 3, to: 2))
-        #expect(card.title == "Riya is finding Level 3 tricky")
+        #expect(card.title == "Riya finds Level 3 tricky")
         #expect(card.acceptTitle == "Try Level 2")
         #expect(card.declineTitle == "Stay on Level 3")
     }

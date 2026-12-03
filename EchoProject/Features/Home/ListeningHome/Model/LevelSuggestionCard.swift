@@ -15,14 +15,14 @@ struct LevelSuggestionCard: Equatable {
         let name = childName ?? "Your child"
         switch suggestion {
         case let .stepDown(from, to):
-            title = "\(name) is finding Level \(from) tricky"
-            message = "That's normal. A few days on Level \(to) can build confidence, and Level \(from) will be right here."
+            title = "\(name) finds Level \(from) tricky"
+            message = "A few days on Level \(to) can help build confidence."
             acceptTitle = "Try Level \(to)"
             declineTitle = "Stay on Level \(from)"
             targetLevel = to
         case let .stepUp(from, to):
             title = "Ready for Level \(to)?"
-            message = "\(name) is doing great on Level \(from). Take a quick check with Echo!"
+            message = "\(name) is doing great on Level \(from)."
             acceptTitle = "Go to Level \(to)"
             declineTitle = "Not yet"
             targetLevel = to

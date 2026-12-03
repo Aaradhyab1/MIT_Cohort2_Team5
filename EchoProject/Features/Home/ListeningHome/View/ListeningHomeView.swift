@@ -24,12 +24,6 @@ struct ListeningHomeView: View {
                                 onProfileDoubleTap: showDemoSwitcher)
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
 
-                if let card = vm.suggestionCard {
-                    LevelSuggestionCardView(card: card, onAccept: vm.didAcceptSuggestion,
-                                            onDecline: vm.didDeclineSuggestion)
-                        .padding(.horizontal, EchoSpacing.screenHorizontal)
-                        .transition(.opacity)
-                }
 
                 if let practice = vm.todaysPractice {
                     TodayPracticeCard(practice: practice, onStart: vm.didTapStart) {
@@ -71,9 +65,23 @@ struct ListeningHomeView: View {
             .padding(.top, 10)
             .padding(.bottom, EchoSpacing.xxl)
         }
+        // Soften Home behind the level pop-up so the focus is on the choice.
+        .blur(radius: vm.suggestionCard == nil ? 0 : 8)
+        .animation(.easeInOut(duration: 0.25), value: vm.suggestionCard == nil)
         .echoScreenBackground()
         .toolbar(.hidden, for: .navigationBar)
-        .animation(.default, value: vm.suggestionCard)
+        // Level nudge as a standard iOS alert (HIG: a short, two-choice decision).
+        // The system dims the whole screen, tab bar included, and the parent picks an option.
+        .alert(
+            vm.suggestionCard?.title ?? "",
+            isPresented: Binding(get: { vm.suggestionCard != nil }, set: { _ in }),
+            presenting: vm.suggestionCard
+        ) { card in
+            Button(card.acceptTitle, action: vm.didAcceptSuggestion)
+            Button(card.declineTitle, role: .cancel, action: vm.didDeclineSuggestion)
+        } message: { card in
+            Text(card.message)
+        }
 #if DEBUG
         // Hidden demo switcher: double-tap the profile button. TODO: move somewhere final.
         .confirmationDialog("Demo child", isPresented: $isDemoSwitcherShown) {
