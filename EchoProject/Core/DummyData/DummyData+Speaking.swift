@@ -48,7 +48,7 @@ extension DummyData {
         )
     ]
 
-    // MARK: - Exercises
+    // Exercises
 
     static let speakingExercises: [Exercise] = [
         // Sounds: listen, then record 10 times
@@ -264,7 +264,7 @@ extension DummyData {
         )
     ]
 
-    // MARK: - Builders
+    // Builders
 
     /// A passage to read aloud. `syllables` tells the pronunciation sheet how to say
     /// longer words ("morning" → "MOR-ning"); other words show in capitals ("DOG").

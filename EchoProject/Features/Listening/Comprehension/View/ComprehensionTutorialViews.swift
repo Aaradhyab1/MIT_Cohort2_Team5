@@ -447,6 +447,7 @@ private struct MatchingTutorialTile: View {
             Image(artwork)
                 .resizable()
                 .scaledToFit()
+                .echoSoftContrast()
                 .frame(
                     width: ComprehensionLayout.matchingTutorialArtworkSize,
                     height: ComprehensionLayout.matchingTutorialArtworkSize

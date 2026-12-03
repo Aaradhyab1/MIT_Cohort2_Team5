@@ -79,6 +79,7 @@ private struct StoryPageView: View {
                     Image(page.image)
                         .resizable()
                         .scaledToFill()
+                        .echoSoftContrast()
                         .clipped()
                         .ignoresSafeArea()
                         .accessibilityLabel(page.text)
