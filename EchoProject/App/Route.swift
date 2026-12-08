@@ -19,6 +19,9 @@ enum Route: Hashable {
     case comprehensionHub       // Level 4 "Sound Comprehension" categories (Stories, …)
 
     // Progress
+    case profile                // parent Profile, from the Home profile button
+    case settings
+
     case listeningProgress
     case speakingProgress
 }

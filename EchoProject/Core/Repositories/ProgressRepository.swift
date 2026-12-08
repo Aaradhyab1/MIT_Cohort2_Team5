@@ -14,6 +14,8 @@ protocol ProgressRepository: AnyObject {
     func allSessions() -> [SessionRecord]
     /// Days in a row with practice, ending today or yesterday.
     func streakDays() -> Int
+    /// Settings › Reset progress: clears every session and exercise counter.
+    func resetAll()
 #if DEBUG
     /// Demo switcher only: swap in another child's history.
     func replaceSessions(_ sessions: [SessionRecord])
@@ -57,6 +59,11 @@ final class InMemoryProgressRepository: ProgressRepository {
         current.bestOutcome = Outcome.best(current.bestOutcome, outcome)
         progressByExercise[exerciseId] = current
         return outcome
+    }
+
+    func resetAll() {
+        sessions = []
+        progressByExercise = [:]
     }
 
     func allSessions() -> [SessionRecord] {

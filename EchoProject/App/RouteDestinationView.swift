@@ -35,6 +35,12 @@ struct RouteDestinationView: View {
             ComprehensionHubView(vm: container.makeComprehensionHubViewModel())
 
         // Progress — Features/Progress
+        // Profile — Features/Profile
+        case .profile:
+            ProfileOverviewView(vm: container.makeProfileOverviewViewModel())
+        case .settings:
+            SettingsView(vm: container.makeSettingsViewModel())
+
         case .listeningProgress:
             ListeningProgressView(vm: container.makeListeningProgressViewModel())
         case .speakingProgress:
