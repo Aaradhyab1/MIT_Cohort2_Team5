@@ -1,15 +1,12 @@
 {
   "images" : [
     {
-      "filename" : "img_instrument_harmonium.svg",
+      "filename" : "img_instrument_harmonium.png",
       "idiom" : "universal"
     }
   ],
   "info" : {
     "author" : "xcode",
     "version" : 1
-  },
-  "properties" : {
-    "preserves-vector-representation" : true
   }
 }

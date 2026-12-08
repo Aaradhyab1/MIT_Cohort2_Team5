@@ -107,24 +107,15 @@ struct ExerciseInstructions {
     /// The steps for one exercise. Same as `forType`, except Sounds, which shares its
     /// template with Words but plays differently.
     static func forExercise(_ exercise: Exercise) -> ExerciseInstructions {
-        if exercise.id == "sounds.vowel" {
-            return ExerciseInstructions(steps: soundFriendSteps, itemWord: "sounds")
-        }
         if exercise.levelId == "speaking.sounds" {
-            return ExerciseInstructions(steps: soundSteps, itemWord: "sounds")
+            return ExerciseInstructions(steps: soundFriendSteps, itemWord: "sounds")
         }
         return forType(exercise.type)
     }
 
-    /// Consonant, syllable and pattern sounds: listen, then say it.
-    private static let soundSteps = makeSteps([
-        ("Listen first", "Tap play to hear the sound."),
-        ("Say it out loud", "Tap the microphone and say it the same way.")
-    ])
-
-    /// Vowel sounds: the sound-friend game, the only one with stars.
+    /// Every Sounds exercise: the sound-friend game with stars.
     private static let soundFriendSteps = makeSteps([
-        ("Meet a sound friend", "Tap play to hear the sound your friend makes, like “aaa” for Plane."),
+        ("Meet a sound friend", "Tap play to hear the sound your friend makes, like “mmm” for Cow."),
         ("Say it 3 times", "Tap the microphone and copy the sound. Each good try moves your friend one step closer to home."),
         ("Collect stars", "Every good try lights up a star. Bring all 3 friends home to finish.")
     ])

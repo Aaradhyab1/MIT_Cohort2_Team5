@@ -12,7 +12,8 @@ extension AppContainer {
             reader: reader,
             voice: voice,
             progress: progress,
-            router: router
+            router: router,
+            picksRandomPassages: true     // a different mix of passages each practice
         )
     }
 }

@@ -140,7 +140,7 @@ final class VowelPracticeViewModel {
         task?.cancel()
         phase = .playing
         task = Task {
-            await voice.speakSound(friend.vowel, ipa: friend.ipa)
+            await playFriendSound()
             if phase == .playing { phase = .ready }
         }
     }
@@ -154,7 +154,17 @@ final class VowelPracticeViewModel {
     /// "Listen again" on the try-again screen.
     func didTapListenAgain() {
         task?.cancel()
-        task = Task { await voice.speakSound(friend.vowel, ipa: friend.ipa) }
+        task = Task { await playFriendSound() }
+    }
+
+    /// Single sounds ("aaa", "mmm") are read from IPA; words like "baa" or "beep beep"
+    /// have no IPA and are read slowly instead.
+    private func playFriendSound() async {
+        if friend.ipa.isEmpty {
+            await voice.speak(friend.vowel, slowly: true)
+        } else {
+            await voice.speakSound(friend.vowel, ipa: friend.ipa)
+        }
     }
 
     // MARK: - Trying
@@ -204,6 +214,7 @@ final class VowelPracticeViewModel {
         guard result.peakLevel >= Self.voiceThreshold, result.duration >= Self.minimumVoiceSeconds else {
             return false
         }
+        guard friend.usesVowelCheck else { return true }
         return await vowelCheck.check(result, expecting: friend.ipa).isMatch
     }
 

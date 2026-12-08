@@ -109,10 +109,10 @@ struct SpeakingTests {
         #expect(!vm.soundChips.isEmpty)
     }
 
-    @Test func eachWordExerciseHasTwelveWords() {
+    @Test func eachWordExerciseHasTwentyWords() {
         let content = InMemoryContentRepository()
         for id in ["words.one-syllable", "words.two-syllable", "words.three-syllable", "words.four-plus-syllable"] {
-            #expect(content.exercise(id: id)?.items.count == 12, "\(id) should have 12 words")
+            #expect(content.exercise(id: id)?.items.count == 20, "\(id) should have 20 words")
         }
     }
 

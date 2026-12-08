@@ -79,7 +79,7 @@ extension DummyData {
 
         // Words: listen, say the word once, checked with speech recognition (Figma: 12 · Speech — Words).
         // Grouped by syllables (beats): 1, 2, 3, then 4 or more, each list shortest word first.
-        // Each exercise holds 12 words;
+        // Each exercise holds 20 words;
         // every practice picks 5 of them at random (WordsPracticeViewModel.wordsPerSession).
         // Pronunciation help splits every word by syllable: "dog" stays one part,
         // "ap · ple" is two, "ba · na · na" is three.
@@ -91,6 +91,11 @@ extension DummyData {
                 wordItem("Sun", parts: [("SUN", "sun")], accepted: ["sun", "son"]),
                 wordItem("Cat", parts: [("CAT", "cat")]),
                 wordItem("Dog", parts: [("DOG", "dog")]),
+                wordItem("Hat", parts: [("HAT", "hat")]),
+                wordItem("Bus", parts: [("BUS", "bus")]),
+                wordItem("Cup", parts: [("CUP", "cup")]),
+                wordItem("Pig", parts: [("PIG", "pig")]),
+                wordItem("Egg", parts: [("EGG", "egg")]),
                 wordItem("Fish", parts: [("FISH", "fish")]),
                 wordItem("Duck", parts: [("DUCK", "duck")]),
                 wordItem("Book", parts: [("BOOK", "book")]),
@@ -99,7 +104,10 @@ extension DummyData {
                 wordItem("Milk", parts: [("MILK", "milk")]),
                 wordItem("Tree", parts: [("TREE", "tree")]),
                 wordItem("Frog", parts: [("FROG", "frog")]),
-                wordItem("Star", parts: [("STAR", "star")])
+                wordItem("Star", parts: [("STAR", "star")]),
+                wordItem("Moon", parts: [("MOON", "moon")]),
+                wordItem("Bird", parts: [("BIRD", "bird")]),
+                wordItem("Kite", parts: [("KITE", "kite")])
             ]
         ),
         Exercise(
@@ -113,12 +121,20 @@ extension DummyData {
                 wordItem("Tiger", parts: [("TI", "tie"), ("GER", "gur")]),
                 wordItem("Water", parts: [("WA", "wah"), ("TER", "ter")]),
                 wordItem("Happy", parts: [("HA", "ha"), ("PPY", "pee")]),
+                wordItem("Panda", parts: [("PAN", "pan"), ("DA", "duh")]),
+                wordItem("Zebra", parts: [("ZE", "zee"), ("BRA", "bruh")]),
+                wordItem("Puppy", parts: [("PU", "pup"), ("PPY", "pee")]),
+                wordItem("Pizza", parts: [("PIZ", "peet"), ("ZA", "suh")]),
                 wordItem("Monkey", parts: [("MON", "mun"), ("KEY", "key")]),
                 wordItem("Window", parts: [("WIN", "win"), ("DOW", "doe")]),
                 wordItem("Pencil", parts: [("PEN", "pen"), ("CIL", "sull")]),
                 wordItem("Rabbit", parts: [("RA", "rah"), ("BBIT", "bit")]),
                 wordItem("Flower", parts: [("FLOW", "flaow"), ("ER", "er")], accepted: ["flower", "flour"]),
-                wordItem("Orange", parts: [("OR", "or"), ("ANGE", "inj")])
+                wordItem("Orange", parts: [("OR", "or"), ("ANGE", "inj")]),
+                wordItem("Rocket", parts: [("ROCK", "rock"), ("ET", "it")]),
+                wordItem("Turtle", parts: [("TUR", "ter"), ("TLE", "tull")]),
+                wordItem("Garden", parts: [("GAR", "gar"), ("DEN", "den")]),
+                wordItem("Doctor", parts: [("DOC", "dock"), ("TOR", "ter")])
             ]
         ),
         Exercise(
@@ -126,17 +142,25 @@ extension DummyData {
             title: "3 syllables", summary: "Three beats, like Ba-na-na",            // TODO(copy)
             illustration: "img_3_syllable",
             items: [
+                wordItem("Piano", parts: [("PI", "pee"), ("A", "an"), ("NO", "oh")]),
                 wordItem("Banana", parts: [("BA", "buh"), ("NA", "nan"), ("NA", "nuh")]),
                 wordItem("Tomato", parts: [("TO", "tuh"), ("MA", "may"), ("TO", "toe")]),
+                wordItem("Potato", parts: [("PO", "puh"), ("TA", "tay"), ("TO", "toe")]),
+                wordItem("Animal", parts: [("A", "an"), ("NI", "ih"), ("MAL", "mull")]),
+                wordItem("Family", parts: [("FA", "fam"), ("MI", "ih"), ("LY", "lee")]),
                 wordItem("Octopus", parts: [("OC", "ock"), ("TO", "tuh"), ("PUS", "puss")]),
                 wordItem("Bicycle", parts: [("BI", "bye"), ("CY", "sih"), ("CLE", "kul")]),
+                wordItem("Gorilla", parts: [("GO", "guh"), ("RI", "rill"), ("LLA", "luh")]),
+                wordItem("Holiday", parts: [("HO", "hol"), ("LI", "ih"), ("DAY", "day")]),
                 wordItem("Dinosaur", parts: [("DI", "die"), ("NO", "nuh"), ("SAUR", "sore")]),
                 wordItem("Elephant", parts: [("E", "eh"), ("LE", "luh"), ("PHANT", "funt")]),
                 wordItem("Kangaroo", parts: [("KAN", "kang"), ("GA", "guh"), ("ROO", "roo")]),
                 wordItem("Umbrella", parts: [("UM", "um"), ("BREL", "brel"), ("LA", "luh")]),
                 wordItem("Computer", parts: [("COM", "kum"), ("PU", "pew"), ("TER", "ter")]),
+                wordItem("Lollipop", parts: [("LO", "loll"), ("LLI", "ee"), ("POP", "pop")]),
                 wordItem("Pineapple", parts: [("PINE", "pine"), ("AP", "ap"), ("PLE", "pull")]),
                 wordItem("Butterfly", parts: [("BU", "buh"), ("TTER", "ter"), ("FLY", "fly")]),
+                wordItem("Spaghetti", parts: [("SPA", "spuh"), ("GHE", "get"), ("TTI", "ee")]),
                 wordItem("Strawberry", parts: [("STRAW", "straw"), ("BE", "beh"), ("RRY", "ree")])
             ]
         ),
@@ -146,8 +170,10 @@ extension DummyData {
             illustration: "img_4_or_more_syllable",
             items: [
                 wordItem("Avocado", parts: [("A", "ah"), ("VO", "voh"), ("CA", "kah"), ("DO", "doe")]),
+                wordItem("January", parts: [("JA", "jan"), ("NU", "you"), ("A", "air"), ("RY", "ee")]),
                 wordItem("Activity", parts: [("AC", "ack"), ("TI", "tih"), ("VI", "vih"), ("TY", "tee")]),
                 wordItem("Macaroni", parts: [("MA", "mah"), ("CA", "kuh"), ("RO", "roe"), ("NI", "nee")]),
+                wordItem("Elevator", parts: [("E", "el"), ("LE", "uh"), ("VA", "vay"), ("TOR", "ter")]),
                 wordItem("Alligator", parts: [("A", "ah"), ("LLI", "lih"), ("GA", "gay"), ("TOR", "ter")]),
                 wordItem("Escalator", parts: [("ES", "ess"), ("CA", "kuh"), ("LA", "lay"), ("TOR", "ter")]),
                 wordItem("Harmonica", parts: [("HAR", "har"), ("MO", "mah"), ("NI", "nih"), ("CA", "kuh")]),
@@ -155,8 +181,14 @@ extension DummyData {
                 wordItem("Helicopter", parts: [("HE", "heh"), ("LI", "lih"), ("COP", "kop"), ("TER", "ter")]),
                 wordItem("Calculator", parts: [("CAL", "kal"), ("CU", "kyuh"), ("LA", "lay"), ("TOR", "ter")]),
                 wordItem("Television", parts: [("TE", "teh"), ("LE", "luh"), ("VI", "vih"), ("SION", "zhun")]),
+                wordItem("Dictionary", parts: [("DIC", "dick"), ("TIO", "shun"), ("NA", "air"), ("RY", "ee")]),
+                wordItem("Motorcycle", parts: [("MO", "moe"), ("TOR", "ter"), ("CY", "sigh"), ("CLE", "kul")]),
+                wordItem("Rhinoceros", parts: [("RHI", "rye"), ("NOC", "noss"), ("E", "er"), ("ROS", "us")]),
                 wordItem("Caterpillar", parts: [("CA", "ka"), ("TER", "ter"), ("PI", "pih"), ("LLAR", "ler")]),
-                wordItem("Hippopotamus", parts: [("HI", "hih"), ("PPO", "poh"), ("PO", "pah"), ("TA", "tuh"), ("MUS", "muss")])
+                wordItem("Celebration", parts: [("CE", "sell"), ("LE", "uh"), ("BRA", "bray"), ("TION", "shun")]),
+                wordItem("Supermarket", parts: [("SU", "soo"), ("PER", "per"), ("MAR", "mar"), ("KET", "kit")]),
+                wordItem("Hippopotamus", parts: [("HI", "hih"), ("PPO", "poh"), ("PO", "pah"), ("TA", "tuh"), ("MUS", "muss")]),
+                wordItem("Kindergarten", parts: [("KIN", "kin"), ("DER", "der"), ("GAR", "gar"), ("TEN", "ten")])
             ]
         ),
 
@@ -176,9 +208,14 @@ extension DummyData {
             items: [
                 readingItem("phrase-good-night", "Good night, Grandma", syllables: ["grandma": "GRAND-ma"]),
                 readingItem("phrase-rainy-day", "A rainy day", syllables: ["rainy": "RAIN-y"]),
+                readingItem("phrase-happy-birthday", "Happy birthday, Leo", syllables: ["happy": "HAP-py", "birthday": "BIRTH-day"]),
+                readingItem("phrase-little-ducks", "Two little ducks", syllables: ["little": "LIT-tle"]),
                 readingItem("phrase-pencil-box", "My new pencil box", syllables: ["pencil": "PEN-cil"]),
                 readingItem("phrase-teddy-bear", "My favourite teddy bear", syllables: ["favourite": "FA-vour-ite", "teddy": "TED-dy"]),
-                readingItem("phrase-cold-water", "A glass of cold water", syllables: ["water": "WA-ter"])
+                readingItem("phrase-red-ball", "A big red ball"),
+                readingItem("phrase-school-bus", "The yellow school bus", syllables: ["yellow": "YEL-low"]),
+                readingItem("phrase-cold-water", "A glass of cold water", syllables: ["water": "WA-ter"]),
+                readingItem("phrase-warm-soup", "A bowl of warm soup")
             ]
         ),
 
@@ -192,7 +229,12 @@ extension DummyData {
             repetitions: 3,
             items: [
                 readingItem("short-hungry", "I am hungry.", syllables: ["hungry": "HUN-gry"]),
+                readingItem("short-dogs-run", "Dogs can run."),
+                readingItem("short-sun-hot", "The sun is hot."),
+                readingItem("short-apples", "I like red apples.", syllables: ["apples": "AP-ples"]),
                 readingItem("short-shoes", "My shoes are too small."),
+                readingItem("short-baby", "The baby is sleeping now.", syllables: ["baby": "BA-by", "sleeping": "SLEEP-ing"]),
+                readingItem("short-rainbow", "I can see a big rainbow.", syllables: ["rainbow": "RAIN-bow"]),
                 readingItem("short-park", "We are going to the park today.", syllables: ["going": "GO-ing", "today": "to-DAY"])
             ]
         ),
@@ -206,8 +248,14 @@ extension DummyData {
             illustration: "ex_sentences-combined-sentences",
             repetitions: 2,
             items: [
+                readingItem("combined-milk-juice", "Do you want milk or juice?"),
+                readingItem("combined-cats-dogs", "I like cats and I like dogs."),
                 readingItem("combined-play-rain", "I want to play, but it is raining.", syllables: ["raining": "RAIN-ing"]),
-                readingItem("combined-cold-jacket", "I am cold, so I will wear my jacket.", syllables: ["jacket": "JACK-et"])
+                readingItem("combined-sun-outside", "The sun came out, so we went outside.", syllables: ["outside": "OUT-side"]),
+                readingItem("combined-tired-homework", "I was tired, but I finished my homework.", syllables: ["tired": "TI-red", "finished": "FIN-ished", "homework": "HOME-work"]),
+                readingItem("combined-cold-jacket", "I am cold, so I will wear my jacket.", syllables: ["jacket": "JACK-et"]),
+                readingItem("combined-walk-bus", "We can walk to school or take the bus."),
+                readingItem("combined-pancakes", "Mom made pancakes and I ate three of them.", syllables: ["pancakes": "PAN-cakes"])
             ]
         ),
 
@@ -224,6 +272,16 @@ extension DummyData {
                     "paragraph-morning",
                     "Every morning, I wake up early. I brush my teeth and eat my breakfast. Then Mom walks me to school.",
                     syllables: ["every": "EV-ery", "morning": "MOR-ning", "early": "EAR-ly", "breakfast": "BREAK-fast"]
+                ),
+                readingItem(
+                    "paragraph-dog-max",
+                    "My dog is called Max. He loves to play with his ball. Every evening, we go for a walk in the park.",
+                    syllables: ["every": "EV-ery", "evening": "EVE-ning"]
+                ),
+                readingItem(
+                    "paragraph-birthday",
+                    "Today is my birthday. Grandma baked a big chocolate cake for me. All my friends came to my party, and we sang happy songs together.",
+                    syllables: ["today": "to-DAY", "birthday": "BIRTH-day", "grandma": "GRAND-ma", "chocolate": "CHOC-o-late", "party": "PAR-ty", "happy": "HAP-py", "together": "to-GETH-er"]
                 )
             ]
         ),
