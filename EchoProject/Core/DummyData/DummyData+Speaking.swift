@@ -210,12 +210,22 @@ extension DummyData {
                 readingItem("phrase-rainy-day", "A rainy day", syllables: ["rainy": "RAIN-y"]),
                 readingItem("phrase-happy-birthday", "Happy birthday, Leo", syllables: ["happy": "HAP-py", "birthday": "BIRTH-day"]),
                 readingItem("phrase-little-ducks", "Two little ducks", syllables: ["little": "LIT-tle"]),
+                readingItem("phrase-thank-you", "Thank you, Mom"),
+                readingItem("phrase-good-morning", "Good morning, Mia", syllables: ["morning": "MOR-ning"]),
+                readingItem("phrase-soft-kitten", "A soft kitten", syllables: ["kitten": "KIT-ten"]),
+                readingItem("phrase-three-balloons", "Three blue balloons", syllables: ["balloons": "bal-LOONS"]),
+                readingItem("phrase-sunny-park", "A sunny park", syllables: ["sunny": "SUN-ny"]),
                 readingItem("phrase-pencil-box", "My new pencil box", syllables: ["pencil": "PEN-cil"]),
                 readingItem("phrase-teddy-bear", "My favourite teddy bear", syllables: ["favourite": "FA-vour-ite", "teddy": "TED-dy"]),
                 readingItem("phrase-red-ball", "A big red ball"),
                 readingItem("phrase-school-bus", "The yellow school bus", syllables: ["yellow": "YEL-low"]),
+                readingItem("phrase-green-frog", "A tiny green frog", syllables: ["tiny": "TI-ny"]),
+                readingItem("phrase-my-bike", "My shiny red bike", syllables: ["shiny": "SHI-ny"]),
+                readingItem("phrase-big-tree", "The tall green tree"),
                 readingItem("phrase-cold-water", "A glass of cold water", syllables: ["water": "WA-ter"]),
-                readingItem("phrase-warm-soup", "A bowl of warm soup")
+                readingItem("phrase-warm-soup", "A bowl of warm soup"),
+                readingItem("phrase-chocolate-cake", "A piece of chocolate cake", syllables: ["chocolate": "CHOC-o-late"]),
+                readingItem("phrase-ice-cream", "Two scoops of ice cream")
             ]
         ),
 
@@ -230,12 +240,20 @@ extension DummyData {
             items: [
                 readingItem("short-hungry", "I am hungry.", syllables: ["hungry": "HUN-gry"]),
                 readingItem("short-dogs-run", "Dogs can run."),
+                readingItem("short-birds-sing", "Birds can sing."),
                 readingItem("short-sun-hot", "The sun is hot."),
                 readingItem("short-apples", "I like red apples.", syllables: ["apples": "AP-ples"]),
+                readingItem("short-cat-sleeps", "The cat is sleeping.", syllables: ["sleeping": "SLEEP-ing"]),
+                readingItem("short-milk", "I drink my milk."),
                 readingItem("short-shoes", "My shoes are too small."),
                 readingItem("short-baby", "The baby is sleeping now.", syllables: ["baby": "BA-by", "sleeping": "SLEEP-ing"]),
+                readingItem("short-tall", "My dad is very tall.", syllables: ["very": "VER-y"]),
+                readingItem("short-blue-car", "We have a blue car."),
+                readingItem("short-books", "I love to read books."),
+                readingItem("short-raining", "It is raining outside today.", syllables: ["raining": "RAIN-ing", "outside": "OUT-side", "today": "to-DAY"]),
                 readingItem("short-rainbow", "I can see a big rainbow.", syllables: ["rainbow": "RAIN-bow"]),
-                readingItem("short-park", "We are going to the park today.", syllables: ["going": "GO-ing", "today": "to-DAY"])
+                readingItem("short-park", "We are going to the park today.", syllables: ["going": "GO-ing", "today": "to-DAY"]),
+                readingItem("short-grandpa", "Grandpa reads me a story at night.", syllables: ["grandpa": "GRAND-pa", "story": "STO-ry"])
             ]
         ),
 
@@ -248,14 +266,22 @@ extension DummyData {
             illustration: "ex_sentences-combined-sentences",
             repetitions: 2,
             items: [
+                readingItem("combined-tea-coffee", "Is it tea or coffee?", syllables: ["coffee": "COF-fee"]),
                 readingItem("combined-milk-juice", "Do you want milk or juice?"),
                 readingItem("combined-cats-dogs", "I like cats and I like dogs."),
+                readingItem("combined-run-jump", "I can run and I can jump."),
                 readingItem("combined-play-rain", "I want to play, but it is raining.", syllables: ["raining": "RAIN-ing"]),
                 readingItem("combined-sun-outside", "The sun came out, so we went outside.", syllables: ["outside": "OUT-side"]),
                 readingItem("combined-tired-homework", "I was tired, but I finished my homework.", syllables: ["tired": "TI-red", "finished": "FIN-ished", "homework": "HOME-work"]),
+                readingItem("combined-small-strong", "The ant is small, but it is strong."),
+                readingItem("combined-hungry-ate", "I was hungry, so I ate an apple.", syllables: ["hungry": "HUN-gry", "apple": "AP-ple"]),
                 readingItem("combined-cold-jacket", "I am cold, so I will wear my jacket.", syllables: ["jacket": "JACK-et"]),
                 readingItem("combined-walk-bus", "We can walk to school or take the bus."),
-                readingItem("combined-pancakes", "Mom made pancakes and I ate three of them.", syllables: ["pancakes": "PAN-cakes"])
+                readingItem("combined-pancakes", "Mom made pancakes and I ate three of them.", syllables: ["pancakes": "PAN-cakes"]),
+                readingItem("combined-dark-light", "It got dark, so Dad turned on the light."),
+                readingItem("combined-late-bus", "We were late, but the bus waited for us.", syllables: ["waited": "WAIT-ed"]),
+                readingItem("combined-red-blue", "Do you want the red cup or the blue cup?"),
+                readingItem("combined-sister-draw", "My sister likes to draw and I like to sing.", syllables: ["sister": "SIS-ter"])
             ]
         ),
 
@@ -282,6 +308,31 @@ extension DummyData {
                     "paragraph-birthday",
                     "Today is my birthday. Grandma baked a big chocolate cake for me. All my friends came to my party, and we sang happy songs together.",
                     syllables: ["today": "to-DAY", "birthday": "BIRTH-day", "grandma": "GRAND-ma", "chocolate": "CHOC-o-late", "party": "PAR-ty", "happy": "HAP-py", "together": "to-GETH-er"]
+                ),
+                readingItem(
+                    "paragraph-garden",
+                    "We have a small garden. Mom grows tomatoes and pink flowers. I help her water the plants every day.",
+                    syllables: ["garden": "GAR-den", "tomatoes": "to-MA-toes", "flowers": "FLOW-ers", "water": "WA-ter", "every": "EV-ery"]
+                ),
+                readingItem(
+                    "paragraph-rain",
+                    "It rained all day. I stayed inside and built a tower with my blocks. When the rain stopped, we jumped in the puddles.",
+                    syllables: ["inside": "in-SIDE", "tower": "TOW-er", "puddles": "PUD-dles"]
+                ),
+                readingItem(
+                    "paragraph-zoo",
+                    "Last Sunday, we went to the zoo. We saw a tall giraffe and a sleepy lion. The monkeys were jumping from tree to tree.",
+                    syllables: ["sunday": "SUN-day", "giraffe": "gi-RAFFE", "sleepy": "SLEEP-y", "lion": "LI-on", "monkeys": "MON-keys", "jumping": "JUMP-ing"]
+                ),
+                readingItem(
+                    "paragraph-beach",
+                    "In summer, we go to the beach. I build sandcastles and look for shells. The water is cold, but I still love to swim.",
+                    syllables: ["summer": "SUM-mer", "sandcastles": "SAND-cas-tles", "water": "WA-ter"]
+                ),
+                readingItem(
+                    "paragraph-bedtime",
+                    "At bedtime, I put on my pyjamas. Dad reads me a story about a brave little bear. Then I hug my teddy and fall asleep.",
+                    syllables: ["bedtime": "BED-time", "pyjamas": "py-JA-mas", "story": "STO-ry", "little": "LIT-tle", "teddy": "TED-dy", "asleep": "a-SLEEP"]
                 )
             ]
         ),
