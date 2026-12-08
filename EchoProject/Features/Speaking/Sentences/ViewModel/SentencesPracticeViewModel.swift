@@ -74,18 +74,33 @@ final class SentencesPracticeViewModel {
     /// Ends the passage when the words stop near the end (see `IdleEnd`).
     private var endTimer: Task<Void, Never>?
 
+    /// Each category has a bigger pool of passages than one practice uses (`repetitions`).
+    /// In the app a different random set is picked each time (`random`), kept in the pool's
+    /// easy-to-hard order. Tests pass `random: false` and get the first ones, so they stay predictable.
+    static func passagesForThisPractice(pool: [ReadingPassage], count: Int, random: Bool) -> [ReadingPassage] {
+        let count = count > 0 ? min(count, pool.count) : pool.count
+        guard random else { return Array(pool.prefix(count)) }
+        let picked = Set(pool.indices.shuffled().prefix(count))
+        return pool.indices.filter(picked.contains).map { pool[$0] }
+    }
+
     init(
         exerciseId: String,
         content: any ContentRepository,
         reader: any ReadAloudService,
         voice: any SpeechSynthesisService,
         progress: any ProgressRepository,
-        router: AppRouter
+        router: AppRouter,
+        picksRandomPassages: Bool = false
     ) {
         let exercise = content.exercise(id: exerciseId)
         self.exerciseId = exerciseId
         self.title = exercise?.title ?? "Sentences"
-        let passages = (exercise?.items ?? []).map(ReadingPassage.init)
+        let passages = Self.passagesForThisPractice(
+            pool: (exercise?.items ?? []).map(ReadingPassage.init),
+            count: exercise?.repetitions ?? 0,
+            random: picksRandomPassages
+        )
         self.passages = passages
         self.tracker = ReadingTracker(words: passages.first?.words.map(\.spoken) ?? [])
         self.reader = reader
