@@ -44,7 +44,7 @@ extension DummyData {
             title: "Conversation",
             subtitle: "Practise a real-life chat",                  // TODO(copy)
             illustration: "level_conversation",
-            exerciseIds: ["conversation.ice-cream-shop"]
+            exerciseIds: ["conversation.ice-cream-shop", "conversation.doctor-visit", "conversation.new-friend"]
         )
     ]
 
@@ -370,6 +370,87 @@ extension DummyData {
                     confirmation: "{choice} on top, lovely!"
                 )
             ]
+        ),
+        // Doctor Visit: Mia is the doctor. 4 turns; a calm, familiar check-up routine.
+        Exercise(
+            id: "conversation.doctor-visit", levelId: "speaking.conversation", type: .conversation,
+            title: "Doctor Visit", summary: "Tell the doctor how you feel",
+            illustration: "ex_conversation-doctor",
+            repetitions: 1,
+            items: [
+                conversationTurn(
+                    "doctor-what-hurts",
+                    question: "Hello! I'm Doctor Mia. What hurts today? Your tummy, your head or your knee?",
+                    choices: ["Tummy", "Head", "Knee"],
+                    confirmation: "Oh, your {choice}. Let me take a look.",
+                    prompt: "Tell the doctor your answer.", choicePictures: false
+                ),
+                conversationTurn(
+                    "doctor-which-arm",
+                    question: "Let me check your arm. Which one, left or right?",
+                    choices: ["Left", "Right"],
+                    confirmation: "Your {choice} arm, perfect.",
+                    prompt: "Tell the doctor your answer.", choicePictures: false
+                ),
+                conversationTurn(
+                    "doctor-sticker",
+                    question: "You were very brave! Do you want a star sticker or a heart sticker?",
+                    choices: ["Star", "Heart"],
+                    confirmation: "A {choice} sticker, just for you!",
+                    prompt: "Tell the doctor your answer.", choicePictures: false
+                ),
+                conversationTurn(
+                    "doctor-drink",
+                    question: "Last thing. Would you like some water or some juice?",
+                    choices: ["Water", "Juice"],
+                    confirmation: "{choice}, here you are.",
+                    prompt: "Tell the doctor your answer.", choicePictures: false
+                )
+            ]
+        ),
+        // New Friend: Mia meets the child at the park. 5 turns of small talk and making a plan.
+        Exercise(
+            id: "conversation.new-friend", levelId: "speaking.conversation", type: .conversation,
+            title: "New Friend", summary: "Make a friend at the park",
+            illustration: "ex_conversation-park",
+            repetitions: 1,
+            items: [
+                conversationTurn(
+                    "friend-who-came",
+                    question: "Hi! I'm Mia. Did you come to the park with your mom, your dad or your grandma?",
+                    choices: ["Mom", "Dad", "Grandma"],
+                    confirmation: "Say hi to your {choice} for me!",
+                    prompt: "Answer your new friend.", choicePictures: false
+                ),
+                conversationTurn(
+                    "friend-pets",
+                    question: "Do you like dogs or cats more?",
+                    choices: ["Dogs", "Cats"],
+                    confirmation: "{choice} are so cute!",
+                    prompt: "Answer your new friend.", choicePictures: false
+                ),
+                conversationTurn(
+                    "friend-play",
+                    question: "What should we play on? The slide, the swings or the sandbox?",
+                    choices: ["Slide", "Swings", "Sandbox"],
+                    confirmation: "The {choice}, fun!",
+                    prompt: "Answer your new friend.", choicePictures: false
+                ),
+                conversationTurn(
+                    "friend-colour",
+                    question: "What is your favourite colour? Red, blue or yellow?",
+                    choices: ["Red", "Blue", "Yellow"],
+                    confirmation: "I love {choice} too!",
+                    prompt: "Answer your new friend.", choicePictures: false
+                ),
+                conversationTurn(
+                    "friend-tomorrow",
+                    question: "Shall we play again tomorrow, in the morning or in the evening?",
+                    choices: ["Morning", "Evening"],
+                    confirmation: "See you in the {choice}!",
+                    prompt: "Answer your new friend.", choicePictures: false
+                )
+            ]
         )
     ]
 
@@ -392,16 +473,18 @@ extension DummyData {
     /// what she is asking about (flavours, cup and cone, toppings).
     /// "img_choice_<choice>" (e.g. "img_choice_chocolate") is the picture for each choice.
     private static func conversationTurn(_ id: String, question: String, choices: [String],
-                                         background: String, confirmation: String) -> ExerciseItem {
+                                         background: String? = nil, confirmation: String,
+                                         prompt: String = "Tell the shopkeeper what you would like.",
+                                         choicePictures: Bool = true) -> ExerciseItem {
         ExerciseItem(
             id: id,
-            prompt: "Tell the shopkeeper what you would like.",
+            prompt: prompt,
             image: background,
             text: question,
             speaker: .mia,
             options: choices.map { choice in
                 let key = choice.lowercased()
-                return Option(id: "\(id)-\(key)", label: choice, image: "img_choice_\(key)")
+                return Option(id: "\(id)-\(key)", label: choice, image: choicePictures ? "img_choice_\(key)" : nil)
             },
             hint: confirmation,
             acceptedAnswers: choices.map { $0.lowercased() }
