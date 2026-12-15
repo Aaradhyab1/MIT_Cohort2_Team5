@@ -37,6 +37,9 @@ final class ConversationViewModel {
 
     private let exerciseId: String
     private let turns: [ConversationTurn]
+    /// Who Mia plays and which pictures go behind the chat.
+    let scene: ConversationScene
+
     private let recording: any RecordingService
     private let speech: any SpeechRecognitionService
     private let voice: any SpeechSynthesisService
@@ -68,6 +71,7 @@ final class ConversationViewModel {
         self.exerciseId = exerciseId
         self.title = exercise?.title ?? "Conversation"
         self.turns = (exercise?.items ?? []).map(ConversationTurn.init)
+        self.scene = ConversationScene.forExercise(exerciseId)
         self.recording = recording
         self.speech = speech
         self.voice = voice
@@ -93,8 +97,16 @@ final class ConversationViewModel {
     /// Full-screen shop for this turn; the counter shows what Mia is asking about.
     /// Stays on the last turn's picture while she says "Here you go!".
     var backgroundImageName: String? {
-        (currentTurn ?? turns.last)?.imageName
+        (currentTurn ?? turns.last)?.imageName ?? scene.turnBackground
     }
+
+    /// The ice cream on the counter at the end; nil for conversations without one.
+    var finishedPictureName: String? {
+        scene.showsOrderPicture ? iceCreamImageName : nil
+    }
+
+    /// "Listen to the doctor…"
+    var listenText: String { "Listen to \(scene.partner)…" }
 
     /// Picture slot for the finished ice cream, named after the choices:
     /// "img_icecream_chocolate_cone_sprinkles".
@@ -259,7 +271,7 @@ final class ConversationViewModel {
         let confirmation = turn.confirmation(for: choice)
         turnIndex += 1
         if currentTurn == nil {
-            say(confirmation + " Here you go! Your ice cream is ready.", then: .finished)
+            say(confirmation + " " + scene.spokenEnding, then: .finished)
         } else {
             askCurrentQuestion(after: confirmation)
         }

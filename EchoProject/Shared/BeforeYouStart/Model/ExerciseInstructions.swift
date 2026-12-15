@@ -107,11 +107,31 @@ struct ExerciseInstructions {
     /// The steps for one exercise. Same as `forType`, except Sounds, which shares its
     /// template with Words but plays differently.
     static func forExercise(_ exercise: Exercise) -> ExerciseInstructions {
+        if exercise.id == "conversation.doctor-visit" {
+            return ExerciseInstructions(steps: doctorSteps, itemWord: "turns")
+        }
+        if exercise.id == "conversation.new-friend" {
+            return ExerciseInstructions(steps: newFriendSteps, itemWord: "turns")
+        }
         if exercise.levelId == "speaking.sounds" {
             return ExerciseInstructions(steps: soundFriendSteps, itemWord: "sounds")
         }
         return forType(exercise.type)
     }
+
+    /// Doctor Visit: Mia is the doctor.
+    private static let doctorSteps = makeSteps([
+        ("Listen to the doctor", "Doctor Mia asks a question with 2 or 3 choices."),
+        ("Say your choice", "The microphone turns on by itself."),
+        ("Get your sticker", "Answer all her questions to finish.")
+    ])
+
+    /// New Friend: Mia meets the child at the park.
+    private static let newFriendSteps = makeSteps([
+        ("Listen to your new friend", "Mia asks about you, with 2 or 3 choices."),
+        ("Say your choice", "The microphone turns on by itself."),
+        ("Make a plan", "Answer all her questions to plan your playdate.")
+    ])
 
     /// Every Sounds exercise: the sound-friend game with stars.
     private static let soundFriendSteps = makeSteps([
