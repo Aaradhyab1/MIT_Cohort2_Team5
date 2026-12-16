@@ -6,6 +6,9 @@ struct OnboardingOverlay<Content: View>: View {
     let title: String
     let subtitle: String
     let onClose: () -> Void
+    /// Pinned panels stay at a fixed spot near the top and grow downward
+    /// (used when the content changes height, like the level dropdown).
+    var pinnedToTop: Bool = false
     @ViewBuilder let content: () -> Content
 
     var body: some View {
@@ -55,6 +58,8 @@ struct OnboardingOverlay<Content: View>: View {
             .overlay(shape.stroke(.white.opacity(0.95), lineWidth: 1))
             .echoShadow(.overlaySheet)
             .padding(.horizontal, 24)
+            .padding(.top, pinnedToTop ? 120 : 0)
+            .frame(maxHeight: .infinity, alignment: pinnedToTop ? .top : .center)
             .accessibilityAddTraits(.isModal)
         }
     }

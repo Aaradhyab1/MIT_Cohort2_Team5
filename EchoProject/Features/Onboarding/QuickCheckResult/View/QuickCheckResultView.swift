@@ -42,6 +42,14 @@ struct QuickCheckResultView: View {
                     .padding(.top, 18)
                     .padding(.horizontal, 4)
                 }
+
+                if let note = vm.hearingAgeNote {
+                    Text(note)
+                        .echoFont(.supporting)
+                        .foregroundStyle(EchoColor.textSecondary)
+                        .padding(.top, EchoSpacing.m)
+                        .padding(.horizontal, 4)
+                }
             }
             .multilineTextAlignment(.center)
             .padding(.horizontal, EchoSpacing.screenHorizontal)

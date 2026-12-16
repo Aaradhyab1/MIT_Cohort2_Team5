@@ -31,6 +31,37 @@ final class ChildProfileViewModel {
         return formatter
     }()
 
+    /// Activation date is month and year only: parents rarely remember the exact day.
+    private static let monthYearFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "MM/yyyy"
+        return formatter
+    }()
+
+    /// "mm/dd/yyyy" or "mm/yyyy": shown while the field is empty.
+    func placeholder(for field: DateField) -> String {
+        field == .activationDate ? "mm/yyyy" : "mm/dd/yyyy"
+    }
+
+    /// The open sheet asks for month and year only (activation date).
+    var isMonthYearOnly: Bool { editingField == .activationDate }
+
+    /// Years the month/year picker offers: from the birth year (or 20 years back) to this year.
+    var draftYears: [Int] {
+        let cal = Calendar.current
+        let last = cal.component(.year, from: today())
+        let first = dateOfBirth.map { cal.component(.year, from: $0) } ?? last - 20
+        return Array(first...last)
+    }
+
+    /// Sets the draft to the 1st of the chosen month, kept inside the allowed range.
+    func setDraft(month: Int, year: Int) {
+        let cal = Calendar.current
+        let date = cal.date(from: DateComponents(year: year, month: month, day: 1)) ?? draftDate
+        draftDate = min(max(date, cal.startOfMonth(draftRange.lowerBound)), draftRange.upperBound)
+    }
+
     init(router: AppRouter, profile: any ProfileRepository, today: @escaping () -> Date = Date.init) {
         self.router = router
         self.profile = profile
@@ -44,7 +75,9 @@ final class ChildProfileViewModel {
 
     /// "11/19/2021", or nil while the field is empty (the View shows "mm/dd/yyyy").
     func text(for field: DateField) -> String? {
-        date(for: field).map { Self.formatter.string(from: $0) }
+        date(for: field).map {
+            field == .activationDate ? Self.monthYearFormatter.string(from: $0) : Self.formatter.string(from: $0)
+        }
     }
 
     /// Title of the calendar sheet.
@@ -129,5 +162,11 @@ final class ChildProfileViewModel {
         case .dateOfBirth: Calendar.current.date(byAdding: .year, value: -3, to: today()) ?? today()
         case .activationDate: today()
         }
+    }
+}
+
+private extension Calendar {
+    func startOfMonth(_ date: Date) -> Date {
+        self.date(from: dateComponents([.year, .month], from: date)) ?? date
     }
 }

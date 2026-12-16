@@ -88,6 +88,7 @@ struct EchoIconButton: View {
                 .font(.system(size: 20))
                 .foregroundStyle(.black)
                 .frame(width: 44, height: 44)
+                .contentShape(.circle)   // whole circle is tappable, not just the glyph
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .circle)

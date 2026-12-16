@@ -50,10 +50,12 @@ struct ChildProfileView: View {
 
     private var form: some View {
         VStack(spacing: 18.5) {
-            DateFieldRow(title: "Date of birth", value: vm.text(for: .dateOfBirth)) {
+            DateFieldRow(title: "Date of birth", value: vm.text(for: .dateOfBirth),
+                         placeholder: vm.placeholder(for: .dateOfBirth)) {
                 vm.didTapField(.dateOfBirth)
             }
-            DateFieldRow(title: "Aid or implant activation date", value: vm.text(for: .activationDate)) {
+            DateFieldRow(title: "Aid or implant activation date", value: vm.text(for: .activationDate),
+                         placeholder: vm.placeholder(for: .activationDate)) {
                 vm.didTapField(.activationDate)
             }
 
@@ -79,9 +81,15 @@ struct ChildProfileView: View {
 
     private var calendarSheet: some View {
         NavigationStack {
-            DatePicker(vm.editingTitle, selection: $vm.draftDate, in: vm.draftRange, displayedComponents: .date)
-                .datePickerStyle(.graphical)
-                .labelsHidden()
+            Group {
+                if vm.isMonthYearOnly {
+                    monthYearPicker
+                } else {
+                    DatePicker(vm.editingTitle, selection: $vm.draftDate, in: vm.draftRange, displayedComponents: .date)
+                        .datePickerStyle(.graphical)
+                        .labelsHidden()
+                }
+            }
                 .padding(.horizontal, EchoSpacing.l)
                 .navigationTitle(vm.editingTitle)
                 .navigationBarTitleDisplayMode(.inline)
@@ -94,7 +102,27 @@ struct ChildProfileView: View {
                     }
                 }
         }
-        .presentationDetents([.height(480)])
+        .presentationDetents([vm.isMonthYearOnly ? .height(320) : .height(480)])
+    }
+
+    /// Month and year wheels for the activation date (no day).
+    private var monthYearPicker: some View {
+        let cal = Calendar.current
+        let month = cal.component(.month, from: vm.draftDate)
+        let year = cal.component(.year, from: vm.draftDate)
+        return HStack(spacing: 0) {
+            Picker("Month", selection: Binding(get: { month }, set: { vm.setDraft(month: $0, year: year) })) {
+                ForEach(1...12, id: \.self) { m in
+                    Text(cal.monthSymbols[m - 1]).tag(m)
+                }
+            }
+            Picker("Year", selection: Binding(get: { year }, set: { vm.setDraft(month: month, year: $0) })) {
+                ForEach(vm.draftYears, id: \.self) { y in
+                    Text(String(y)).tag(y)
+                }
+            }
+        }
+        .pickerStyle(.wheel)
     }
 }
 
@@ -104,6 +132,7 @@ private struct DateFieldRow: View {
     let title: String
     /// Nil while no date is chosen.
     let value: String?
+    var placeholder = "mm/dd/yyyy"
     let action: () -> Void
 
     var body: some View {
@@ -117,7 +146,7 @@ private struct DateFieldRow: View {
                         .font(.system(size: 18))
                         .foregroundStyle(EchoColor.accent)
                 }
-                Text(value ?? "mm/dd/yyyy")
+                Text(value ?? placeholder)
                     .echoFont(.body)
                     .foregroundStyle(value == nil ? EchoColor.fieldPlaceholder : EchoColor.textPrimary)
                     .frame(height: 27)
@@ -133,7 +162,7 @@ private struct DateFieldRow: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
         .accessibilityValue(value ?? "Not set")
-        .accessibilityHint("Opens a calendar")
+        .accessibilityHint(placeholder == "mm/yyyy" ? "Opens month and year" : "Opens a calendar")
     }
 }
 
