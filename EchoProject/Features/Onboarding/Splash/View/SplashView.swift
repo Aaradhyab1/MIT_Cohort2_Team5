@@ -57,7 +57,7 @@ struct SplashView: View {
                 .frame(width: glowSize * 1.3, height: glowSize * 1.3)
 
             ZStack(alignment: .topLeading) {
-                // Figma "Echo art": Echo with his grass mound, exported as one transparent picture.
+                // "Echo art": Echo on the same grass mound and front grass as the About-the-child screen, as one transparent picture.
                 // It is 372 × 235 pt and starts 81 pt left of and 6 pt above the 210 pt square.
                 EchoAssetImage(name: "img_echo_art")
                     .frame(width: 372, height: 235)
