@@ -31,4 +31,9 @@ struct SoundFriend: Identifiable, Hashable {
     /// True for vowels: the try must also match the vowel. Other sounds only need a clear
     /// voice (loud and long enough).
     var usesVowelCheck = true
+
+    /// Plain-text spelling the voice reads instead of the IPA ("ah" for "aaa").
+    /// Vowels use it because on a real iPhone the IPA vowel was spoken twice
+    /// ("aaa… aaa"), while plain text is always spoken once.
+    var spoken: String? = nil
 }

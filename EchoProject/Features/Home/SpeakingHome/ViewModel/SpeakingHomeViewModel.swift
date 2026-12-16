@@ -8,6 +8,9 @@ import Observation
 final class SpeakingHomeViewModel {
     private(set) var greeting = ""
     private(set) var todaysPractice: TodaysPractice?
+    /// Picture above "Start exercise": the exercise's own hero image, or nil for the
+    /// original Leo on his grass mound with animated sound waves (always on Speech Sounds).
+    private(set) var heroImageName: String?
     private(set) var skillCards: [SkillCard] = []
     private(set) var conversation: ConversationInfo?
     /// Level that "See all" opens: every conversation.
@@ -65,6 +68,7 @@ final class SpeakingHomeViewModel {
         } else {
             todaysPractice = nil
         }
+        heroImageName = current?.order == Self.leoHeroSkill ? nil : todaysPractice?.heroImageName
 
         skillCards = practiceLevels.map { level in
             let minutes = content.exercises(inLevel: level.id).first?.durationMinutes ?? 5
@@ -121,4 +125,7 @@ final class SpeakingHomeViewModel {
         let p = progress.progress(for: exerciseId)
         return p.completedCount > 0 && !p.isComplete
     }
+
+    /// The skill whose hero always shows Leo calling out on the grass (Speech Sounds).
+    private static let leoHeroSkill = 1
 }

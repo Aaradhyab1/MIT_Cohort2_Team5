@@ -17,7 +17,7 @@ struct SpeakingHomeView: View {
 
                 if let practice = vm.todaysPractice {
                     TodayPracticeCard(practice: practice, onStart: vm.didTapStart) {
-                        SpeakingHeroArt(imageName: practice.heroImageName)
+                        SpeakingHeroArt(imageName: vm.heroImageName)
                     }
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
                 }

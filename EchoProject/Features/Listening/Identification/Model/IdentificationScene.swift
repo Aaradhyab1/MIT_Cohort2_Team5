@@ -60,11 +60,13 @@ struct IdentificationScene {
     }
 
     /// The four mats, in reading order: top-left, top-right, bottom-left, bottom-right.
+    /// The front row sits 32 pt higher than in Figma, so the "Start exercise" button
+    /// doesn't touch the flute and harmonium.
     private static let mats: [CGRect] = [
         CGRect(x: 38, y: 556, width: 140, height: 34),
         CGRect(x: 212, y: 556, width: 160, height: 34),
-        CGRect(x: 40, y: 726, width: 140, height: 34),
-        CGRect(x: 212, y: 728, width: 160, height: 34)
+        CGRect(x: 40, y: 694, width: 140, height: 34),
+        CGRect(x: 212, y: 696, width: 160, height: 34)
     ]
 
     /// Instruments: guitar and drums at the back, flute and harmonium at the front.
@@ -77,9 +79,9 @@ struct IdentificationScene {
             "drums": Slot(art: "img_instrument_drums",
                           artFrame: CGRect(x: 215, y: 445, width: 153, height: 133), mat: mats[1]),
             "flute": Slot(art: "img_instrument_flute",
-                          artFrame: CGRect(x: 45, y: 697, width: 131, height: 47), mat: mats[2]),
+                          artFrame: CGRect(x: 45, y: 665, width: 131, height: 47), mat: mats[2]),
             "harmonium": Slot(art: "img_instrument_harmonium",
-                              artFrame: CGRect(x: 224, y: 669, width: 137, height: 80), mat: mats[3])
+                              artFrame: CGRect(x: 224, y: 637, width: 137, height: 80), mat: mats[3])
         ]
     )
 

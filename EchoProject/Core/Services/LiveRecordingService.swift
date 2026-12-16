@@ -49,6 +49,7 @@ final class LiveRecordingService: RecordingService {
     private var player: AVAudioPlayer?
     private var meterTask: Task<Void, Never>?
     private var loudestLevel: Double = 0
+    private(set) var currentLevel: Double = 0
 
     func requestPermission() async -> Bool {
         switch AVAudioApplication.shared.recordPermission {
@@ -110,6 +111,7 @@ final class LiveRecordingService: RecordingService {
         meterTask?.cancel()
         meterTask = nil
         isRecording = false
+        currentLevel = 0
 
         guard let recorder else {
             return RecordingResult(fileName: nil, duration: 0, peakLevel: 0)
@@ -165,6 +167,7 @@ final class LiveRecordingService: RecordingService {
         recorder.updateMeters()
         let decibels = Double(recorder.peakPower(forChannel: 0))   // -160 (silence) ... 0 (loudest)
         let level = pow(10, decibels / 20)                          // the same loudness on a 0 ... 1 scale
+        currentLevel = level
         loudestLevel = max(loudestLevel, level)
     }
 }

@@ -242,10 +242,17 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
     private let liveEngine = AVAudioEngine()
     private var liveRequest: SFSpeechAudioBufferRecognitionRequest?
     private var liveTask: SFSpeechRecognitionTask?
+    /// Set once on-device live captions have failed on this iPhone (no downloaded English
+    /// model, or a different phone language); Apple's server recogniser is used after that.
+    private var liveOnDeviceFailed = false
+    /// Goes up with every start and stop, so a late error from an old session is ignored.
+    private var liveSession = 0
 
     /// Streams the microphone into Apple's SFSpeechRecognizer with partial results on.
     func startListening(expecting: [String], onHeard: @escaping @MainActor (String) -> Void) {
         stopListening()
+        liveSession += 1
+        let thisSession = liveSession
         guard let recognizer = legacyRecognizer, recognizer.isAvailable else {
             print("[Echo speech] Live captions are not available.")
             return
@@ -253,9 +260,8 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         let request = SFSpeechAudioBufferRecognitionRequest()
         request.shouldReportPartialResults = true
         request.contextualStrings = expecting
-        if recognizer.supportsOnDeviceRecognition {
-            request.requiresOnDeviceRecognition = true
-        }
+        let onDevice = recognizer.supportsOnDeviceRecognition && !liveOnDeviceFailed
+        request.requiresOnDeviceRecognition = onDevice
 
         let input = liveEngine.inputNode
         let format = input.outputFormat(forBus: 0)
@@ -276,13 +282,52 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         }
 
         liveRequest = request
-        liveTask = recognizer.recognitionTask(with: request) { @Sendable result, _ in
-            guard let text = result?.bestTranscription.formattedString, !text.isEmpty else { return }
-            Task { @MainActor in onHeard(text) }
+        // Results arrive on a background queue; hop back to the main actor.
+        let deliver: @Sendable (String?, Int?) -> Void = { [weak self] text, errorCode in
+            let service = self
+            Task { @MainActor in
+                service?.receiveLive(text, errorCode: errorCode, session: thisSession, onDevice: onDevice,
+                                     expecting: expecting, onHeard: onHeard)
+            }
+        }
+        liveTask = recognizer.recognitionTask(with: request, resultHandler: Self.liveHandler(deliver))
+    }
+
+    private var liveHeardSomething = false
+
+    private func receiveLive(_ text: String?, errorCode: Int?, session thisSession: Int, onDevice: Bool,
+                             expecting: [String], onHeard: @escaping @MainActor (String) -> Void) {
+        guard liveSession == thisSession else { return }
+        if let text, !text.isEmpty {
+            liveHeardSomething = true
+            onHeard(text)
+        }
+        // On-device captions failed before hearing anything: carry on with the server
+        // recogniser, so the screen can still stop as soon as the word is said.
+        // 1110 is just "no speech yet", not a failure.
+        if let errorCode, errorCode != 1110, onDevice, !liveHeardSomething {
+            print("[Echo speech] On-device live captions failed (\(errorCode)); using Apple's server recogniser.")
+            liveOnDeviceFailed = true
+            startListening(expecting: expecting, onHeard: onHeard)
+        }
+    }
+
+    /// Built outside the main actor: the recogniser calls it on a background queue.
+    private nonisolated static func liveHandler(
+        _ deliver: @escaping @Sendable (String?, Int?) -> Void
+    ) -> (SFSpeechRecognitionResult?, (any Error)?) -> Void {
+        { result, error in
+            let code = (error as NSError?)?.code
+            if let error = error as NSError? {
+                print("[Echo speech] Live captions ended: \(error.domain) \(error.code) \(error.localizedDescription)")
+            }
+            deliver(result?.bestTranscription.formattedString, code)
         }
     }
 
     func stopListening() {
+        liveSession += 1
+        liveHeardSomething = false
         if liveEngine.isRunning {
             liveEngine.stop()
             liveEngine.inputNode.removeTap(onBus: 0)

@@ -64,7 +64,7 @@ extension DummyData {
     static let comprehension: [Exercise] = [
         story(
             "cat-and-bird",
-            title: "The cat and the bird",
+            title: "Cat and the bird",
             pages: [
                 """
                 One sunny morning, a little blue bird sat on a branch and sang a happy song. \

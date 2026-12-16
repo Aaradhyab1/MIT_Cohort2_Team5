@@ -6,12 +6,13 @@ import UIKit    // UIImage(named:) to check whether the exercise's hero picture 
 ///
 /// The picture is shown as it is: no grass mound (these are half-length portraits, not
 /// characters standing on the ground) and no animation. If the exercise has no hero
-/// picture yet, the original Leo on his grass mound is shown instead.
+/// picture yet, or no name (Speech Sounds), the original Leo on his grass mound with
+/// his pulsing sound waves is shown instead.
 struct SpeakingHeroArt: View {
-    let imageName: String
+    let imageName: String?
 
     var body: some View {
-        if UIImage(named: imageName) != nil {
+        if let imageName, UIImage(named: imageName) != nil {
             Image(imageName)
                 .resizable()
                 .scaledToFit()
@@ -26,7 +27,7 @@ struct SpeakingHeroArt: View {
 #Preview {
     VStack(spacing: 40) {
         SpeakingHeroArt(imageName: "hero_words_one_syllable")
-        SpeakingHeroArt(imageName: "hero_missing")   // falls back to Leo
+        SpeakingHeroArt(imageName: nil)   // Leo on the grass
     }
     .padding()
     .echoScreenBackground()

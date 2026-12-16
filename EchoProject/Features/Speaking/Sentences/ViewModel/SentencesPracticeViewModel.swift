@@ -281,7 +281,8 @@ final class SentencesPracticeViewModel {
     /// - A phone call, another app or an audio route change: keep every word read so far.
     /// - The recogniser finished after hearing something: near the end the passage is
     ///   done; otherwise (a long pause or its time limit) keep listening straight away.
-    /// - It heard nothing, or failed: say so; the child taps the mic to carry on.
+    /// - It failed after hearing something: keep listening from the current word.
+    /// - It heard nothing, or failed straight away: say so; the child taps the mic to carry on.
     private func didStopListening(_ reason: ReadAloudStop) {
         guard phase == .reading else { return }
         if isFinishing, reason != .interrupted, hasHeardWords {
@@ -295,7 +296,9 @@ final class SentencesPracticeViewModel {
             phase = .interrupted
         case .recognizerEnded where heardInSession && tracker.remainingCount <= ReadingTracker.lookAhead:
             finishPassage()
-        case .recognizerEnded where heardInSession:
+        // An error after some words were heard (the recogniser often ends that way on a
+        // real iPhone) is treated like a pause: keep listening from the current word.
+        case .recognizerEnded where heardInSession, .failed where heardInSession:
             listen()
             if phase != .reading { phase = .recognitionFailed }
         case .recognizerEnded:

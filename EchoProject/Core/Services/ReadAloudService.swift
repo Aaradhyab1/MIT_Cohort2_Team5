@@ -116,6 +116,18 @@ final class LiveReadAloudService: ReadAloudService {
     private var lastSpeech: ContinuousClock.Instant?
     private var isSpeaking = false
 
+    // On-device recognition with a fallback.
+    /// Set once on-device recognition has failed on this iPhone (for example its English
+    /// model isn't downloaded, or the phone's language isn't US English). From then on
+    /// Apple's server recogniser is used instead, so reading still works.
+    private var onDeviceFailed = false
+    /// The current session asked for on-device recognition.
+    private var usesOnDevice = false
+    /// Words have arrived in the current session.
+    private var heardThisSession = false
+    /// The passage text of the current session, to restart it on the server recogniser.
+    private var expectedText = ""
+
     init() {
         // A phone call, Siri or another app taking the audio stops listening cleanly.
         interruptionObserver = NotificationCenter.default.addObserver(
@@ -184,9 +196,10 @@ final class LiveReadAloudService: ReadAloudService {
         request.taskHint = .dictation
         // The passage's words and the passage itself help the recogniser expect them.
         request.contextualStrings = Array(Set(PronunciationScorer.words(in: text))) + [text]
-        if recognizer.supportsOnDeviceRecognition {
-            request.requiresOnDeviceRecognition = true
-        }
+        usesOnDevice = recognizer.supportsOnDeviceRecognition && !onDeviceFailed
+        request.requiresOnDeviceRecognition = usesOnDevice
+        expectedText = text
+        heardThisSession = false
 
         self.session += 1
         let thisSession = self.session
@@ -232,7 +245,10 @@ final class LiveReadAloudService: ReadAloudService {
         guard session == thisSession else { return }
         if let segments {
             let heard = segments.flatMap { Self.heardWords(from: $0) }
-            if !heard.isEmpty { onHeard?(heard) }
+            if !heard.isEmpty {
+                heardThisSession = true
+                onHeard?(heard)
+            }
         }
         if let ended { endListening(ended) }
     }
@@ -315,6 +331,18 @@ final class LiveReadAloudService: ReadAloudService {
     private func endListening(_ reason: ReadAloudStop) {
         guard isListening else { return }
         let stopped = onStopped
+        // On-device recognition failed before hearing a word (this was the "I couldn't
+        // follow that" with no words ever lighting up): switch to the server recogniser
+        // and carry on listening, without the child noticing. Not after finish(),
+        // which clears onQuiet.
+        if reason == .failed, usesOnDevice, !heardThisSession,
+           let heard = onHeard, let quiet = onQuiet, let stopped {
+            print("[Echo reading] On-device recognition failed; listening again with Apple's server recogniser.")
+            onDeviceFailed = true
+            if start(expecting: expectedText, onHeard: heard, onQuiet: quiet, onStopped: stopped) == nil { return }
+            stopped(reason)
+            return
+        }
         stop()
         stopped?(reason)
     }
@@ -379,8 +407,8 @@ final class LiveReadAloudService: ReadAloudService {
     ) -> (SFSpeechRecognitionResult?, (any Error)?) -> Void {
         { result, error in
             let text = result?.bestTranscription.segments.map { [$0.substring] + $0.alternativeSubstrings }
-            if let error {
-                print("[Echo reading] Recognition ended: \(error.localizedDescription)")
+            if let error = error as NSError? {
+                print("[Echo reading] Recognition ended: \(error.domain) \(error.code) \(error.localizedDescription)")
             }
             let ended: ReadAloudStop?
             if let error = error as NSError? {
