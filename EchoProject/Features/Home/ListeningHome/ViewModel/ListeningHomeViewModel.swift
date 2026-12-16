@@ -115,7 +115,8 @@ final class ListeningHomeViewModel {
         }
 
         // Gentle level nudge for the parent, unless they already said "stay".
-        let suggestion = engine.suggestion(forLevelOrder: current.order)
+        let suggestion = engine.suggestion(forLevelOrder: current.order,
+                                           since: profile.currentProfile()?.levelStartedAt)
         suggestionCard = (suggestion == dismissedSuggestion ? nil : suggestion).map {
             LevelSuggestionCard(suggestion: $0, childName: profile.currentProfile()?.name)
         }
@@ -127,6 +128,7 @@ final class ListeningHomeViewModel {
     func didAcceptSuggestion() {
         guard let card = suggestionCard, var child = profile.currentProfile() else { return }
         child.recommendedLevel = card.targetLevel
+        child.levelStartedAt = now()
         profile.save(child)
         dismissedSuggestion = nil
         refresh()
