@@ -207,6 +207,11 @@ final class ListeningHomeViewModel {
     }
 
     func didTapSeeAll() {
+        // Level 4 opens its 2 × 2 Sound Comprehension screen (Stories, Everyday Sounds, …).
+        if currentLevelId == ComprehensionHubViewModel.levelId {
+            router.go(.comprehensionHub)
+            return
+        }
         router.go(.levelLibrary(levelId: currentLevelId))
     }
 

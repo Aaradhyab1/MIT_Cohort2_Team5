@@ -119,6 +119,11 @@ struct EchoCategoryTile: View {
     var artworkOpacity: Double = 1
     let action: () -> Void
 
+    /// Tile names are 1 pt smaller than `.supporting` (14 instead of 15), still scaling
+    /// with text size. Not `private`: a private stored property would make the
+    /// memberwise initializer private and break every caller.
+    @ScaledMetric(relativeTo: .subheadline) var titleSize: CGFloat = 14
+
     private static let ringDiameter: CGFloat = 84
     private static let artDiameter: CGFloat = 68
     private static let ringWidth: CGFloat = 4
@@ -142,7 +147,7 @@ struct EchoCategoryTile: View {
                 }
                 .frame(width: Self.ringDiameter, height: Self.ringDiameter)
                 Text(title)
-                    .echoFont(.supporting, .semibold)
+                    .font(.system(size: titleSize, weight: .semibold))
                     .foregroundStyle(isCurrent ? EchoColor.accent : EchoColor.textPrimary)
                     .multilineTextAlignment(.center)
                     // Up to two lines, but no empty second line: a row of one-line names

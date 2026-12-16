@@ -67,6 +67,9 @@ struct ListeningHomeView: View {
                         }
                     }
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
+                    // Level 1 has no "Exercises from…" row, so the locked cards follow the
+                    // circles directly; a little extra space keeps them from feeling cramped.
+                    .padding(.top, vm.reviewCards.isEmpty ? EchoSpacing.s : 0)
                 }
             }
             .padding(.top, 10)
