@@ -54,7 +54,7 @@ final class QuickCheckResultViewModel {
         let isEarlyListener = (hearingMonths ?? Int.max) < HearingAge.earlyListeningMonths
         let recommended = isEarlyListener ? 1 : scored
         hearingAgeNote = isEarlyListener && scored > 1
-            ? "Your child\u{2019}s implant or aid was switched on recently, so we\u{2019}ll start gently at Level 1. Echo moves up as they\u{2019}re ready."
+            ? "Since your child\u{2019}s implant was switched on recently, we\u{2019}ll gently start at Level 1."
             : nil
         recommendation = levels.first { $0.order == recommended }.map(LevelRecommendation.init)
 

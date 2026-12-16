@@ -7,9 +7,10 @@ struct AnswerOptionButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .echoFont(.body, .semibold)
+            .echoFont(.supporting, .semibold)
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
+            .minimumScaleFactor(0.75)
+            .padding(.horizontal, 10)   // "Sometimes" keeps clear of the pill's edges
             .foregroundStyle(isSelected ? EchoColor.textOnAccent : EchoColor.textPrimary)
             .frame(maxWidth: .infinity, minHeight: 46)
             .background(isSelected ? EchoColor.accent : .white.opacity(0.9), in: Capsule())
