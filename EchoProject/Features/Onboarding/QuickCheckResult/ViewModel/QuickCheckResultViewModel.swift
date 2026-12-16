@@ -117,6 +117,7 @@ final class QuickCheckResultViewModel {
     func didTapContinue() {
         var child = profile.currentProfile() ?? ChildProfile()
         child.recommendedLevel = recommendation?.number ?? 1
+        child.levelStartedAt = Date()   // fresh start: no level nudges from older games
         child.onboardingCompleted = true
         profile.save(child)
         router.finishOnboarding()

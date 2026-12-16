@@ -6,8 +6,15 @@ import Foundation
 protocol ProgressEngine {
     func skillState(forExercise exerciseId: String) -> SkillState?
     func skillState(forLevel levelId: String) -> SkillState?
-    /// nil when the child is fine where they are.
-    func suggestion(forLevelOrder order: Int) -> LevelSuggestion?
+    /// nil when the child is fine where they are. Only games played on or after
+    /// `since` count, so a level that was just chosen never gets a nudge straight away.
+    func suggestion(forLevelOrder order: Int, since: Date?) -> LevelSuggestion?
+}
+
+extension ProgressEngine {
+    func suggestion(forLevelOrder order: Int) -> LevelSuggestion? {
+        suggestion(forLevelOrder: order, since: nil)
+    }
 }
 
 @MainActor
@@ -28,10 +35,12 @@ final class SessionProgressEngine: ProgressEngine {
         Self.state(id: levelId, sessions: sessions(inLevel: levelId))
     }
 
-    func suggestion(forLevelOrder order: Int) -> LevelSuggestion? {
+    func suggestion(forLevelOrder order: Int, since: Date?) -> LevelSuggestion? {
         let levels = content.levels(for: .listening)
         guard let level = levels.first(where: { $0.order == order }) else { return nil }
-        let recent = sessions(inLevel: level.id).suffix(ProgressThresholds.stepDownSessions)
+        let played = sessions(inLevel: level.id).filter { since == nil || $0.startedAt >= since! }
+        guard !played.isEmpty else { return nil }   // nothing played at this level yet
+        let recent = played.suffix(ProgressThresholds.stepDownSessions)
 
         // Step down: the last few sessions here were all hard.
         if order > 1, recent.count == ProgressThresholds.stepDownSessions,
@@ -39,7 +48,7 @@ final class SessionProgressEngine: ProgressEngine {
             return .stepDown(from: order, to: order - 1)
         }
         // Step up: this level is solid and there is a next one.
-        if skillState(forLevel: level.id)?.stage == .gotIt,
+        if Self.state(id: level.id, sessions: played)?.stage == .gotIt,
            levels.contains(where: { $0.order == order + 1 }) {
             return .stepUp(from: order, to: order + 1)
         }

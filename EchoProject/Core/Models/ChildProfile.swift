@@ -16,6 +16,9 @@ struct ChildProfile: Codable, Identifiable, Hashable {
     var activationDate: Date?           // date the aid or implant was switched on
     var recommendedLevel: Int           // Listening level to start at
     var onboardingCompleted: Bool
+    /// When the current level was set (placement, own choice, or accepting a suggestion).
+    /// Level suggestions only look at games played since then. nil = use all history.
+    var levelStartedAt: Date?
 
     init(
         id: UUID = UUID(),
@@ -24,7 +27,8 @@ struct ChildProfile: Codable, Identifiable, Hashable {
         hearingDevice: HearingDevice? = nil,
         activationDate: Date? = nil,
         recommendedLevel: Int = 1,
-        onboardingCompleted: Bool = false
+        onboardingCompleted: Bool = false,
+        levelStartedAt: Date? = nil
     ) {
         self.id = id
         self.name = name
@@ -33,5 +37,6 @@ struct ChildProfile: Codable, Identifiable, Hashable {
         self.activationDate = activationDate
         self.recommendedLevel = recommendedLevel
         self.onboardingCompleted = onboardingCompleted
+        self.levelStartedAt = levelStartedAt
     }
 }

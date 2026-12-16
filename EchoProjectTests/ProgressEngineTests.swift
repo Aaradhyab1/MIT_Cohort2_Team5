@@ -92,4 +92,15 @@ struct ProgressEngineTests {
         #expect(report.footnote.contains("Level 2"))
         #expect(report.weeklyAccuracy < 0.6)
     }
+
+    @Test func justChosenLevelGetsNoNudge() {
+        let content = InMemoryContentRepository()
+        let progress = InMemoryProgressRepository(content: content, sessions: DemoProfile.aarav.sessions(now: now))
+        var child = DemoProfile.aarav.profile
+        child.recommendedLevel = 1          // parent picked Level 1 (Aarav's Level 1 is "Got it!")
+        child.levelStartedAt = now
+        let vm = ListeningHomeViewModel(content: content, profile: InMemoryProfileRepository(profile: child),
+                                        progress: progress, router: AppRouter(isOnboardingComplete: true))
+        #expect(vm.suggestionCard == nil)
+    }
 }

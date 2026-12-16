@@ -78,6 +78,7 @@ final class ChoosePathViewModel {
         guard let selectedLevel else { return }
         var child = profile.currentProfile() ?? ChildProfile()
         child.recommendedLevel = selectedLevel.number
+        child.levelStartedAt = Date()   // fresh start: no level nudges from older games
         child.onboardingCompleted = true
         profile.save(child)
         overlay = nil

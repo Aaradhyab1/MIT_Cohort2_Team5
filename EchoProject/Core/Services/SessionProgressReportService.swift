@@ -72,7 +72,8 @@ final class SessionProgressReportService: ProgressReportService {
         let (thisWeek, lastWeek, daily) = weekly()
         let name = profile.currentProfile()?.name ?? "They"
         let footnote: String
-        switch engine.suggestion(forLevelOrder: currentOrder) {
+        switch engine.suggestion(forLevelOrder: currentOrder,
+                                  since: profile.currentProfile()?.levelStartedAt) {
         case .stepDown(let from, let to)?:
             footnote = "Level \(from) has felt tricky lately. A few days on Level \(to) can help \(name) feel confident again."
         case .stepUp(_, let to)?:
