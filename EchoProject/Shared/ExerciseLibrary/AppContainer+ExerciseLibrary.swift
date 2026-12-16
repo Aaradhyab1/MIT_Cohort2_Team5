@@ -9,6 +9,10 @@ extension AppContainer {
         LevelLibraryViewModel(levelId: levelId, content: content, progress: progress, router: router)
     }
 
+    func makeEarlierLevelsViewModel(beforeLevel order: Int) -> EarlierLevelsViewModel {
+        EarlierLevelsViewModel(beforeLevel: order, content: content, router: router)
+    }
+
     func makeExerciseCollectionViewModel(levelId: String, collection: String) -> ExerciseCollectionViewModel {
         ExerciseCollectionViewModel(
             levelId: levelId,

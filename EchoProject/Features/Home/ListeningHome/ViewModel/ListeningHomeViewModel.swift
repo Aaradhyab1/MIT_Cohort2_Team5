@@ -85,7 +85,7 @@ final class ListeningHomeViewModel {
         // The level's next few exercises, as round tiles. Today's one is already in the
         // hero card, so the row starts after it. Same layout on every level: at most
         // `tilesPerRow` tiles, the rest are under "See all".
-        levelTitle = "Explore more exercises of Level \(current.order)"
+        levelTitle = "More exercises from Level \(current.order)"
         levelSubtitle = ListeningLevelCopy.subtitle(forLevel: current.order)
         let others: [Exercise]
         if let pick, let index = exercises.firstIndex(where: { $0.id == pick.id }) {
@@ -200,6 +200,12 @@ final class ListeningHomeViewModel {
         }
     }
 
+    /// Chevron next to "Exercises from Levels…": every earlier level as dropdowns.
+    func didTapEarlierLevels() {
+        guard let order = content.levels(for: .listening).first(where: { $0.id == currentLevelId })?.order else { return }
+        router.go(.earlierLevels(beforeLevel: order))
+    }
+
     func didTapSeeAll() {
         router.go(.levelLibrary(levelId: currentLevelId))
     }
@@ -218,7 +224,7 @@ final class ListeningHomeViewModel {
         return p.completedCount > 0 && !p.isComplete
     }
 
-    /// Round tiles in "Explore more exercises": the same count on every level.
+    /// Round tiles in "More exercises from Level N": the same count on every level.
     private static let tilesPerRow = 3
 
     /// The level whose hero always shows Echo instead of the exercise's picture.

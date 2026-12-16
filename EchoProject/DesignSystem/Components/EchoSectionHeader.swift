@@ -35,10 +35,17 @@ struct EchoSectionHeader: View {
             }
             Spacer(minLength: EchoSpacing.s)
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .echoFont(.supporting, .semibold)
-                    .fixedSize()                 // "See all" never wraps or shrinks
-                    .tint(EchoColor.accent)
+                // A chevron instead of "See all"; VoiceOver still reads `actionTitle`.
+                Button(action: action) {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(EchoColor.accent)
+                        .frame(width: 44, height: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(actionTitle)
+                .padding(.trailing, -12)   // lines the chevron up with the content edge
             }
         }
     }

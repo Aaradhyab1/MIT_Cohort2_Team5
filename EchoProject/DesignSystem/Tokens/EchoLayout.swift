@@ -14,6 +14,8 @@ enum EchoSpacing {
     static let screenHorizontal: CGFloat = 20
     /// Vertical gap between sections of a scrolling screen.
     static let section: CGFloat = 28
+    /// Gap between sections on the Home tabs (Listening and Speaking), kept the same on both.
+    static let homeSection: CGFloat = 20
     /// Gap between a screen's bottom buttons and the bottom safe area (home indicator).
     /// The same on every screen, so the main button never moves between screens.
     static let bottomAction: CGFloat = 16

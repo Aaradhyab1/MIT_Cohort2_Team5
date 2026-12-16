@@ -42,7 +42,7 @@ struct ListeningHomeViewModelTests {
     @Test func categoriesLeaveOutTodaysOne() {
         let vm = makeViewModel()
 
-        #expect(vm.levelTitle == "Explore more exercises of Level 3")
+        #expect(vm.levelTitle == "More exercises from Level 3")
         // Animals is in the hero card, so the row shows the other three.
         #expect(vm.categories.map(\.title) == ["Instruments", "Nature", "Objects"])
         #expect(vm.categories.allSatisfy { $0.detailText.isEmpty })

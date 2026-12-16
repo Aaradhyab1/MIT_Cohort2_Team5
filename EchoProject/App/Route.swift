@@ -17,6 +17,7 @@ enum Route: Hashable {
     case exercise(exerciseId: String)
     case completion(exerciseId: String, outcome: Outcome)
     case comprehensionHub       // Level 4 "Sound Comprehension" categories (Stories, …)
+    case earlierLevels(beforeLevel: Int)   // every earlier level as a dropdown of its exercises
 
     // Progress
     case profile                // parent Profile, from the Home profile button
