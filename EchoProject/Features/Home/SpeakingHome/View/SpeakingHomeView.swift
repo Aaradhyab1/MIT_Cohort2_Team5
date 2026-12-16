@@ -11,7 +11,7 @@ struct SpeakingHomeView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: EchoSpacing.section) {
+            VStack(spacing: EchoSpacing.homeSection) {
                 HomeGreetingRow(greeting: vm.greeting, onProfile: vm.didTapProfile)
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
 
@@ -23,7 +23,7 @@ struct SpeakingHomeView: View {
                 }
 
                 VStack(spacing: EchoSpacing.m) {
-                    EchoSectionHeader(title: "Explore more speech skills", subtitle: "Pick a skill, then say it out loud.")
+                    EchoSectionHeader(title: "More speech skills", subtitle: "Pick a skill, then say it out loud.")
                         .padding(.horizontal, EchoSpacing.screenHorizontal)
                     SkillCarousel(cards: vm.skillCards, onSelect: vm.didTapSkill)
                 }

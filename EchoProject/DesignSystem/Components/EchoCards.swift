@@ -145,19 +145,20 @@ struct EchoCategoryTile: View {
                     .echoFont(.supporting, .semibold)
                     .foregroundStyle(isCurrent ? EchoColor.accent : EchoColor.textPrimary)
                     .multilineTextAlignment(.center)
-                    // Always two lines tall, so "4 of 10" lines up across the row.
-                    .lineLimit(2, reservesSpace: true)
+                    // Up to two lines, but no empty second line: a row of one-line names
+                    // stays compact. Circles stay level because the row aligns to the top.
+                    .lineLimit(2)
                     .minimumScaleFactor(0.85)
                     // Just wider than the ring: one word ("Instruments") stays on one line,
                     // while names like "Spot the Clap" wrap to two and fill the space.
                     .frame(width: Self.ringDiameter + 10)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(detail)
-                    .echoFont(.caption)
-                    .foregroundStyle(EchoColor.textSecondary)
-                    // Keeps one line of height when empty, so tiles in a row stay level.
-                    .lineLimit(1, reservesSpace: true)
-                    .accessibilityHidden(detail.isEmpty)
+                if !detail.isEmpty {
+                    Text(detail)
+                        .echoFont(.caption)
+                        .foregroundStyle(EchoColor.textSecondary)
+                        .lineLimit(1)
+                }
             }
             .frame(width: Self.ringDiameter)
         }

@@ -33,6 +33,8 @@ struct RouteDestinationView: View {
             CompletionView(vm: container.makeCompletionViewModel(exerciseId: exerciseId, outcome: outcome))
         case .comprehensionHub:
             ComprehensionHubView(vm: container.makeComprehensionHubViewModel())
+        case .earlierLevels(let order):
+            EarlierLevelsView(vm: container.makeEarlierLevelsViewModel(beforeLevel: order))
 
         // Progress — Features/Progress
         // Profile — Features/Profile
