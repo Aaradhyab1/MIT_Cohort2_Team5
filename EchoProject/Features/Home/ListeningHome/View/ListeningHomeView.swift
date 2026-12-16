@@ -27,7 +27,7 @@ struct ListeningHomeView: View {
 
                 if let practice = vm.todaysPractice {
                     TodayPracticeCard(practice: practice, onStart: vm.didTapStart) {
-                        EchoHeroArt()
+                        ListeningHeroArt(imageName: vm.heroImageName)
                     }
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
                 }
@@ -39,7 +39,9 @@ struct ListeningHomeView: View {
                         actionTitle: "See all",
                         action: vm.didTapSeeAll
                     )
-                    CategoryTilesRow(groups: vm.categories, onSelect: vm.didTapGroup)
+                    if !vm.categories.isEmpty {
+                        CategoryTilesRow(groups: vm.categories, onSelect: vm.didTapGroup)
+                    }
                 }
                 .padding(.horizontal, EchoSpacing.screenHorizontal)
 
@@ -51,14 +53,18 @@ struct ListeningHomeView: View {
                     }
                 }
 
-                if let upNext = vm.upNext {
-                    Button(action: vm.didTapUpNext) {
-                        EchoLockedCard(eyebrow: upNext.eyebrow, title: upNext.title,
-                                       detail: upNext.detail, imageName: upNext.imageName)
-                            .contentShape(.rect(cornerRadius: EchoRadius.cardLarge))
+                if !vm.upNextLevels.isEmpty {
+                    VStack(spacing: EchoSpacing.m) {
+                        ForEach(vm.upNextLevels, id: \.levelId) { upNext in
+                            Button { vm.didTapUpNext(upNext) } label: {
+                                EchoLockedCard(eyebrow: upNext.eyebrow, title: upNext.title,
+                                               detail: upNext.detail, imageName: upNext.imageName)
+                                    .contentShape(.rect(cornerRadius: EchoRadius.cardLarge))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("Opens a preview of this level")
+                        }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityHint("Opens a preview of this level")
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
                 }
             }

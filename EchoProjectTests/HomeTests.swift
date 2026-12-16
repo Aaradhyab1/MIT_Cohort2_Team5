@@ -45,7 +45,15 @@ struct ListeningHomeViewModelTests {
         #expect(vm.levelTitle == "Explore more exercises of Level 3")
         // Animals is in the hero card, so the row shows the other three.
         #expect(vm.categories.map(\.title) == ["Instruments", "Nature", "Objects"])
-        #expect(vm.categories.allSatisfy { $0.detailText == "New" })
+        #expect(vm.categories.allSatisfy { $0.detailText.isEmpty })
+    }
+
+    @Test func levelThreeHeroShowsEcho() {
+        let vm = makeViewModel()
+
+        // Level 3 keeps Echo in the hero, even though Animals has its own picture.
+        #expect(vm.todaysPractice?.exerciseId == "identification.animals")
+        #expect(vm.heroImageName == nil)
     }
 
     @Test func reviewShowsGamesFromEarlierLevels() {
@@ -53,7 +61,7 @@ struct ListeningHomeViewModelTests {
 
         #expect(vm.reviewTitle == "Exercises from Levels 1 and 2")
         #expect(vm.reviewCards.allSatisfy { $0.levelNumber < 3 })
-        #expect(vm.reviewCards.first?.title == "Story Hide & Seek")
+        #expect(vm.reviewCards.count == 11)   // all of Level 1 (4) and Level 2 (7)
     }
 
     @Test func levelOneHasNothingToReplay() {
@@ -65,9 +73,16 @@ struct ListeningHomeViewModelTests {
     @Test func nextLevelIsLocked() {
         let vm = makeViewModel()
 
-        #expect(vm.upNext?.eyebrow == "Up next \u{00B7} Level 4")
-        #expect(vm.upNext?.title == "Understand sounds")
-        #expect(vm.upNext?.detail == "Play 4 more games to unlock.")
+        #expect(vm.upNextLevels.map(\.eyebrow) == ["Up next \u{00B7} Level 4"])
+        #expect(vm.upNextLevels.first?.title == "Understand sounds")
+        #expect(vm.upNextLevels.first?.detail == "Play 4 more games to unlock.")
+    }
+
+    @Test func levelOneShowsEveryLaterLevelLocked() {
+        let vm = makeViewModel(level: 1)
+
+        #expect(vm.upNextLevels.map(\.eyebrow) == ["Up next \u{00B7} Level 2", "Level 3", "Level 4"])
+        #expect(vm.categories.count == 3)
     }
 
     @Test func startOpensBeforeYouStart() {

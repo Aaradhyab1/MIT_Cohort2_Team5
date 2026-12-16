@@ -21,7 +21,7 @@ private struct DesignSystemGallery: View {
                     EchoCategoryTile(title: "Animals", detail: "4 of 10", imageName: "",
                                      progress: 0.4, isCurrent: true, action: {})
                     Spacer()
-                    EchoCategoryTile(title: "Nature", detail: "New", imageName: "", action: {})
+                    EchoCategoryTile(title: "Nature", detail: "", imageName: "", action: {})
                 }
                 HStack(spacing: EchoSpacing.m) {
                     EchoExerciseCard(title: "Hide & Seek", meta: "Level 1 · 4 min", imageName: "", action: {})

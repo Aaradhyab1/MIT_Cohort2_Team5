@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "hero_detection_hide_and_seek_doorbell.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

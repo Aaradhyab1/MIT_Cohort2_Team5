@@ -21,9 +21,9 @@ struct PracticeGroup: Identifiable, Hashable {
         target > 0 ? Double(completed) / Double(target) : 0
     }
 
-    /// "4 of 10", "New" or "Done".
+    /// "4 of 10" or "Done". Empty before the first play, so an unplayed game shows no status.
     var detailText: String {
-        if completed == 0 { return "New" }
+        if completed == 0 { return "" }
         if completed >= target { return "Done" }
         return "\(completed) of \(target)"
     }
