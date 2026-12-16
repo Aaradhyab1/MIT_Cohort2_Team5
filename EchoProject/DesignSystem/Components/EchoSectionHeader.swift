@@ -22,10 +22,14 @@ struct EchoSectionHeader: View {
                 Text(title)
                     .echoFont(.subheading, .semibold)
                     .foregroundStyle(EchoColor.textPrimary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)   // stays on one line on narrower phones
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle {
                     Text(subtitle)
                         .echoFont(.supporting)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.85)
                         .foregroundStyle(EchoColor.textSecondary)
                 }
             }
@@ -33,6 +37,7 @@ struct EchoSectionHeader: View {
             if let actionTitle, let action {
                 Button(actionTitle, action: action)
                     .echoFont(.supporting, .semibold)
+                    .fixedSize()                 // "See all" never wraps or shrinks
                     .tint(EchoColor.accent)
             }
         }
