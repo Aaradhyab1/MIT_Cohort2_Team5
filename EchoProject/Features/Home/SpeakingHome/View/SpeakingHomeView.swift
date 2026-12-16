@@ -17,7 +17,7 @@ struct SpeakingHomeView: View {
 
                 if let practice = vm.todaysPractice {
                     TodayPracticeCard(practice: practice, onStart: vm.didTapStart) {
-                        LeoSpeakingArt()
+                        SpeakingHeroArt(imageName: practice.heroImageName)
                     }
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
                 }
@@ -30,7 +30,12 @@ struct SpeakingHomeView: View {
 
                 if let conversation = vm.conversation {
                     VStack(spacing: EchoSpacing.l) {
-                        EchoSectionHeader(title: "Conversation time", subtitle: "Practise talking about your day.")
+                        EchoSectionHeader(
+                            title: "Conversation time",
+                            subtitle: "Practise talking about your day.",
+                            actionTitle: "See all",
+                            action: vm.didTapSeeAllConversations
+                        )
                         ConversationCard(info: conversation, onStart: vm.didTapStartTalking)
                     }
                     .padding(.horizontal, EchoSpacing.screenHorizontal)

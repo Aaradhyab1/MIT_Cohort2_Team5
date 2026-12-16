@@ -35,6 +35,12 @@ struct RouteDestinationView: View {
             ComprehensionHubView(vm: container.makeComprehensionHubViewModel())
 
         // Progress — Features/Progress
+        // Profile — Features/Profile
+        case .profile:
+            ProfileOverviewView(vm: container.makeProfileOverviewViewModel())
+        case .settings:
+            SettingsView(vm: container.makeSettingsViewModel())
+
         case .listeningProgress:
             ListeningProgressView(vm: container.makeListeningProgressViewModel())
         case .speakingProgress:
@@ -61,7 +67,7 @@ struct RouteDestinationView: View {
 
         // Speaking — Features/Speaking/<Category>
         case .listenAndRecord:
-            if exerciseId == "sounds.vowel" {
+            if exerciseId.hasPrefix("sounds.") {
                 VowelPracticeView(vm: container.makeVowelPracticeViewModel(exerciseId: exerciseId))
             } else if container.levelId(for: exerciseId) == "speaking.words" {
                 WordsPracticeView(vm: container.makeWordsPracticeViewModel(exerciseId: exerciseId))

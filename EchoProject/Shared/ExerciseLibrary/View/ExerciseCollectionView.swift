@@ -48,7 +48,12 @@ struct ExerciseCollectionView: View {
         HStack(spacing: EchoSpacing.s) {
             Image(row.illustration)
                 .resizable()
-                .scaledToFill()
+                // Comprehension stories show the whole picture (cat, truck, moon) inside the
+                // square instead of cropping it; other levels keep filling the square.
+                .aspectRatio(contentMode: vm.softensArtwork ? .fit : .fill)
+                .contrast(vm.softensArtwork ? 0.85 : 1)
+                .saturation(vm.softensArtwork ? 0.9 : 1)
+                .brightness(vm.softensArtwork ? 0.03 : 0)
                 .frame(width: 100, height: 100)
                 .background(EchoColor.heroSurface)
                 .clipShape(RoundedRectangle(cornerRadius: EchoRadius.thumbnailSmall))

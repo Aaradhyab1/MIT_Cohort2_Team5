@@ -10,6 +10,8 @@ final class SpeakingHomeViewModel {
     private(set) var todaysPractice: TodaysPractice?
     private(set) var skillCards: [SkillCard] = []
     private(set) var conversation: ConversationInfo?
+    /// Level that "See all" opens: every conversation.
+    private var conversationLevelId: String?
 
     private let content: any ContentRepository
     private let progress: any ProgressRepository
@@ -37,6 +39,7 @@ final class SpeakingHomeViewModel {
         let levels = content.levels(for: .speaking)
         let practiceLevels = levels.filter { content.exercises(inLevel: $0.id).first?.type != .conversation }
         let conversationLevel = levels.first { content.exercises(inLevel: $0.id).first?.type == .conversation }
+        conversationLevelId = conversationLevel?.id
 
         // Current skill: the first one with an exercise still to finish.
         let current = practiceLevels.first { level in
@@ -101,8 +104,16 @@ final class SpeakingHomeViewModel {
         router.go(.beforeYouStart(exerciseId: conversation.exerciseId))
     }
 
-    /// TODO: open the parent Profile (Figma "15 · Profile & Settings") once it is built.
-    func didTapProfile() {}
+    /// "See all" next to Conversation time: the list of every conversation.
+    func didTapSeeAllConversations() {
+        guard let conversationLevelId else { return }
+        router.go(.levelLibrary(levelId: conversationLevelId))
+    }
+
+    /// Profile button (single tap): opens the parent Profile (Figma "15 · Profile & Settings").
+    func didTapProfile() {
+        router.go(.profile)
+    }
 
     // MARK: - Private
 

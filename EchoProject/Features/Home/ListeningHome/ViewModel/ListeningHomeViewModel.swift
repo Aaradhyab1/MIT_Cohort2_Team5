@@ -178,8 +178,10 @@ final class ListeningHomeViewModel {
         router.go(.levelLibrary(levelId: currentLevelId))
     }
 
-    /// TODO: open the parent Profile (Figma "15 · Profile & Settings") once it is built.
-    func didTapProfile() {}
+    /// Profile button (single tap): opens the parent Profile (Figma "15 · Profile & Settings").
+    func didTapProfile() {
+        router.go(.profile)
+    }
 
     // MARK: - Private
 

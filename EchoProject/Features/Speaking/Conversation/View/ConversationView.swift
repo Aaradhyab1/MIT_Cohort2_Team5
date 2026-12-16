@@ -39,10 +39,10 @@ struct ConversationView: View {
                     .scaledToFill()
                     .frame(width: size.width, height: size.height)
                     .clipped()
-                if vm.phase == .finished {
+                if vm.phase == .finished, let picture = vm.finishedPictureName {
                     // Bottom of the ice cream on the counter top (about 54% down the art).
                     let height = size.height * 0.17
-                    Image(vm.iceCreamImageName)
+                    Image(picture)
                         .resizable()
                         .scaledToFit()
                         .frame(height: height)
@@ -58,9 +58,9 @@ struct ConversationView: View {
 
     private var backdropName: String {
         switch vm.phase {
-        case .intro: "img_bg_conversation_intro"
-        case .finished, .micDenied, .unavailable: "img_bg_conversation_plain"
-        default: vm.backgroundImageName ?? "img_bg_conversation_flavour"
+        case .intro: vm.scene.introBackground
+        case .finished, .micDenied, .unavailable: vm.scene.endBackground
+        default: vm.backgroundImageName ?? vm.scene.turnBackground
         }
     }
 
@@ -75,7 +75,7 @@ struct ConversationView: View {
         case .finished:
             iceCreamReady
         case .micDenied:
-            message("Allow microphone access to talk to the shopkeeper.",
+            message("Allow microphone access to talk to \(vm.scene.partner).",
                     button: "Open Settings") {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
             }
@@ -96,7 +96,8 @@ struct ConversationView: View {
                 .foregroundStyle(EchoColor.textPrimary)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
-            ShopkeeperBubble(line: vm.shopkeeperLine, onHearAgain: vm.didTapHearAgain)
+            ShopkeeperBubble(speaker: vm.scene.speakerLabel, line: vm.shopkeeperLine,
+                             onHearAgain: vm.didTapHearAgain)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, EchoSpacing.m)
 
@@ -168,7 +169,7 @@ struct ConversationView: View {
                     .echoFont(.body)
                     .foregroundStyle(EchoColor.speakingBody)
             case .shopkeeperTalking:
-                Text("Listen to the shopkeeper…")
+                Text(vm.listenText)
                     .echoFont(.body)
                     .foregroundStyle(EchoColor.speakingBody)
             default:
@@ -208,11 +209,11 @@ struct ConversationView: View {
             Spacer(minLength: 0)
 
             VStack(spacing: EchoSpacing.s) {
-                Text("Here you go!")
+                Text(vm.scene.endTitle)
                     .echoFont(.title, .bold)
                     .foregroundStyle(EchoColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
-                Text("Your ice cream is ready.")
+                Text(vm.scene.endLine)
                     .echoFont(.subheading, .semibold)
                     .foregroundStyle(EchoColor.textPrimary)
                 ChoiceChipsRow(choices: vm.order)
@@ -223,7 +224,7 @@ struct ConversationView: View {
             .frame(maxWidth: .infinity)
             .glassEffect(.regular, in: .rect(cornerRadius: 28))
             .accessibilityElement(children: .combine)
-            .accessibilityLabel("Here you go! Your ice cream is ready: \(vm.orderSummary).")
+            .accessibilityLabel("\(vm.scene.spokenEnding) \(vm.orderSummary).")
 
             Button("Back to home", action: vm.didTapDone)
                 .buttonStyle(.echoPrimary)

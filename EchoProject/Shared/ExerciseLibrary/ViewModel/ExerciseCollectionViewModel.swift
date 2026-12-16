@@ -19,6 +19,8 @@ final class ExerciseCollectionViewModel {
     }
 
     let title: String
+    /// Comprehension story pictures are bright and high-contrast, so they are softened.
+    var softensArtwork: Bool { levelId == "listening.comprehension" }
     private let levelId: String
     private let content: any ContentRepository
     private let progress: any ProgressRepository

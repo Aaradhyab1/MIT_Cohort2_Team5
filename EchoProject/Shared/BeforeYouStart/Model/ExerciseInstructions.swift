@@ -107,24 +107,35 @@ struct ExerciseInstructions {
     /// The steps for one exercise. Same as `forType`, except Sounds, which shares its
     /// template with Words but plays differently.
     static func forExercise(_ exercise: Exercise) -> ExerciseInstructions {
-        if exercise.id == "sounds.vowel" {
-            return ExerciseInstructions(steps: soundFriendSteps, itemWord: "sounds")
+        if exercise.id == "conversation.doctor-visit" {
+            return ExerciseInstructions(steps: doctorSteps, itemWord: "turns")
+        }
+        if exercise.id == "conversation.new-friend" {
+            return ExerciseInstructions(steps: newFriendSteps, itemWord: "turns")
         }
         if exercise.levelId == "speaking.sounds" {
-            return ExerciseInstructions(steps: soundSteps, itemWord: "sounds")
+            return ExerciseInstructions(steps: soundFriendSteps, itemWord: "sounds")
         }
         return forType(exercise.type)
     }
 
-    /// Consonant, syllable and pattern sounds: listen, then say it.
-    private static let soundSteps = makeSteps([
-        ("Listen first", "Tap play to hear the sound."),
-        ("Say it out loud", "Tap the microphone and say it the same way.")
+    /// Doctor Visit: Mia is the doctor.
+    private static let doctorSteps = makeSteps([
+        ("Listen to the doctor", "Doctor Mia asks a question with 2 or 3 choices."),
+        ("Say your choice", "The microphone turns on by itself."),
+        ("Get your sticker", "Answer all her questions to finish.")
     ])
 
-    /// Vowel sounds: the sound-friend game, the only one with stars.
+    /// New Friend: Mia meets the child at the park.
+    private static let newFriendSteps = makeSteps([
+        ("Listen to your new friend", "Mia asks about you, with 2 or 3 choices."),
+        ("Say your choice", "The microphone turns on by itself."),
+        ("Make a plan", "Answer all her questions to plan your playdate.")
+    ])
+
+    /// Every Sounds exercise: the sound-friend game with stars.
     private static let soundFriendSteps = makeSteps([
-        ("Meet a sound friend", "Tap play to hear the sound your friend makes, like “aaa” for Plane."),
+        ("Meet a sound friend", "Tap play to hear the sound your friend makes, like “mmm” for Cow."),
         ("Say it 3 times", "Tap the microphone and copy the sound. Each good try moves your friend one step closer to home."),
         ("Collect stars", "Every good try lights up a star. Bring all 3 friends home to finish.")
     ])

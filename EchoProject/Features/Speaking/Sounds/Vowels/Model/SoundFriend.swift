@@ -27,4 +27,8 @@ struct SoundFriend: Identifiable, Hashable {
     let goalImage: String /// The destination at the end of the path.
     
     let celebrateImage: String? /// Optional picture for the Hooray screen; the path is shown when nil.
+
+    /// True for vowels: the try must also match the vowel. Other sounds only need a clear
+    /// voice (loud and long enough).
+    var usesVowelCheck = true
 }

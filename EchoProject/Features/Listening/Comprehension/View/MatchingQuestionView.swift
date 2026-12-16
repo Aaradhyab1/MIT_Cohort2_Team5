@@ -241,6 +241,7 @@ private struct MatchingTileView: View {
             Image(tile.image ?? "")
                 .resizable()
                 .scaledToFit()
+                .echoSoftContrast()
                 .frame(width: 60, height: 54)
                 .accessibilityHidden(true)
             Text(tile.label)
