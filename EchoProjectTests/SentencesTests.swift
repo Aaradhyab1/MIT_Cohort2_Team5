@@ -846,18 +846,32 @@ struct SentencesEdgeCaseTests {
         #expect(vm.phase == .micFailed(.noMicrophone))
     }
 
-    @Test func aRecognitionFailureKeepsProgressAndCanCarryOn() async {
+    @Test func aRecognitionFailureAfterSomeWordsKeepsListening() async {
         let reader = ScriptedReadAloudService()
         let vm = makeViewModel(reader)
         await startReading(vm)
         reader.hear("I am")
 
         reader.end(.failed)
-        #expect(vm.phase == .recognitionFailed)
+        // No "I couldn't follow that": listening starts again from "hungry".
+        #expect(vm.phase == .reading)
         #expect(vm.result == nil)
+        #expect(reader.startCount == 2)
+
+        reader.hear("hungry")
+        #expect(vm.result?.percent == 100)
+    }
+
+    @Test func aRecognitionFailureBeforeAnyWordAsksToTapAgain() async {
+        let reader = ScriptedReadAloudService()
+        let vm = makeViewModel(reader)
+        await startReading(vm)
+
+        reader.end(.failed)
+        #expect(vm.phase == .recognitionFailed)
 
         await startReading(vm)
-        reader.hear("hungry")
+        reader.hear("I am hungry")
         #expect(vm.result?.percent == 100)
     }
 

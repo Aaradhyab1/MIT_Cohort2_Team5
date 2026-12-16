@@ -14,10 +14,12 @@ struct ProgressEngineTests {
 
     private func make(_ demo: DemoProfile) -> (ListeningHomeViewModel, InMemoryProgressRepository) {
         let content = InMemoryContentRepository()
-        let progress = InMemoryProgressRepository(content: content, sessions: demo.sessions(now: now))
+        let progress = InMemoryProgressRepository(content: content)
         let profile = InMemoryProfileRepository(profile: demo.profile)
         let vm = ListeningHomeViewModel(content: content, profile: profile, progress: progress,
-                                        router: AppRouter(isOnboardingComplete: true))
+                                        router: AppRouter(isOnboardingComplete: true), now: { now })
+        // The nudge only shows after picking a demo child, like double-tapping the profile button.
+        vm.switchDemo(to: demo)
         return (vm, progress)
     }
 
@@ -33,6 +35,16 @@ struct ProgressEngineTests {
     }
 
     // MARK: Two demo children
+
+    @Test func noNudgeWithoutTheDemoSwitcher() {
+        let content = InMemoryContentRepository()
+        let vm = ListeningHomeViewModel(
+            content: content,
+            profile: InMemoryProfileRepository(profile: DemoProfile.riya.profile),
+            progress: InMemoryProgressRepository(content: content, sessions: DemoProfile.riya.sessions(now: now)),
+            router: AppRouter(isOnboardingComplete: true))
+        #expect(vm.suggestionCard == nil)
+    }
 
     @Test func aaravSeesNoNudge() {
         let (vm, _) = make(.aarav)

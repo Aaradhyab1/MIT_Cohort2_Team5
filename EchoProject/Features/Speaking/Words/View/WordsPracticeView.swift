@@ -59,7 +59,8 @@ struct WordsPracticeView: View {
             bottomButtons /// Shows the buttons appropriate for the current phase.
         }
         .padding(.horizontal, EchoSpacing.screenHorizontal)
-        .padding(.bottom, EchoSpacing.bottomAction)
+        // "Record" / "Next word" sit right on the safe area's bottom edge, just above the
+        // home indicator: 16 pt lower than before, where they looked too high.
     }
 
     /// The control under the character, which changes with each step.

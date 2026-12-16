@@ -157,10 +157,12 @@ final class VowelPracticeViewModel {
         task = Task { await playFriendSound() }
     }
 
-    /// Single sounds ("aaa", "mmm") are read from IPA; words like "baa" or "beep beep"
-    /// have no IPA and are read slowly instead.
+    /// Vowels are read from their plain spelling ("ah"), other single sounds ("mmm")
+    /// from IPA; words like "baa" or "beep beep" have no IPA and are read slowly instead.
     private func playFriendSound() async {
-        if friend.ipa.isEmpty {
+        if let spoken = friend.spoken {
+            await voice.speak(spoken, slowly: true)
+        } else if friend.ipa.isEmpty {
             await voice.speak(friend.vowel, slowly: true)
         } else {
             await voice.speakSound(friend.vowel, ipa: friend.ipa)

@@ -21,6 +21,9 @@ struct RecordingResult: Hashable {
 @MainActor
 protocol RecordingService: AnyObject {
     var isRecording: Bool { get }
+    /// Loudness right now while recording, 0.0 (silence) ... 1.0 (loud), sampled ten
+    /// times a second. Lets a screen notice the child has stopped talking.
+    var currentLevel: Double { get }
     func requestPermission() async -> Bool
     func startRecording()
     func stopRecording() -> RecordingResult
@@ -33,6 +36,8 @@ final class DummyRecordingService: RecordingService {
     var scenario: RecordingScenario = .normal
 
     private(set) var isRecording = false
+    /// The dummy never hears a voice; its screens stop through live captions instead.
+    let currentLevel = 0.0
     private var startedAt: Date?
 
     func requestPermission() async -> Bool {

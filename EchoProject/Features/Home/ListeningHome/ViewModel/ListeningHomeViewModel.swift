@@ -63,11 +63,11 @@ final class ListeningHomeViewModel {
         let current = levels.first { $0.order == wanted } ?? levels[0]
         currentLevelId = current.id
 
-        // Today's practice: the exercise in progress in this level, else the first one not finished.
+        // Today's practice: always the level's first exercise for now (Level 1 animal,
+        // Level 2 odd sound out, Level 3 animals, Level 4 cat and the bird), so the hero
+        // stays the same whatever the child plays.
         let exercises = content.exercises(inLevel: current.id)
-        let pick = exercises.first { isInProgress($0.id) }
-            ?? exercises.first { !progress.progress(for: $0.id).isComplete }
-            ?? exercises.first
+        let pick = exercises.first
         todaysPractice = pick.map { exercise in
             TodaysPractice(
                 exerciseId: exercise.id,
@@ -135,8 +135,10 @@ final class ListeningHomeViewModel {
             }
 
         // Gentle level nudge for the parent, unless they already said "stay".
-        let suggestion = engine.suggestion(forLevelOrder: current.order,
-                                           since: profile.currentProfile()?.levelStartedAt)
+        // Only shown after a demo child is picked (double-tap the profile button), never on its own.
+        let suggestion = showsSuggestions
+            ? engine.suggestion(forLevelOrder: current.order, since: profile.currentProfile()?.levelStartedAt)
+            : nil
         suggestionCard = (suggestion == dismissedSuggestion ? nil : suggestion).map {
             LevelSuggestionCard(suggestion: $0, childName: profile.currentProfile()?.name)
         }
@@ -151,6 +153,7 @@ final class ListeningHomeViewModel {
         child.levelStartedAt = now()
         profile.save(child)
         dismissedSuggestion = nil
+        showsSuggestions = false   // one nudge per demo pick
         refresh()
     }
 
@@ -161,13 +164,14 @@ final class ListeningHomeViewModel {
     }
 
 #if DEBUG
-    /// Hidden demo switcher (long-press the profile button).
+    /// Hidden demo switcher (double-tap the profile button).
     let demoProfiles = DemoProfile.allCases
 
     func switchDemo(to demo: DemoProfile) {
         profile.save(demo.profile)
         progress.replaceSessions(demo.sessions(now: now()))
         dismissedSuggestion = nil
+        showsSuggestions = true
         refresh()
     }
 #endif
@@ -223,11 +227,9 @@ final class ListeningHomeViewModel {
     // MARK: - Private
 
     private var dismissedSuggestion: LevelSuggestion?
-
-    private func isInProgress(_ exerciseId: String) -> Bool {
-        let p = progress.progress(for: exerciseId)
-        return p.completedCount > 0 && !p.isComplete
-    }
+    /// The "Ready for Level 4?" / "finds Level 3 tricky" pop-up is off unless a demo child
+    /// was just picked from the hidden switcher.
+    private var showsSuggestions = false
 
     /// Round tiles in "More exercises from Level N": the same count on every level.
     private static let tilesPerRow = 3
