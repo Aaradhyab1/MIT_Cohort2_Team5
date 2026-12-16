@@ -10,6 +10,8 @@ final class QuickCheckResultViewModel {
     /// Number of level steps on the progress row (a ✓ follows them).
     let levelCount: Int
     let recommendation: LevelRecommendation?
+    /// Shown under the card when hearing age moved the start to Level 1. nil otherwise.
+    let hearingAgeNote: String?
 
     /// How many steps are lit so far; counts up to the recommended level.
     private(set) var revealedStep = 1
@@ -34,7 +36,8 @@ final class QuickCheckResultViewModel {
         router: AppRouter,
         content: any ContentRepository,
         profile: any ProfileRepository,
-        stepDelay: Duration = .milliseconds(650)
+        stepDelay: Duration = .milliseconds(650),
+        now: Date = Date()
     ) {
         self.router = router
         self.profile = profile
@@ -42,9 +45,17 @@ final class QuickCheckResultViewModel {
 
         let levels = content.levels(for: .listening)
         levelCount = levels.count
-        let recommended = profile.quickCheckResult()?.recommendedLevel
+        let scored = profile.quickCheckResult()?.recommendedLevel
             ?? profile.currentProfile()?.recommendedLevel
             ?? 1
+        // Hearing age: a child switched on less than 6 months ago starts at Level 1,
+        // even if the answers pointed higher (listening skills build in order).
+        let hearingMonths = HearingAge.months(from: profile.currentProfile()?.activationDate, to: now)
+        let isEarlyListener = (hearingMonths ?? Int.max) < HearingAge.earlyListeningMonths
+        let recommended = isEarlyListener ? 1 : scored
+        hearingAgeNote = isEarlyListener && scored > 1
+            ? "Your child\u{2019}s implant or aid was switched on recently, so we\u{2019}ll start gently at Level 1. Echo moves up as they\u{2019}re ready."
+            : nil
         recommendation = levels.first { $0.order == recommended }.map(LevelRecommendation.init)
 
         let questions = content.quickCheckQuestions()

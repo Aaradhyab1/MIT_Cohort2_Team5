@@ -9,7 +9,8 @@ struct CustomLevelOverlay: View {
         OnboardingOverlay(
             title: "Choose a starting level",
             subtitle: "Pick the level that fits your child",
-            onClose: vm.didDismissOverlay
+            onClose: vm.didDismissOverlay,
+            pinnedToTop: true
         ) {
             VStack(spacing: EchoSpacing.s) {
                 LevelDropdownField(
@@ -20,7 +21,7 @@ struct CustomLevelOverlay: View {
 
                 if vm.isLevelListOpen {
                     LevelDropdownList(levels: vm.levels, onSelect: vm.didSelectLevel)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
+                        .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
                 }
 
                 if vm.canContinue {
@@ -33,8 +34,8 @@ struct CustomLevelOverlay: View {
             .padding(.horizontal, 23)
             .padding(.top, 23)
             .padding(.bottom, 28)
-            .animation(.snappy(duration: 0.25), value: vm.isLevelListOpen)
-            .animation(.snappy(duration: 0.25), value: vm.selectedLevel)
+            .animation(.easeOut(duration: 0.2), value: vm.isLevelListOpen)
+            .animation(.easeOut(duration: 0.2), value: vm.selectedLevel)
         }
     }
 }
