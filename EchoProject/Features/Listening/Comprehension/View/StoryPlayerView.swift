@@ -68,11 +68,10 @@ private struct StoryPageView: View {
     let vm: StoryPlayerViewModel
 
     var body: some View {
-        // Full-screen story picture (Figma "Story player"): one sharp copy of the illustration
-        // fills the whole screen, edge to edge, behind the back button. It keeps its shape
-        // (never stretched); if its proportions differ from the screen, a little is trimmed
-        // at the sides rather than blurring or fading any part of it.
-        // The audio player sits on top, at the same place on every story.
+        // Story picture: one sharp, full-screen illustration. The story art is made in
+        // phone-shaped (portrait) versions with extra sky above and ground below, so it
+        // fills the screen edge to edge while the characters stay clear of the status bar
+        // and the audio player. No blur, fade, frame or second layer.
         Color.clear
             .background {
                 if let page = vm.currentPage {
