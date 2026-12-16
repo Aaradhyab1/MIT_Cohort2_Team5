@@ -84,7 +84,9 @@ final class ListeningHomeViewModel {
         if let pick {
             levelGroups.removeAll { $0.id == (pick.collection ?? pick.id) }
         }
-        categories = levelGroups
+        categories = current.id == ComprehensionHubViewModel.levelId
+            ? Self.comprehensionCategories(levelId: current.id, levelNumber: current.order)
+            : levelGroups
 
         // Replay games from the levels before this one: one card per finished game,
         // so the child can jump straight back into it.
@@ -158,6 +160,11 @@ final class ListeningHomeViewModel {
     }
 
     func didTapGroup(_ group: PracticeGroup) {
+        // Level 4's Everyday Sounds / Instructions / Questions open the Comprehension screen.
+        if group.id.hasPrefix(Self.comprehensionPrefix) {
+            router.go(.comprehensionHub)
+            return
+        }
         if let collection = group.collection {
             router.go(.exerciseCollection(levelId: group.levelId, collection: collection))
         } else {
@@ -242,6 +249,23 @@ final class ListeningHomeViewModel {
                     completed: p.completedCount,
                     target: p.targetCount,
                     stage: engine.skillState(forExercise: exercise.id)?.stage
+                )
+            }
+    }
+
+    /// Level 4 home tiles: the three Comprehension categories besides Stories
+    /// (Stories is already the hero card). Same names as the Sound Comprehension screen;
+    /// circle-friendly versions of its pictures.
+    private static let comprehensionPrefix = "comprehension.category."
+    private static func comprehensionCategories(levelId: String, levelNumber: Int) -> [PracticeGroup] {
+        [("everyday-sounds", "Everyday Sounds", "ex_comprehension_everyday_sounds"),
+         ("instructions", "Instructions", "ex_comprehension_instructions"),
+         ("questions", "Questions", "ex_comprehension_questions")]
+            .map { id, title, image in
+                PracticeGroup(
+                    id: comprehensionPrefix + id, levelId: levelId, levelNumber: levelNumber,
+                    title: title, collection: nil, firstExerciseId: "",
+                    imageName: image, durationMinutes: 5, completed: 0, target: 10
                 )
             }
     }
