@@ -107,7 +107,7 @@ struct EchoLockedCard: View {
 /// e.g. "Animals · 4 of 10" in a level's category row.
 struct EchoCategoryTile: View {
     let title: String
-    /// Status shown under the title, e.g. "4 of 10" or "New".
+    /// Status shown under the title, e.g. "4 of 10". Empty hides it but keeps the line's space.
     let detail: String
     /// Asset catalog name of the round artwork.
     let imageName: String
@@ -144,11 +144,20 @@ struct EchoCategoryTile: View {
                 Text(title)
                     .echoFont(.supporting, .semibold)
                     .foregroundStyle(isCurrent ? EchoColor.accent : EchoColor.textPrimary)
-                    .lineLimit(1)
-                    .fixedSize()   // one line ("Instruments"), even if wider than the ring
+                    .multilineTextAlignment(.center)
+                    // Always two lines tall, so "4 of 10" lines up across the row.
+                    .lineLimit(2, reservesSpace: true)
+                    .minimumScaleFactor(0.85)
+                    // Just wider than the ring: one word ("Instruments") stays on one line,
+                    // while names like "Spot the Clap" wrap to two and fill the space.
+                    .frame(width: Self.ringDiameter + 10)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(detail)
                     .echoFont(.caption)
                     .foregroundStyle(EchoColor.textSecondary)
+                    // Keeps one line of height when empty, so tiles in a row stay level.
+                    .lineLimit(1, reservesSpace: true)
+                    .accessibilityHidden(detail.isEmpty)
             }
             .frame(width: Self.ringDiameter)
         }

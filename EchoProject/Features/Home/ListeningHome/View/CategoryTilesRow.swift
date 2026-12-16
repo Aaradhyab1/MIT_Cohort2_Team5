@@ -30,3 +30,4 @@ enum ListeningHomeStyle {
     /// Artwork is softened very slightly so it sits calmly behind the text.
     static let artworkOpacity: Double = 0.9
 }
+    
