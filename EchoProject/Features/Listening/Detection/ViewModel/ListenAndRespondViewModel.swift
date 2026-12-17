@@ -1,12 +1,7 @@
 import Foundation
 import Observation
 
-/// Detection game ("Did you hear it?"), used by every Detection exercise.
-///
-/// Each item in the exercise is one round:
-///   ready ("Tap Play") → playing → asking ("Did you hear it?") → reveal → next round.
-/// An item with no audio is a silent round, where "I didn't hear it" is the right answer.
-/// After the last round the score is saved and the completion screen opens.
+// Runs Detection: plays each item's sound (or silence), records the child's answer and reveals the result.
 @Observable
 @MainActor
 final class ListenAndRespondViewModel {
@@ -22,8 +17,6 @@ final class ListenAndRespondViewModel {
     private(set) var lastAnswerCorrect = false
     private var correctCount = 0
 
-    /// Goes up by one every time Play is tapped. A sound that finishes late
-    /// (after Pause and Play again) sees a different number and is ignored.
     private var playbackId = 0
 
     private let exerciseId: String
@@ -47,8 +40,6 @@ final class ListenAndRespondViewModel {
         self.progress = progress
         self.router = router
     }
-
-    // MARK: - What the screen shows
 
     var title: String {
         switch phase {
@@ -90,7 +81,6 @@ final class ListenAndRespondViewModel {
         }
     }
 
-    /// Bush story: the animal that rises up from behind the bush after the answer.
     var revealImage: String? {
         guard story.hidingSpot == .bush, phase == .reveal, hasSound else { return nil }
         guard !lastAnswerCorrect else { return currentItem?.image }
@@ -102,7 +92,6 @@ final class ListenAndRespondViewModel {
         }
     }
 
-    /// House story: the plain house until the answer, then the doorbell ringing (silent rounds stay plain).
     var houseImage: String {
         guard phase == .reveal, hasSound, let image = currentReveal?.houseImage else { return "img_house" }
         return image
@@ -112,8 +101,7 @@ final class ListenAndRespondViewModel {
         "\(roundIndex + 1) of \(items.count)"
     }
 
-    // MARK: - Actions
-
+    // Plays or stops the sound; when it ends the child is asked whether they heard it.
     func playTapped() {
         if phase == .ready {
             phase = .playing
@@ -126,6 +114,7 @@ final class ListenAndRespondViewModel {
         }
     }
 
+    // Scores the answer against whether the item really had a sound, then shows the reveal.
     func answer(heardIt: Bool) {
         guard phase == .asking else { return }
         lastAnswerCorrect = (heardIt == hasSound)
@@ -133,6 +122,7 @@ final class ListenAndRespondViewModel {
         phase = .reveal
     }
 
+    // Next item, or save the score and open the completion screen after the last one.
     func nextTapped() {
         guard phase == .reveal else { return }
         if isLastRound {
@@ -144,6 +134,7 @@ final class ListenAndRespondViewModel {
         }
     }
 
+    // Back stops the sound and shows the leave overlay.
     func backTapped() {
         audio.stop()
         if phase == .playing { phase = .ready }
@@ -153,8 +144,6 @@ final class ListenAndRespondViewModel {
     func stopAll() {
         audio.stop()
     }
-
-    // MARK: - Private
 
     private var currentItem: ExerciseItem? {
         items.indices.contains(roundIndex) ? items[roundIndex] : nil
@@ -167,7 +156,6 @@ final class ListenAndRespondViewModel {
         currentItem?.audio.flatMap { story.reveals[$0] }
     }
 
-    /// "dog" for the image "img_dog". A `text` on the item, then the story, take priority.
     private var soundName: String {
         if let text = currentItem?.text { return text }
         if let name = currentReveal?.name { return name }
@@ -178,9 +166,8 @@ final class ListenAndRespondViewModel {
         if let clip = currentItem?.audio {
             await audio.play(clip)
         } else {
-            try? await Task.sleep(for: .seconds(2))     // silent round
+            try? await Task.sleep(for: .seconds(2))
         }
-        // Only move on if this is still the latest Play tap and nobody pressed Pause.
         if id == playbackId && phase == .playing {
             phase = .asking
         }

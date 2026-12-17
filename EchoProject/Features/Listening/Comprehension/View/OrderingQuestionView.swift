@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Screen: Question 1, drag the story's events into the right order (or watch the tutorial).
 struct OrderingQuestionView: View {
     let vm: OrderingViewModel
 
@@ -53,6 +54,7 @@ struct OrderingQuestionView: View {
     }
 
     @ViewBuilder
+    // Check once every place is filled, then Try again or Continue depending on the result.
     private var bottomButton: some View {
         switch vm.state {
         case .answering:
@@ -67,20 +69,13 @@ struct OrderingQuestionView: View {
     }
 }
 
-/// The numbered places and the pile of cards.
-///
-/// The places and the pile only reserve space (and report where each spot is). Every card
-/// is drawn once, on a layer above them, at the spot it belongs to. Moving a card between
-/// the pile and a place, or swapping two cards, just changes which spot it is drawn at,
-/// so it always glides there in one smooth motion instead of disappearing and reappearing.
-/// Each card keeps its own home in the pile, so nothing else shuffles while a child plays.
+// Numbered places above a pile of cards; cards are drawn on one layer so they glide between spots.
 private struct OrderingBoard: View {
     let vm: OrderingViewModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var spotFrames: [Spot: CGRect] = [:]
     @State private var dragOffset: CGSize = .zero
-    /// Resets to false by itself when a drag ends or the system cancels it.
     @GestureState private var isPressing = false
 
     private enum Spot: Hashable {
@@ -135,8 +130,6 @@ private struct OrderingBoard: View {
         .sensoryFeedback(.impact(weight: .medium), trigger: vm.placementRevision)
         .onChange(of: isPressing) { _, pressing in
             guard !pressing else { return }
-            // A normal lift also ends the press, so wait one beat: only a drag that never
-            // reached onEnded (cancelled by the system) is still active here.
             Task { @MainActor in
                 guard vm.isDragging else { return }
                 withAnimation(glide) {
@@ -146,8 +139,6 @@ private struct OrderingBoard: View {
             }
         }
     }
-
-    // MARK: - Where each card is drawn
 
     private func placeNumber(of card: Card) -> Int? {
         vm.slots.first { $0.card?.id == card.id }?.number
@@ -160,7 +151,6 @@ private struct OrderingBoard: View {
         return spotFrames[.home(card.id)]
     }
 
-    /// Spots that move (for example, a longer card making a place taller) glide too.
     private func record(_ frame: CGRect, for spot: Spot) {
         guard spotFrames[spot] != frame else { return }
         if spotFrames[spot] == nil {
@@ -170,8 +160,7 @@ private struct OrderingBoard: View {
         }
     }
 
-    // MARK: - Cards
-
+    // A card that can be dragged, or tapped to jump to the next empty place.
     private func draggableCard(_ card: Card, at frame: CGRect) -> some View {
         let isDragged = vm.isDragging(card)
         let place = placeNumber(of: card)
@@ -206,8 +195,7 @@ private struct OrderingBoard: View {
             }
     }
 
-    // MARK: - Dragging
-
+    // Drag tracking: tells the ViewModel which place or the pile is under the finger, and lands on release.
     private func dragGesture(for card: Card) -> some Gesture {
         DragGesture(minimumDistance: 3, coordinateSpace: .named(Self.space))
             .updating($isPressing) { _, pressing, _ in pressing = true }
@@ -225,8 +213,6 @@ private struct OrderingBoard: View {
             }
     }
 
-    /// The card's spot changes and its drag offset returns to zero in the same spring, so it
-    /// flies straight from under the finger to where it now belongs (or back home).
     private func land() {
         withAnimation(glide) {
             vm.didEndDrag()
@@ -234,9 +220,7 @@ private struct OrderingBoard: View {
         }
     }
 
-    /// Forgiving for small hands: anywhere over the numbered places counts, and the card goes
-    /// to whichever place its centre is closest to. Below the places, a placed card can be
-    /// dropped back home in the pile.
+    // Works out the place or pile under the dragged card's centre.
     private func dropTarget(for card: Card, moved offset: CGSize) -> OrderingViewModel.DropTarget? {
         guard let frame = frame(of: card) else { return nil }
         let places = vm.slots.compactMap { slot in spotFrames[.place(slot.number)].map { (slot.number, $0) } }
@@ -251,13 +235,13 @@ private struct OrderingBoard: View {
         return placeNumber(of: card) != nil && center.y > bottom ? .pool : nil
     }
 
-    /// A tap on a pile card sends it gliding into the next empty place.
     private func sendToNextEmptyPlace(_ card: Card) {
         guard !vm.isDragging, let number = vm.nextEmptySlotNumber else { return }
         withAnimation(glide) { vm.place(card, inSlot: number) }
     }
 }
 
+// One numbered place, outlined while a card hovers over it and green or red after Check.
 private struct OrderingSlotView: View {
     let number: Int
     let isTargeted: Bool
@@ -286,6 +270,7 @@ private struct OrderingSlotView: View {
     }
 }
 
+// One event card: picture, text, drag handle and its correct or incorrect state.
 private struct OrderingCardView: View {
     let card: OrderingViewModel.Card
     var mark: OrderingViewModel.Mark? = nil

@@ -1,8 +1,6 @@
 import Foundation
 
-/// Stands in for `SpeechStoryNarrationService` in previews and tests. With
-/// `simulatesPlayback` it moves the progress along over a few seconds without sound;
-/// without it, tests drive it with `send(_:)`.
+// Fake narrator for previews and tests: simulates progress, or lets tests send events.
 @MainActor
 final class MockStoryNarrationService: StoryNarrationService {
     enum Call: Equatable {

@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import EchoProject
 
+// Saving sessions, counts, best outcome, streaks and reset.
 @MainActor
 struct InMemoryProgressRepositoryTests {
     private func makeRepository(sessions: [SessionRecord] = [], now: Date = Date()) -> InMemoryProgressRepository {

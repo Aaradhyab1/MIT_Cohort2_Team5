@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Card listing the track's skills.
 struct SkillsCard: View {
     let skills: [ProgressSkill]
     let tint: Color

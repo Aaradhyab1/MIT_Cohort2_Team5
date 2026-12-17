@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The white capsule under the friend that shows the sound: "aaa".
+// Capsule under the friend showing its sound, e.g. "aaa".
 struct VowelPill: View {
     let vowel: String
 

@@ -1,10 +1,9 @@
 import SwiftUI
 
-/// "Good morning" with the profile button on the right. Top of both home tabs.
+// Greeting at the top of both homes, with the profile button.
 struct HomeGreetingRow: View {
     let greeting: String
     let onProfile: () -> Void
-    /// Temporary: double-tap the profile button (used for the demo switcher).
     var onProfileDoubleTap: (() -> Void)? = nil
 
     var body: some View {
@@ -15,8 +14,6 @@ struct HomeGreetingRow: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             if let onProfileDoubleTap {
-                // One tap opens Profile; a double tap opens the demo switcher only.
-                // The double tap is checked first, so it never also opens Profile.
                 profileIcon
                     .gesture(
                         TapGesture(count: 2).onEnded { onProfileDoubleTap() }
@@ -30,7 +27,6 @@ struct HomeGreetingRow: View {
         }
     }
 
-    /// Same look as `EchoIconButton`, for the tap-or-double-tap case above.
     private var profileIcon: some View {
         Image(systemName: "person.fill")
             .font(.system(size: 20))

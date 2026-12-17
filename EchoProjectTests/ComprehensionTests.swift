@@ -3,6 +3,7 @@ import SwiftUI
 import Testing
 @testable import EchoProject
 
+// Story flow: pages, questions in order, narration controls, scoring and leaving.
 @MainActor
 struct ComprehensionTests {
     private let storyId = "comprehension.story.cat-and-bird"
@@ -18,14 +19,12 @@ struct ComprehensionTests {
         )
     }
 
-    /// Plays the story to the end and taps the button under it.
     private func finishStory(_ vm: StoryPlayerViewModel, _ narrator: MockStoryNarrationService) {
         vm.didTapPlay()
         narrator.send(.finished)
         vm.didTapNext()
     }
 
-    /// A story on its first page, with the narrator the test controls.
     private func makeStoryPage() -> (StoryPlayerViewModel, MockStoryNarrationService) {
         let narrator = MockStoryNarrationService(simulatesPlayback: false)
         let vm = makeStory(router: AppRouter(isOnboardingComplete: true), narrator: narrator)
@@ -49,12 +48,9 @@ struct ComprehensionTests {
         return (question, answers)
     }
 
-    // MARK: - Story
-
     @Test func storyOpensOnTheFirstPageWithBothQuestions() {
         let vm = makeStory(router: AppRouter(isOnboardingComplete: true))
 
-        // No separate "Story time" screen: Before you start already explains the story.
         #expect(vm.state == .listening(pageIndex: 0))
         #expect(vm.ordering != nil)
         #expect(vm.matching != nil)
@@ -76,7 +72,7 @@ struct ComprehensionTests {
 
         vm.matching?.didTapContinue()
         #expect(vm.state == .complete(allCorrectFirstTime: false))
-        #expect(router.listeningPath.count == 1)   // the shared completion screen
+        #expect(router.listeningPath.count == 1)
     }
 
     @Test func retriesStillEndOnGreatJobWhenEveryQuestionIsSolved() {
@@ -91,7 +87,6 @@ struct ComprehensionTests {
             router: AppRouter(isOnboardingComplete: true)
         )
 
-        // Both questions are solved, but neither on the first try.
         finishStory(vm, narrator)
         vm.ordering?.didTapContinue()
         vm.matching?.didTapContinue()
@@ -108,8 +103,6 @@ struct ComprehensionTests {
 
         #expect(router.overlay == .leavePractice)
     }
-
-    // MARK: - Narration
 
     @Test func playReadsThePageFromTheStart() {
         let (vm, narrator) = makeStoryPage()
@@ -221,7 +214,6 @@ struct ComprehensionTests {
 
         vm.didTapNext()
 
-        // No "Great!" screen in between: the first question opens straight away.
         #expect(narrator.calls.last == .stop)
         #expect(vm.state == .ordering)
     }
@@ -236,8 +228,6 @@ struct ComprehensionTests {
         #expect(sentences[1].text.hasPrefix("The bird flew away."))
     }
 
-    // MARK: - Ordering
-
     @Test func orderingStartsMixedUpWithEmptyPlaces() {
         let vm = OrderingViewModel(item: orderingItem()) { _ in }
 
@@ -246,7 +236,6 @@ struct ComprehensionTests {
         #expect(vm.canCheck == false)
     }
 
-    /// Simulates a finger picking up a card and lifting over `target`.
     private func drag(_ vm: OrderingViewModel, _ id: String, to target: OrderingViewModel.DropTarget?) {
         let card = (vm.pool + vm.slots.compactMap(\.card)).first { $0.id == id }!
         vm.didBeginDragging(card)
@@ -411,8 +400,6 @@ struct ComprehensionTests {
         #expect(vm.tutorialStep == .waiting)
     }
 
-    // MARK: - Matching
-
     private typealias Endpoint = MatchingViewModel.Endpoint
 
     private func makeMatching() -> MatchingViewModel {
@@ -420,7 +407,6 @@ struct ComprehensionTests {
         return MatchingViewModel(question: question, answers: answers) { _ in }
     }
 
-    /// Simulates a finger dragging a line from one card and lifting over another.
     private func drag(_ vm: MatchingViewModel, from origin: Endpoint, to target: Endpoint?) {
         vm.didBeginConnecting(from: origin)
         vm.didMoveConnection(over: target)

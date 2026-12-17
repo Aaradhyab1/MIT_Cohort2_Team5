@@ -1,9 +1,7 @@
 import Foundation
 import AVFoundation
 
-/// Plays a clip and returns when it ends.
-/// This release: `DummyAudioPlaybackService` waits ~2 s and plays no sound,
-/// so templates can show their "playing" state.
+// Plays a sound clip and returns when it ends.
 @MainActor
 protocol AudioPlaybackService: AnyObject {
     var isPlaying: Bool { get }
@@ -11,6 +9,7 @@ protocol AudioPlaybackService: AnyObject {
     func stop()
 }
 
+// Plays nothing and just waits, so previews and tests can show the playing state.
 @MainActor
 final class DummyAudioPlaybackService: AudioPlaybackService {
     private(set) var isPlaying = false
@@ -40,8 +39,7 @@ final class DummyAudioPlaybackService: AudioPlaybackService {
     }
 }
 
-/// Plays bundled sound effects when available and keeps the dummy timing behavior
-/// for exercises whose sound files have not been added yet.
+// Plays bundled sound files, and waits instead when a file hasn't been added yet.
 @MainActor
 final class BundleAudioPlaybackService: NSObject, AudioPlaybackService, AVAudioPlayerDelegate {
     private let fallback = DummyAudioPlaybackService()

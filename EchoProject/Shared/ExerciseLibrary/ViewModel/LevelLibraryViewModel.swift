@@ -1,46 +1,37 @@
 import Foundation
 import Observation
 
-/// State for the exercise list of one level, e.g. Listening › Differentiation.
-///
-/// Exercises that share a `collection` (e.g. "Which One Sounds Different") are grouped
-/// into one section under that name; exercises without one share an untitled section.
+// Builds a level's sections and rows from the content data with each exercise's progress.
 @Observable
 @MainActor
 final class LevelLibraryViewModel {
 
-    /// Everything the screen can show. One enum instead of loose booleans.
     enum State: Equatable {
         case loading
         case ready(title: String, sections: [Section])
         case error(String)
     }
 
-    /// A run of exercise cards, optionally under a collection heading.
     struct Section: Identifiable, Hashable {
         let id: String
-        let title: String?          // collection name, nil for ungrouped exercises
+        let title: String?
         var rows: [Row]
     }
 
-    /// One exercise card: artwork, title and the "3 / 10" progress line.
     struct Row: Identifiable, Hashable {
-        let id: String              // exercise id
+        let id: String
         let title: String
         let illustration: String
         let completedCount: Int
         let targetCount: Int
 
-        /// 0...1, drives the progress bar.
         var fraction: Double {
             guard targetCount > 0 else { return 0 }
             return min(Double(completedCount) / Double(targetCount), 1)
         }
 
-        /// "0 / 10"
         var countText: String { "\(completedCount) / \(targetCount)" }
 
-        /// Spoken by VoiceOver for the progress line.
         var accessibilityProgress: String { "\(completedCount) of \(targetCount) done" }
     }
 
@@ -64,8 +55,6 @@ final class LevelLibraryViewModel {
         load()
     }
 
-    /// Reads the level again. Called on appear, so the "3 / 10" counts are fresh
-    /// after coming back from an exercise.
     func load() {
         guard let level = content.level(id: levelId) else {
             state = .error("This level could not be found.")
@@ -75,7 +64,6 @@ final class LevelLibraryViewModel {
         var sections: [Section] = []
         for exercise in content.exercises(inLevel: levelId) {
             let row = makeRow(for: exercise)
-            // Keep consecutive exercises with the same collection (or none) together.
             if let last = sections.last, last.title == exercise.collection {
                 sections[sections.count - 1].rows.append(row)
             } else {
@@ -86,7 +74,7 @@ final class LevelLibraryViewModel {
         state = .ready(title: level.title, sections: sections)
     }
 
-    /// Tapping a card opens the shared "Before you start" screen for that exercise.
+    // Opens How to play for the tapped exercise.
     func didTap(_ row: Row) {
         router.go(.beforeYouStart(exerciseId: row.id))
     }

@@ -1,9 +1,7 @@
 import SwiftUI
 
-/// White speech bubble with "SHOPKEEPER" and what they say, plus a speaker button to
-/// hear it again. Figma: "Role Play / Dialogue" with its tail (254 pt wide, radius 26).
+// Speech bubble with the speaker's name, their line, and a button to hear it again.
 struct ShopkeeperBubble: View {
-    /// Who is talking: "SHOPKEEPER", "DOCTOR MIA" or "MIA".
     var speaker = "SHOPKEEPER"
     let line: String
     let onHearAgain: () -> Void
@@ -32,7 +30,6 @@ struct ShopkeeperBubble: View {
             .background(.white, in: .rect(cornerRadius: 26))
             .echoShadow(.card)
 
-            // Tail pointing down at the shopkeeper.
             Image(systemName: "arrowtriangle.down.fill")
                 .font(.system(size: 22))
                 .foregroundStyle(.white)

@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Screen: Question 2, connect each character to what it did (or watch the tutorial).
 struct MatchingQuestionView: View {
     let vm: MatchingViewModel
 
@@ -58,6 +59,7 @@ private struct MatchingQuestionContent: View {
     }
 
     @ViewBuilder
+    // Check once every character has a line, then Try again or Continue depending on the result.
     private var bottomButton: some View {
         switch vm.state {
         case .answering:
@@ -70,15 +72,13 @@ private struct MatchingQuestionContent: View {
     }
 }
 
-/// The cards plus the lines between them. Every card reports its frame in the board's
-/// coordinate space, so the lines, dots and drop targets all share one set of positions.
+// Two columns of cards with lines between them; every card reports its frame so lines and drops share positions.
 private struct MatchingBoard: View {
     let vm: MatchingViewModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var tileFrames: [MatchingViewModel.Endpoint: CGRect] = [:]
     @State private var fingerLocation: CGPoint?
-    /// Resets to false by itself when a drag ends or the system cancels it.
     @GestureState private var isDragging = false
 
     private static let space = "matchingBoard"
@@ -106,8 +106,6 @@ private struct MatchingBoard: View {
             vm.didCancelConnecting()
         }
     }
-
-    // MARK: - Cards
 
     private func tile(_ tile: MatchingViewModel.Tile, side: MatchingViewModel.Side) -> some View {
         let endpoint = Endpoint(side: side, tileId: tile.id)
@@ -144,8 +142,7 @@ private struct MatchingBoard: View {
         }
     }
 
-    // MARK: - Dragging a line
-
+    // Dragging from a card draws a line; releasing over a card on the other side connects the pair.
     private func connectGesture(from endpoint: Endpoint) -> some Gesture {
         DragGesture(minimumDistance: 2, coordinateSpace: .named(Self.space))
             .updating($isDragging) { _, dragging, _ in dragging = true }
@@ -164,14 +161,11 @@ private struct MatchingBoard: View {
             }
     }
 
-    /// The card under the finger on the other side, with a little slop so it's easy to hit.
     private func card(at point: CGPoint, oppositeTo side: MatchingViewModel.Side) -> Endpoint? {
         tileFrames.first { endpoint, frame in
             endpoint.side != side && frame.insetBy(dx: -Layout.matchingDropSlop, dy: -Layout.matchingDropSlop / 2).contains(point)
         }?.key
     }
-
-    // MARK: - Lines and dots
 
     private func dotCenter(_ endpoint: Endpoint) -> CGPoint? {
         guard let frame = tileFrames[endpoint] else { return nil }
@@ -190,6 +184,7 @@ private struct MatchingBoard: View {
     }
 
     @ViewBuilder
+    // Draws finished lines, the line being dragged, and the connector dots coloured by result.
     private var linesAndDots: some View {
         ZStack(alignment: .topLeading) {
             ForEach(vm.connections) { connection in
@@ -232,6 +227,7 @@ private struct MatchingBoard: View {
     }
 }
 
+// One character or action card with its picture and label.
 private struct MatchingTileView: View {
     let tile: MatchingViewModel.Tile
     let isHighlighted: Bool
@@ -266,7 +262,7 @@ private struct MatchingTileView: View {
     }
 }
 
-/// A straight line from one dot to another.
+// A straight line between two connector dots.
 private struct MatchLine: Shape {
     var start: CGPoint
     var end: CGPoint
@@ -287,7 +283,7 @@ private struct MatchLine: Shape {
     }
 }
 
-/// The connector dot on a card's inner edge.
+// The connector dot on a card's inner edge.
 private struct MatchDot: View {
     enum Style {
         case idle

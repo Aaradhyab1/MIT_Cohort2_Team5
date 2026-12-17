@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// "Meet the instruments": tap each picture to hear its sound before the game starts.
-/// Figma: edit_cl › 08 · Level 3 — Instruments, "L1–L4 · Learn" (blue progress).
-/// Layout only; decisions live in LearnSoundsViewModel.
+// Screen: "Meet the sounds" before the game; tap each picture to hear it, then Start the game.
 struct LearnSoundsView: View {
     let vm: LearnSoundsViewModel
 
@@ -10,8 +8,6 @@ struct LearnSoundsView: View {
         ZStack {
             meadow
 
-            // Same positions as the game screen, so nothing jumps when the game starts:
-            // header at 66, progress where the play button sits (164), title at 250, helper at 298.
             VStack(spacing: 0) {
                 header
                     .padding(.top, 4)
@@ -34,8 +30,6 @@ struct LearnSoundsView: View {
             }
             .multilineTextAlignment(.center)
             .padding(.horizontal, EchoSpacing.screenHorizontal)
-            // The app's shared bottom-button placement (same size, margins and distance
-            // from the home indicator as every other screen).
             .echoBottomActions {
                 if vm.showsStart {
                     Button("Start exercise", action: vm.startTapped)
@@ -51,8 +45,6 @@ struct LearnSoundsView: View {
         .onDisappear { vm.stopAll() }
     }
 
-    // MARK: - Header
-
     private var header: some View {
         HStack {
             EchoIconButton(systemImage: "chevron.left", accessibilityLabel: "Back", action: vm.backTapped)
@@ -63,8 +55,6 @@ struct LearnSoundsView: View {
         }
         .frame(height: 50)
     }
-
-    // MARK: - Progress (native linear progress view)
 
     private var progress: some View {
         VStack(spacing: EchoSpacing.s) {
@@ -78,8 +68,6 @@ struct LearnSoundsView: View {
         .accessibilityElement(children: .combine)
     }
 
-    // MARK: - Meadow
-
     private var meadow: some View {
         MeadowCanvas {
             ForEach(vm.items) { item in
@@ -90,7 +78,6 @@ struct LearnSoundsView: View {
                 artButton(item).placed(in: item.artFrame)
             }
 
-            // Little yellow sound waves beside the picture that's playing.
             ForEach(vm.items.filter { $0.state == .playing }) { item in
                 Image(systemName: "wave.3.right")
                     .font(.system(size: 28, weight: .semibold))
@@ -100,7 +87,6 @@ struct LearnSoundsView: View {
                     .accessibilityHidden(true)
             }
 
-            // Name labels under the mats; their job is done once everything is heard.
             if !vm.showsStart {
                 ForEach(vm.items) { item in
                     namePill(item)
@@ -131,7 +117,6 @@ struct LearnSoundsView: View {
         .accessibilityLabel("\(item.label). Tap to hear it.")
     }
 
-    /// Figma "Name pill": white with a speaker, blue while playing, green with a tick once heard.
     private func namePill(_ item: LearnSoundsViewModel.Item) -> some View {
         let style: (fill: Color, text: Color, icon: Color, symbol: String) = switch item.state {
         case .new: (.white.opacity(0.92), Color(hex: 0x181F2F), Color(hex: 0x0A85FF), "speaker.wave.2.fill")

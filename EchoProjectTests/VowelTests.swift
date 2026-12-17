@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import EchoProject
 
+// Vowel sound reference matching.
 struct VowelFormantsTests {
     @Test func practisedSoundsMapToTheirFamily() {
         #expect(VowelFormants.family(of: "ɑː") == "ɑ")
@@ -10,7 +11,6 @@ struct VowelFormantsTests {
     }
 
     @Test func childrensVowelsAreRecognised() {
-        // Children's averages from the chart.
         #expect(VowelFormants.familyOfVowel(VowelFormants.nearestVowel(f1: 1002, f2: 1688) ?? "") == "ɑ")
         #expect(VowelFormants.familyOfVowel(VowelFormants.nearestVowel(f1: 494, f2: 1345) ?? "") == "u")
         #expect(VowelFormants.familyOfVowel(VowelFormants.nearestVowel(f1: 452, f2: 3081) ?? "") == "i")
@@ -21,6 +21,7 @@ struct VowelFormantsTests {
     }
 }
 
+// Mapping recogniser spellings to vowels.
 struct VowelTranscriptTests {
     @Test func anyLengthOfTheSameVowelReadsTheSame() {
         for text in ["a", "aa", "aaa", "Aaaaa!", "Ah", "Ahhh", "AAH", "aa aa"] {
@@ -60,6 +61,7 @@ struct VowelTranscriptTests {
     }
 }
 
+// Sound-friend practice flow and scoring.
 @MainActor
 struct VowelPracticeViewModelTests {
     private func makeViewModel(vowelMatches: Bool) -> (VowelPracticeViewModel, DummyRecordingService) {
@@ -75,7 +77,6 @@ struct VowelPracticeViewModelTests {
         return (vm, recording)
     }
 
-    /// Starts a try, waits past the minimum length, then taps the mic again to end it.
     private func say(into vm: VowelPracticeViewModel) async {
         vm.didTapMicrophone()
         while vm.phase != .listening { await Task.yield() }

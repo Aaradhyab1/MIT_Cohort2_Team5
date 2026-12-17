@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A rounded square with an SF Symbol or short glyph on a soft background.
+// Small coloured tile with a symbol or emoji.
 struct ProgressIconTile: View {
     enum Content {
         case symbol(String)

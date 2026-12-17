@@ -2,39 +2,17 @@ import Foundation
 import AVFoundation
 import Speech
 
-/// Turns a recording of the child into text.
-///
-/// Deciding whether that text is right is the ViewModel's job (with `PronunciationScorer`),
-/// not the service's.
-/// This release: `LiveSpeechRecognitionService` in the app, `DummySpeechRecognitionService`
-/// in previews and tests.
+// Turns the child's speech into text; deciding if it is right is up to each ViewModel.
 @MainActor
 protocol SpeechRecognitionService: AnyObject {
-    /// Asks for speech recognition permission. Returns false if the parent said no.
     func requestPermission() async -> Bool
-    /// Makes sure the on-device English speech model is installed, downloading it the
-    /// first time. Returns false if this iPhone cannot transcribe English.
     func prepare() async -> Bool
-    /// What the child said, as plain text. Empty when nothing was understood.
-    /// `expecting` lists the word or sentence the child is trying to say.
     func transcribe(_ recording: RecordingResult, expecting: [String]) async -> String
-    /// Live captions while the child is still talking: `onHeard` gets everything heard so
-    /// far, again and again. Lets a screen stop recording as soon as the answer is said.
-    /// Runs next to the recording; call `stopListening()` when the recording stops.
     func startListening(expecting: [String], onHeard: @escaping @MainActor (String) -> Void)
     func stopListening()
 }
 
-/// Real speech-to-text with Apple's SpeechAnalyzer (iOS 26), running fully on the iPhone.
-///
-/// Steps for each recording (the same order Apple's sample and Firefox for iOS use):
-/// 1. Ask the analyzer which audio format it wants, and warm the model up.
-/// 2. Read the recording and convert it to that format (a mismatch gives no text at all).
-/// 3. Start listening for results *before* feeding in the audio.
-/// 4. Feed the audio, mark the end of input, and wait for the final text.
-///
-/// Uses `SpeechTranscriber` first. If it hears nothing, it tries `DictationTranscriber`,
-/// which is tuned for short phrases.
+// On-device speech recognition: live captions while recording and a full transcript afterwards.
 @MainActor
 final class LiveSpeechRecognitionService: SpeechRecognitionService {
     private var transcriberLocale: Locale?
@@ -45,13 +23,9 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         case couldNotConvertAudio
     }
 
-    /// Used when the analyzer can't suggest a format (seen in the Simulator):
-    /// 16 kHz mono 16-bit, the usual format for speech models.
     private static let fallbackFormat = AVAudioFormat(
         commonFormat: .pcmFormatInt16, sampleRate: 16_000, channels: 1, interleaved: true
     )
-
-    // MARK: - Permission
 
     func requestPermission() async -> Bool {
         switch SFSpeechRecognizer.authorizationStatus() {
@@ -68,10 +42,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         }
     }
 
-    // MARK: - Model download
-
-    /// Apple's older recogniser, from the same Speech framework. Last fallback: it works in
-    /// the Simulator, where SpeechAnalyzer's models are missing.
     private let legacyRecognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US"))
     private var isPrepared = false
 
@@ -112,8 +82,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
             return false
         }
     }
-
-    // MARK: - Transcribing
 
     func transcribe(_ recording: RecordingResult, expecting: [String]) async -> String {
         guard let fileName = recording.fileName else {
@@ -159,7 +127,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         return ""
     }
 
-    /// Runs one analysis of the recording with one module and returns its text.
     private func run(
         _ url: URL,
         module: any SpeechModule,
@@ -167,8 +134,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         collectResults: @escaping () async throws -> String
     ) async -> String {
         do {
-            // 1. The format the model wants, and warm it up.
-            // The Simulator often has no suggestion, so fall back to 16 kHz mono.
             guard let format = await SpeechAnalyzer.bestAvailableAudioFormat(compatibleWith: [module])
                     ?? Self.fallbackFormat else {
                 throw RecognitionError.couldNotConvertAudio
@@ -176,15 +141,12 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
             let analyzer = SpeechAnalyzer(modules: [module])
             try await analyzer.prepareToAnalyze(in: format)
 
-            // 2. The recording, converted to that format.
             let audio = try Self.readAudio(from: url, convertedTo: format)
             print("[Echo speech] \(name): \(audio.frameLength) frames at \(Int(format.sampleRate)) Hz")
 
-            // 3. Listen for results before any audio goes in.
             let collector = Task { try await collectResults() }
             await Task.yield()
 
-            // 4. Feed the audio, end the input, wait for the final text.
             let (input, continuation) = AsyncStream.makeStream(of: AnalyzerInput.self)
             try await analyzer.start(inputSequence: input)
             continuation.yield(AnalyzerInput(buffer: audio))
@@ -198,8 +160,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         }
     }
 
-    /// Reads the whole recording and converts it to the analyzer's format
-    /// (sample rate, sample type and channel count).
     private static func readAudio(from url: URL, convertedTo format: AVAudioFormat) throws -> AVAudioPCMBuffer {
         let file = try AVAudioFile(forReading: url)
         let sourceFormat = file.processingFormat
@@ -237,18 +197,12 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         return converted
     }
 
-    // MARK: - Live captions
-
     private let liveEngine = AVAudioEngine()
     private var liveRequest: SFSpeechAudioBufferRecognitionRequest?
     private var liveTask: SFSpeechRecognitionTask?
-    /// Set once on-device live captions have failed on this iPhone (no downloaded English
-    /// model, or a different phone language); Apple's server recogniser is used after that.
     private var liveOnDeviceFailed = false
-    /// Goes up with every start and stop, so a late error from an old session is ignored.
     private var liveSession = 0
 
-    /// Streams the microphone into Apple's SFSpeechRecognizer with partial results on.
     func startListening(expecting: [String], onHeard: @escaping @MainActor (String) -> Void) {
         stopListening()
         liveSession += 1
@@ -282,7 +236,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         }
 
         liveRequest = request
-        // Results arrive on a background queue; hop back to the main actor.
         let deliver: @Sendable (String?, Int?) -> Void = { [weak self] text, errorCode in
             let service = self
             Task { @MainActor in
@@ -302,9 +255,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
             liveHeardSomething = true
             onHeard(text)
         }
-        // On-device captions failed before hearing anything: carry on with the server
-        // recogniser, so the screen can still stop as soon as the word is said.
-        // 1110 is just "no speech yet", not a failure.
         if let errorCode, errorCode != 1110, onDevice, !liveHeardSomething {
             print("[Echo speech] On-device live captions failed (\(errorCode)); using Apple's server recogniser.")
             liveOnDeviceFailed = true
@@ -312,7 +262,6 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
         }
     }
 
-    /// Built outside the main actor: the recogniser calls it on a background queue.
     private nonisolated static func liveHandler(
         _ deliver: @escaping @Sendable (String?, Int?) -> Void
     ) -> (SFSpeechRecognitionResult?, (any Error)?) -> Void {
@@ -339,8 +288,7 @@ final class LiveSpeechRecognitionService: SpeechRecognitionService {
     }
 }
 
-/// Pretends to understand the child perfectly, after a short pause.
-/// Set `heardText` in a preview or test to act out a wrong or empty answer.
+// Returns scripted text for previews and tests.
 @MainActor
 final class DummySpeechRecognitionService: SpeechRecognitionService {
     var heardText: String?
@@ -357,7 +305,6 @@ final class DummySpeechRecognitionService: SpeechRecognitionService {
 
     private var listenTask: Task<Void, Never>?
 
-    /// Pretends the child finished speaking after 0.8 s.
     func startListening(expecting: [String], onHeard: @escaping @MainActor (String) -> Void) {
         listenTask?.cancel()
         let text = heardText ?? expecting.first ?? ""

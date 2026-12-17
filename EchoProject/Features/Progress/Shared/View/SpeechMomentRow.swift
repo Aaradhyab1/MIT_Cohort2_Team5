@@ -1,5 +1,6 @@
 import SwiftUI
 
+// One speech highlight row.
 struct SpeechMomentRow: View {
     let moment: ProgressSpeechMoment
 

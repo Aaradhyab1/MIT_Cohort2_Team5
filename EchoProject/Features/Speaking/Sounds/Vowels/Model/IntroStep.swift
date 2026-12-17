@@ -1,8 +1,7 @@
 import Foundation
 
-/// One row on "How it works".
+// One row on the "How it works" list, with a symbol or artwork icon.
 struct IntroStep: Identifiable, Hashable {
-    /// The picture at the start of a row: an SF Symbol or an artwork asset.
     enum Icon: Hashable {
         case symbol(String)
         case image(String)

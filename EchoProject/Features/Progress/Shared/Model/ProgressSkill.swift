@@ -1,6 +1,6 @@
 import Foundation
 
-/// A skill inside the current listening level, with how well it is going.
+// One skill and how solid it is.
 struct ProgressSkill: Identifiable, Hashable {
     enum Status: Hashable {
         case goingStrong
@@ -18,12 +18,9 @@ struct ProgressSkill: Identifiable, Hashable {
     let name: String
     let symbol: String
     let accent: ProgressAccent
-    /// 0...1
     let score: Double
 
-    /// 75% and above counts as going strong.
     var status: Status { score >= 0.75 ? .goingStrong : .growing }
 
-    /// Just starting (0–35%), Getting there (36–79%), Got it! (80%+).
     var stage: SkillStage { SkillStage(score: score) }
 }

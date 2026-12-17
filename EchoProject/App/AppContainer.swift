@@ -1,20 +1,7 @@
 import Foundation
 import Observation
 
-/* The composition root: creates every service once and builds ViewModels with them.
-
- Views never create services or reach into repositories. A screen gets its ViewModel
- from a factory method in its own folder, for example
- `Features/Listening/Detection/AppContainer+Detection.swift`:
-
-     func makeListenAndRespondViewModel(exerciseId: String) -> ListenAndRespondViewModel {
-         ListenAndRespondViewModel(exerciseId: exerciseId, content: content,
-                                   audio: audio, progress: progress, router: router)
-     }
-Swapping dummy data for real storage later means changing only `dummy()` below.
-
- */
-
+// Composition root: creates every repository and service once; each feature's make…ViewModel factory lives in its own folder as an extension.
 @Observable
 @MainActor
 final class AppContainer {
@@ -24,19 +11,12 @@ final class AppContainer {
     let progress: any ProgressRepository
     let audio: any AudioPlaybackService
     let recording: any RecordingService
-    /// Speech-to-text for the Speaking exercises.
     let speech: any SpeechRecognitionService
-    /// Reads words and lines out loud in Speaking.
     let voice: any SpeechSynthesisService
-    /// Reads the Comprehension stories out loud.
     let narrator: any StoryNarrationService
-    /// Listens live while the child reads a passage aloud (Sentences).
     let reader: any ReadAloudService
-    /// Checks which vowel the child said (Sounds).
     let vowelCheck: any VowelCheckService
 
-    /// The concrete dummy recorder, exposed so a debug menu can switch between
-    /// normal, mic-denied and no-voice scenarios. Nil when the real recorder is used.
     let dummyRecording: DummyRecordingService?
 
     init(
@@ -67,14 +47,7 @@ final class AppContainer {
         self.dummyRecording = dummyRecording
     }
 
-    /// Everything backed by hardcoded data. Used by the app, previews and tests.
-    ///
-    /// `liveSpeech: true` swaps in the iPhone's microphone, speech recognition,
-    /// sound playback and voice. The data stays hardcoded either way.
-    /// Previews and tests leave it off, so they never touch the microphone.
-    ///
-    /// `demo` seeds one of the two demo children (history, and profile if past onboarding).
-    /// nil keeps the original sample data.
+    // Builds the app's data and services: in-memory dummy content, and either live iPhone speech services or silent stand-ins for previews and tests.
     static func dummy(startPastOnboarding: Bool = false, liveSpeech: Bool = false,
                       demo: DemoProfile? = nil) -> AppContainer {
         let content = InMemoryContentRepository()
@@ -117,16 +90,11 @@ final class AppContainer {
         )
     }
 
-    // Navigation support
-
-    /// Which template plays an exercise. Lets RouteDestinationView pick a screen
-    /// without reading a repository itself.
+    // Lets RouteDestinationView pick the right exercise screen without reading a repository itself.
     func exerciseType(for exerciseId: String) -> ExerciseType? {
         content.exercise(id: exerciseId)?.type
     }
 
-    /// The level an exercise belongs to. Sounds and Words share the same exercise
-    /// type, so RouteDestinationView uses the level to tell them apart.
     func levelId(for exerciseId: String) -> String? {
         content.exercise(id: exerciseId)?.levelId
     }

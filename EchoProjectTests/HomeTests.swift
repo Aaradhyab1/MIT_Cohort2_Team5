@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import EchoProject
 
+// Time-of-day greeting.
 @MainActor
 struct GreetingTests {
     private func at(_ hour: Int, _ minute: Int = 0) -> Date {
@@ -18,6 +19,7 @@ struct GreetingTests {
     }
 }
 
+// Listening home cards, suggestions and where each tap navigates.
 @MainActor
 struct ListeningHomeViewModelTests {
     private func makeViewModel(level: Int = 3, router: AppRouter = AppRouter(isOnboardingComplete: true)) -> ListeningHomeViewModel {
@@ -33,7 +35,6 @@ struct ListeningHomeViewModelTests {
     @Test func todaysPracticeIsTheLevelsFirstExercise() {
         let vm = makeViewModel()
 
-        // Fixed for now: always the first exercise of the level.
         #expect(vm.todaysPractice?.exerciseId == "identification.animals")
         #expect(vm.todaysPractice?.badgeText == "You're at Level 3")
         #expect(vm.todaysPractice?.countText == "10 sounds")
@@ -43,7 +44,6 @@ struct ListeningHomeViewModelTests {
         let vm = makeViewModel()
 
         #expect(vm.levelTitle == "More exercises from Level 3")
-        // Animals is in the hero card, so the row shows the other three.
         #expect(vm.categories.map(\.title) == ["Instruments", "Nature", "Objects"])
         #expect(vm.categories.allSatisfy { $0.detailText.isEmpty })
     }
@@ -51,7 +51,6 @@ struct ListeningHomeViewModelTests {
     @Test func levelThreeHeroShowsEcho() {
         let vm = makeViewModel()
 
-        // Level 3 keeps Echo in the hero, even though Animals has its own picture.
         #expect(vm.todaysPractice?.exerciseId == "identification.animals")
         #expect(vm.heroImageName == nil)
     }
@@ -61,7 +60,7 @@ struct ListeningHomeViewModelTests {
 
         #expect(vm.reviewTitle == "Exercises from Levels 1 and 2")
         #expect(vm.reviewCards.allSatisfy { $0.levelNumber < 3 })
-        #expect(vm.reviewCards.count == 11)   // all of Level 1 (4) and Level 2 (7)
+        #expect(vm.reviewCards.count == 11)
     }
 
     @Test func levelOneHasNothingToReplay() {
@@ -95,6 +94,7 @@ struct ListeningHomeViewModelTests {
     }
 }
 
+// Speaking home cards and where each tap navigates.
 @MainActor
 struct SpeakingHomeViewModelTests {
     private func makeViewModel() -> SpeakingHomeViewModel {

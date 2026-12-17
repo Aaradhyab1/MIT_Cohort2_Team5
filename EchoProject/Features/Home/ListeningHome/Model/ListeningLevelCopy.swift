@@ -1,8 +1,6 @@
 import Foundation
 
-/// Home's heading for each Listening level: "Level 3 - Identify more sounds" and its line.
-/// Level 3 and the Level 4 "Understand sounds" title are from Figma.
-/// TODO(copy): the others follow the same voice; check them with the designer.
+// Titles and one-line descriptions for each Listening level.
 enum ListeningLevelCopy {
     static func title(forLevel number: Int) -> String {
         switch number {

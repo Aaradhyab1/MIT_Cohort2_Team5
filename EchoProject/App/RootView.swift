@@ -1,9 +1,6 @@
 import SwiftUI
 
-/// Shows onboarding until it is finished, then the three tabs.
-///
-/// Overlays such as "Leave this practice?" are drawn here, on top of both and above
-/// the tab bar, whenever `router.overlay` is set. Exercises never draw their own.
+// Top-level screen: onboarding until it is done, then the tab bar; draws shared overlays on top of both.
 struct RootView: View {
     @Environment(AppContainer.self) private var container
     @Environment(AppRouter.self) private var router
@@ -15,7 +12,7 @@ struct RootView: View {
             if let overlay = router.overlay {
                 overlayView(overlay)
                     .transition(.opacity)
-                    .zIndex(1) // Keeps the fade-out animation on top of the content.
+                    .zIndex(1)
             }
         }
         .animation(.easeOut(duration: 0.2), value: router.overlay)

@@ -1,7 +1,7 @@
 import Charts
 import SwiftUI
 
-/// "New words this week": total, a small Swift Charts bar chart per day, and example words.
+// Card listing words learned recently.
 struct NewWordsCard: View {
     let total: Int
     let days: [ProgressDayValue]

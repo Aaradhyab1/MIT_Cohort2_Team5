@@ -1,19 +1,11 @@
 import SwiftUI
 
-/// Compact 160 pt card for an exercise in a horizontal carousel,
-/// e.g. "Practise what you've learned" on Home.
-///
-///     EchoExerciseCard(title: "Hide & Seek", meta: "Level 1 · 4 min",
-///                      imageName: "img_hide_and_seek", action: { viewModel.open(exercise) })
+// Exercise card in libraries: art, title, a meta line and an optional tag; tapping it runs its action.
 struct EchoExerciseCard: View {
     let title: String
-    /// One short line of metadata, e.g. "Level 1 · 4 min".
     let meta: String
-    /// Asset catalog name of the thumbnail.
     let imageName: String
-    /// Lets a screen soften the artwork slightly (1 = fully opaque).
     var artworkOpacity: Double = 1
-    /// Optional small pill on the artwork, e.g. "Getting there".
     var tag: String? = nil
     let action: () -> Void
 
@@ -52,18 +44,11 @@ struct EchoExerciseCard: View {
     }
 }
 
-/// Greyed-out card describing content the child has not unlocked yet,
-/// with a lock icon and the rule for unlocking it. Not tappable.
-///
-///     EchoLockedCard(eyebrow: "Up next · Level 4", title: "Understand sounds",
-///                    detail: "Play 6 more games to unlock.", imageName: "level_4")
+// Greyed card for a level that is not unlocked yet.
 struct EchoLockedCard: View {
-    /// Short label above the title. Displayed in capitals.
     let eyebrow: String
     let title: String
-    /// What the child needs to do to unlock the content.
     let detail: String
-    /// Asset catalog name of the thumbnail. Shown in greyscale.
     let imageName: String
 
     var body: some View {
@@ -85,7 +70,7 @@ struct EchoLockedCard: View {
             Spacer(minLength: 0)
         }
         .padding(EchoSpacing.m)
-        .padding(.trailing, 32) // Keeps text clear of the lock icon.
+        .padding(.trailing, 32)
         .frame(maxWidth: .infinity)
         .background(EchoColor.lockedSurface, in: .rect(cornerRadius: EchoRadius.cardLarge))
         .overlay(alignment: .topTrailing) {
@@ -103,25 +88,16 @@ struct EchoLockedCard: View {
     }
 }
 
-/// Round category button with a progress ring, label and status line,
-/// e.g. "Animals · 4 of 10" in a level's category row.
+// Category tile on home: picture, title, detail and a progress bar; the current level is highlighted.
 struct EchoCategoryTile: View {
     let title: String
-    /// Status shown under the title, e.g. "4 of 10". Empty hides it but keeps the line's space.
     let detail: String
-    /// Asset catalog name of the round artwork.
     let imageName: String
-    /// Completion from 0 to 1. The blue arc is hidden at 0.
     var progress: Double = 0
-    /// Highlights the title in blue for the category the child is working on.
     var isCurrent = false
-    /// Lets a screen soften the artwork slightly (1 = fully opaque).
     var artworkOpacity: Double = 1
     let action: () -> Void
 
-    /// Tile names are 1 pt smaller than `.supporting` (14 instead of 15), still scaling
-    /// with text size. Not `private`: a private stored property would make the
-    /// memberwise initializer private and break every caller.
     @ScaledMetric(relativeTo: .subheadline) var titleSize: CGFloat = 14
 
     private static let ringDiameter: CGFloat = 84
@@ -138,7 +114,7 @@ struct EchoCategoryTile: View {
                         Circle()
                             .trim(from: 0, to: min(progress, 1))
                             .stroke(EchoColor.accent, style: StrokeStyle(lineWidth: Self.ringWidth, lineCap: .round))
-                            .rotationEffect(.degrees(-90)) // Start the arc at 12 o'clock.
+                            .rotationEffect(.degrees(-90))
                     }
                     EchoArtwork(imageName: imageName, cornerRadius: Self.artDiameter / 2)
                         .opacity(artworkOpacity)
@@ -150,12 +126,8 @@ struct EchoCategoryTile: View {
                     .font(.system(size: titleSize, weight: .semibold))
                     .foregroundStyle(isCurrent ? EchoColor.accent : EchoColor.textPrimary)
                     .multilineTextAlignment(.center)
-                    // Up to two lines, but no empty second line: a row of one-line names
-                    // stays compact. Circles stay level because the row aligns to the top.
                     .lineLimit(2)
                     .minimumScaleFactor(0.85)
-                    // Just wider than the ring: one word ("Instruments") stays on one line,
-                    // while names like "Spot the Clap" wrap to two and fill the space.
                     .frame(width: Self.ringDiameter + 10)
                     .fixedSize(horizontal: false, vertical: true)
                 if !detail.isEmpty {
@@ -171,9 +143,7 @@ struct EchoCategoryTile: View {
     }
 }
 
-/// Asset image cropped to a rounded rectangle.
-/// While the asset is missing, a soft blue placeholder fills the same space,
-/// so layouts can be built before artwork is exported.
+// Artwork clipped to rounded corners, with a soft placeholder fill behind it.
 struct EchoArtwork: View {
     let imageName: String
     let cornerRadius: CGFloat

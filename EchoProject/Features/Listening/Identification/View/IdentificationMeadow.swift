@@ -1,10 +1,6 @@
 import SwiftUI
 
-/// The meadow every Identification screen stands on, shared by the learning step
-/// (LearnSoundsView) and the game (PictureChoiceView).
-///
-/// Content is laid out in the 402 × 874 Figma frame (top-left origin) and the whole
-/// canvas is scaled to fill the screen, so the pictures stay on the grass on every iPhone.
+// Meadow background pieces used by the Identification screens.
 struct MeadowCanvas<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
@@ -27,16 +23,13 @@ struct MeadowCanvas<Content: View>: View {
 }
 
 extension View {
-    /// Sizes and places a view at a rectangle of the Figma frame, inside a MeadowCanvas.
     func placed(in rect: CGRect) -> some View {
         frame(width: rect.width, height: rect.height)
             .offset(x: rect.minX, y: rect.minY)
     }
 }
 
-// MARK: - Pieces of the meadow
-
-/// What a picture stands on: a cream mat (instruments) or a soft shadow (animals).
+// What a picture stands on: a mat, or a soft shadow on the grass.
 struct GroundView: View {
     let ground: IdentificationScene.Ground
 
@@ -54,10 +47,7 @@ struct GroundView: View {
     }
 }
 
-/// The shared landscape with its green hills raised, so all four mats stand on the grass.
-/// A second, larger copy of the same picture is faded in below the sky; the clouds at
-/// the top and the flowers at the bottom still come from the normal picture.
-/// Figma: "Background · raised meadow (same image)".
+// The meadow landscape drawn behind the pictures, sized to the design canvas.
 struct RaisedMeadowBackground: View {
     private let canvas = IdentificationScene.canvasSize
 
@@ -96,7 +86,7 @@ struct RaisedMeadowBackground: View {
     }
 }
 
-/// Cream mat with a dashed coral ring that each picture stands on (Figma "Mat").
+// A soft oval mat drawn under a picture.
 struct MatView: View {
     var body: some View {
         GeometryReader { geo in
@@ -121,8 +111,7 @@ struct MatView: View {
     }
 }
 
-/// Red or green outline that follows the picture's own shape: the picture drawn
-/// in one colour, nudged 3 points in eight directions, behind the real picture.
+// A coloured outline around a picture, made by drawing it slightly offset behind itself; marks the playing, right or wrong picture.
 struct OutlineBehind: View {
     let art: String
     let color: Color

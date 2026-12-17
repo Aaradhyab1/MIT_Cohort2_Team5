@@ -1,9 +1,9 @@
 import Foundation
 
-/// The "Conversation time" card on Speaking home.
+// Text for the conversation card on Speaking home.
 struct ConversationInfo: Hashable {
     let exerciseId: String
-    let title: String       // "Conversation"
-    let detail: String      // "Put it all together and talk about your day."
+    let title: String
+    let detail: String
     let imageName: String
 }

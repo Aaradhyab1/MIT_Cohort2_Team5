@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Level 4 "Sound Comprehension" screen: a 2 × 2 grid of categories on the same soft
-/// gradient as the Stories list it leads to. Opened from the "Up next · Level 4" card on Listening home.
+// Screen: Level 4 "Sound Comprehension" hub, a 2 x 2 grid of categories opened from Listening home.
 struct ComprehensionHubView: View {
     @State private var vm: ComprehensionHubViewModel
 
@@ -14,6 +13,7 @@ struct ComprehensionHubView: View {
         _vm = State(initialValue: vm)
     }
 
+    // Reloads the tiles on appear so progress counts are fresh after finishing a story.
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: EchoSpacing.xl) {
@@ -33,7 +33,7 @@ struct ComprehensionHubView: View {
             .padding(.bottom, EchoSpacing.section)
         }
         .scrollBounceBehavior(.basedOnSize)
-        .echoScreenBackground()       // same soft gradient as the Stories list
+        .echoScreenBackground()
         .exerciseChrome(onBack: vm.didTapBack)
         .onAppear { vm.load() }
     }

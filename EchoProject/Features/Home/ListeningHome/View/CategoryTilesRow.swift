@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The current level's other categories as round tiles with progress rings, spread across
-/// the row. Today's category is in the hero card, so no tile here is highlighted.
+// Horizontal row of category tiles for the current level; tapping a tile opens it.
 struct CategoryTilesRow: View {
     let groups: [PracticeGroup]
     let onSelect: (PracticeGroup) -> Void
@@ -25,9 +24,8 @@ struct CategoryTilesRow: View {
     }
 }
 
-/// Shared look for artwork on Listening home, so every picture on the screen matches.
+// Colours and sizes used only on Listening home.
 enum ListeningHomeStyle {
-    /// Artwork is softened very slightly so it sits calmly behind the text.
     static let artworkOpacity: Double = 0.9
 }
     

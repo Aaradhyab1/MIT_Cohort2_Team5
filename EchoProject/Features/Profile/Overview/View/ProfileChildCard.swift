@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The child's card at the top of Profile: avatar, name, details and their level pill.
+// Card with the child's name, age and hearing device.
 struct ProfileChildCard: View {
     let name: String
     let details: String

@@ -1,7 +1,6 @@
 import Foundation
 
-/// Stands in for the real progress store in the app, previews and tests.
-/// Set `failsToLoad` to see the error state.
+// Fixed sample reports from DummyData.
 final class MockProgressReportService: ProgressReportService {
     var failsToLoad: Bool
     var overviewReport: ProgressOverviewReport

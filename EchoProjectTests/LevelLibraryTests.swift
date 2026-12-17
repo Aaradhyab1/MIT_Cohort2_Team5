@@ -3,6 +3,7 @@ import SwiftUI
 import Testing
 @testable import EchoProject
 
+// Level library sections, rows and navigation.
 @MainActor
 struct LevelLibraryTests {
     private func makeViewModel(

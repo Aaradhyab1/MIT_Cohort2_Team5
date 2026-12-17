@@ -1,9 +1,7 @@
 import SwiftUI
-import UIKit    // UIApplication.openSettingsURLString
+import UIKit
 
-/// Sentences practice: read aloud while each word lights up, tap a word to hear it.
-/// Figma: Precoding_FINAL › 13 · Speech — Paragraphs.
-/// Layout only; every decision lives in SentencesPracticeViewModel.
+// Screen: read a passage aloud while words light up; shows the completion view once a passage is scored.
 struct SentencesPracticeView: View {
     @State private var vm: SentencesPracticeViewModel
     @Environment(\.openURL) private var openURL
@@ -14,6 +12,7 @@ struct SentencesPracticeView: View {
         _vm = State(initialValue: vm)
     }
 
+    // The position label sits in the nav bar; leaving the app pauses reading.
     var body: some View {
         Group {
             if let result = vm.result {
@@ -31,7 +30,6 @@ struct SentencesPracticeView: View {
         .echoExerciseBackground()
         .exerciseChrome(showsBack: vm.result == nil, onBack: vm.didTapBack)
         .toolbar {
-            // "Sentence 1 of 5" on the same line as the back chevron, like Words.
             if vm.result == nil, let position = vm.positionText {
                 ToolbarItem(placement: .topBarTrailing) {
                     Text(position)
@@ -39,7 +37,7 @@ struct SentencesPracticeView: View {
                         .foregroundStyle(EchoColor.textPrimary)
                         .fixedSize()
                 }
-                .sharedBackgroundVisibility(.hidden)   // plain text, no glass bubble (iOS 26)
+                .sharedBackgroundVisibility(.hidden)
             }
         }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: vm.readCount)
@@ -53,17 +51,13 @@ struct SentencesPracticeView: View {
             )
         }
         .onDisappear { vm.stopAll() }
-        // Leaving the app stops the microphone; reading carries on from the current word.
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .background { vm.pause() }
         }
     }
 
-    // MARK: - Reading
-
+    // Only the passage scrolls; the mic and status stay pinned at the bottom.
     private var practice: some View {
-        // Only the passage scrolls; the mic and its status stay pinned at the bottom,
-        // whatever the length of the sentence or paragraph.
         ScrollView {
             passage
                 .padding(.horizontal, EchoSpacing.screenHorizontal + 4)
@@ -80,30 +74,24 @@ struct SentencesPracticeView: View {
         }
     }
 
-    // MARK: - Leo and the passage (Figma "Reading content")
-
     private var passage: some View {
         ReadingPassageCard(words: vm.words, highlight: vm.highlight(for:), onTapWord: vm.didTapWord)
             .padding(.top, 84)
             .overlay(alignment: .topLeading) {
-                // Leo sits on the card's top edge, like the mascot in Figma.
                 Image("img_leo_speaking_3d")
                     .resizable()
                     .scaledToFit()
                     .frame(height: 104)
-                    // A soft contact shadow so Leo sits on the card instead of floating.
                     .shadow(color: Color(hex: 0x0D2E1A, opacity: 0.18), radius: 4, y: 3)
                     .padding(.leading, 8)
                     .accessibilityHidden(true)
             }
     }
 
-    // MARK: - Microphone and status (Figma "Reading controls")
-
+    // Mic button and the reading status line with a live recording dot.
     private var controls: some View {
         VStack(spacing: 12) {
             if vm.showsMicrophone {
-                // Recording: red pause (square) button. Paused or idle: blue microphone.
                 SpeakingControlButton(control: vm.isReading ? .stop : .microphone, action: vm.didTapMicrophone)
                     .accessibilityLabel(vm.isReading ? "Pause reading" : "Read aloud")
                     .contentTransition(.symbolEffect(.replace))
@@ -111,7 +99,6 @@ struct SentencesPracticeView: View {
             if let status = vm.status {
                 HStack(spacing: EchoSpacing.s) {
                     if vm.isReading {
-                        // A live "recording" dot, so reading looks different from paused.
                         Circle()
                             .fill(EchoColor.speakingStop)
                             .frame(width: 10, height: 10)
@@ -131,9 +118,8 @@ struct SentencesPracticeView: View {
         .frame(maxWidth: .infinity)
     }
 
-    // MARK: - Bottom buttons
-
     @ViewBuilder
+    // Recovery buttons when the microphone is not allowed.
     private var bottomButtons: some View {
         VStack(spacing: EchoSpacing.buttonStack) {
             switch vm.phase {
@@ -153,8 +139,6 @@ struct SentencesPracticeView: View {
     }
 }
 
-/// Whole Sentences flow in the canvas with the pretend reader, which reads one word
-/// every half second. Run the app to use the real microphone.
 private struct SentencesFlowPreview: View {
     @State private var container = AppContainer.dummy(startPastOnboarding: true)
 

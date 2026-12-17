@@ -1,20 +1,14 @@
 import Foundation
 import Observation
 
-/// The intro screen shown before every exercise: what the game is, how to play, and Start.
-///
-/// Everything on screen is worked out once in `init` from the exercise, its level
-/// and its game template, so the View only displays ready-made text.
+// Fills the How to play screen from the exercise's content and opens the game when Start is tapped.
 @Observable
 @MainActor
 final class BeforeYouStartViewModel {
-    /// "LEVEL 3 · IDENTIFICATION"
     let eyebrow: String
     let title: String
     let summary: String
-    /// Asset name of the round artwork at the top.
     let illustration: String
-    /// "3 min" and "5 sounds", worked out from the exercise's content (`ExercisePlan`).
     let metaPills: [String]
     let steps: [ExerciseInstructions.Step]
 
@@ -49,8 +43,7 @@ final class BeforeYouStartViewModel {
         steps = ExerciseInstructions.forExercise(exercise).steps
     }
 
-    // MARK: - Actions
-
+    // Start pushes the exercise; Leave on that exercise later pops back past this screen too.
     func start() {
         router.go(.exercise(exerciseId: exerciseId))
     }

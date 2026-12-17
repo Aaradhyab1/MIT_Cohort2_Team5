@@ -1,20 +1,17 @@
 import Foundation
 
-/// Which game template plays an exercise. One template = one View + ViewModel pair
-/// in Features/*/Templates, reused by every exercise of that type.
+// Which game template plays an exercise; one View and ViewModel per type.
 enum ExerciseType: String, Codable, Hashable, CaseIterable {
-    // Listening
-    case listenAndRespond   // Detection: play a sound, "Did you hear it?"
-    case oddOneOut          // Differentiation: which one sounds different / same or different
-    case pictureChoice      // Identification: hear a word, pick 1 of 4 pictures
-    case storyPlayer        // Comprehension: story pages, then picture questions
-    case ordering           // Comprehension: put story events in order (template not built yet)
-    case matching           // Comprehension: match sounds to pictures (template not built yet)
+    case listenAndRespond
+    case oddOneOut
+    case pictureChoice
+    case storyPlayer
+    case ordering
+    case matching
 
-    // Speaking
-    case listenAndRecord    // Sounds and Words: listen to the model, record, repeat
-    case readAlong          // Sentences: read along, tap a word to hear it
-    case conversation       // Ice cream shop role-play
+    case listenAndRecord
+    case readAlong
+    case conversation
 
     var track: Track {
         switch self {
@@ -26,16 +23,17 @@ enum ExerciseType: String, Codable, Hashable, CaseIterable {
     }
 }
 
+// One exercise in a level: its game type, card title and art, and the items it plays.
 struct Exercise: Codable, Identifiable, Hashable {
-    let id: String              // "detection.hide-and-seek.animal"
+    let id: String
     let levelId: String
     let type: ExerciseType
-    let title: String           // "Listen for the Animal"
-    let summary: String         // one line under the title on the exercise card
-    let collection: String?     // groups exercises in a library, e.g. "Hide & Seek"
+    let title: String
+    let summary: String
+    let collection: String?
     let durationMinutes: Int
     let illustration: String
-    let repetitions: Int        // rounds to finish, drives "0/10" on cards
+    let repetitions: Int
     let items: [ExerciseItem]
 
     init(
@@ -63,19 +61,18 @@ struct Exercise: Codable, Identifiable, Hashable {
     }
 }
 
-/// One question, sound, word, story page or conversation turn inside an exercise.
-/// Each template reads only the fields it needs.
+// One question, sound, word, story page or conversation turn inside an exercise.
 struct ExerciseItem: Codable, Identifiable, Hashable {
     let id: String
-    let prompt: String?             // "Did you hear it?", "Which one sounds different?"
-    let audio: String?              // clip name; dummy audio ignores it
+    let prompt: String?
+    let audio: String?
     let image: String?
-    let text: String?               // word, sentence, story page or line of dialogue
+    let text: String?
     let speaker: EchoCharacter?
-    let options: [Option]?          // pictureChoice, oddOneOut
+    let options: [Option]?
     let correctOptionId: String?
-    let hint: String?               // Words: how to say it, "sss · uh · nnn → sun"
-    let acceptedAnswers: [String]?  // Speaking: what counts as said right ("sun", "son")
+    let hint: String?
+    let acceptedAnswers: [String]?
 
     init(
         id: String,
@@ -102,13 +99,14 @@ struct ExerciseItem: Codable, Identifiable, Hashable {
     }
 }
 
+// One answer choice inside an item, with its picture, sound or speaker.
 struct Option: Codable, Identifiable, Hashable {
     let id: String
     let label: String
     let image: String?
     let audio: String?
-    let speaker: EchoCharacter?     // oddOneOut: Mia, Leo or Zoe "says" the sound
-    let pronunciation: String?      // Words: how this part sounds, in IPA ("ʌn" for "un")
+    let speaker: EchoCharacter?
+    let pronunciation: String?
 
     init(id: String, label: String, image: String? = nil, audio: String? = nil, speaker: EchoCharacter? = nil,
          pronunciation: String? = nil) {

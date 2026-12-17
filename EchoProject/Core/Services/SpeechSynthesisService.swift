@@ -1,22 +1,15 @@
 import Foundation
 import AVFoundation
 
-/// Reads a word or sentence out loud and returns when it has finished.
-///
-/// Used for "Tap play to hear the word", "Hear pronunciation", tapping a word in
-/// Sentences, and the shopkeeper's lines in Conversation. There are no recorded clips
-/// yet, so the iPhone's built-in voice says the text instead.
+// Says a word, line or single sound aloud and returns when it has finished.
 @MainActor
 protocol SpeechSynthesisService: AnyObject {
     func speak(_ text: String, slowly: Bool) async
-    /// Says one part of a word as it sounds, from its IPA spelling ("ʌn" for "un"),
-    /// so "s" comes out as "sss" and not the letter name "ess". `text` is what the
-    /// voice falls back to if it can't read the IPA.
     func speakSound(_ text: String, ipa: String) async
     func stop()
 }
 
-/// Uses AVSpeechSynthesizer, the voice built into iOS.
+// Uses the iPhone's built-in voice with the shared EchoVoice settings.
 @MainActor
 final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
@@ -35,7 +28,6 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
     }
 
     func speakSound(_ text: String, ipa: String) async {
-        // The IPA attribute tells the voice exactly which sounds to make for this text.
         let ipaKey = NSAttributedString.Key(rawValue: AVSpeechSynthesisIPANotationAttribute)
         let sound = NSAttributedString(string: text, attributes: [ipaKey: ipa])
         let utterance = AVSpeechUtterance(attributedString: sound)
@@ -43,7 +35,6 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
         await say(utterance)
     }
 
-    /// Speaks one utterance (already set up by `EchoVoice`) and returns when it has finished.
     private func say(_ utterance: AVSpeechUtterance) async {
         stop()
         EchoAudioSession.activate()
@@ -64,7 +55,6 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
     }
 
     private func finished(_ utterance: ObjectIdentifier) {
-        // Ignore late callbacks for an utterance that was already stopped.
         guard let currentUtterance, ObjectIdentifier(currentUtterance) == utterance else { return }
         self.currentUtterance = nil
         resumeWaitingCaller()
@@ -74,8 +64,6 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
         waitingCaller?.resume()
         waitingCaller = nil
     }
-
-    // MARK: - AVSpeechSynthesizerDelegate (called off the main thread)
 
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         let id = ObjectIdentifier(utterance)
@@ -88,7 +76,7 @@ final class SystemSpeechSynthesisService: NSObject, SpeechSynthesisService, AVSp
     }
 }
 
-/// Silent stand-in for previews and tests: waits a moment, says nothing.
+// Silent stand-in that just waits, for previews and tests.
 @MainActor
 final class DummySpeechSynthesisService: SpeechSynthesisService {
     func speak(_ text: String, slowly: Bool) async {

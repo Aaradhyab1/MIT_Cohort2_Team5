@@ -1,14 +1,7 @@
 import Foundation
 
-/// Finds which choice the child said, in whatever words they used:
-/// "I want chocolate please" → Chocolate.
-///
-/// The answer only counts when exactly one choice was said. No choice ("mango") or two
-/// choices ("chocolate and vanilla") returns nil, and the shopkeeper asks again.
-/// Pure Swift, so it is easy to unit test.
+// Finds which offered choice the child said in a free sentence; none or two choices means ask again.
 enum ChoiceMatcher {
-    /// Longer words may be slightly misheard ("strawbery"); short ones must match exactly,
-    /// so "come" does not count as "cone".
     static let similarityNeeded = 0.75
 
     static func choice(in heard: String, from choices: [ConversationChoice]) -> ConversationChoice? {
@@ -22,13 +15,13 @@ enum ChoiceMatcher {
         return said.count == 1 ? said.first : nil
     }
 
+    // Long words allow a small mishearing, short words must match exactly.
     private static func matches(_ heardWord: String, _ choiceWord: String) -> Bool {
         if heardWord == choiceWord { return true }
         guard choiceWord.count > 4 else { return false }
         return PronunciationScorer.similarity(heardWord, choiceWord) >= similarityNeeded
     }
 
-    /// "cherries" → "cherry", "cones" → "cone", so plurals still count.
     private static func singular(_ word: String) -> String {
         if word.count > 4, word.hasSuffix("ies") { return String(word.dropLast(3)) + "y" }
         if word.count > 3, word.hasSuffix("s"), !word.hasSuffix("ss") { return String(word.dropLast()) }

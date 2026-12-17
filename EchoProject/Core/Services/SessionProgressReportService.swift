@@ -1,7 +1,6 @@
 import Foundation
 
-/// Progress tab built from the real session history (via `ProgressEngine`), so it changes
-/// with every game and differs per child. Speaking still uses the mock until it has data.
+// Progress tab built from real session history, so it changes with every game; Speaking still uses the mock.
 @MainActor
 final class SessionProgressReportService: ProgressReportService {
     private let content: any ContentRepository
@@ -48,7 +47,6 @@ final class SessionProgressReportService: ProgressReportService {
         let current = levels.first { $0.order == currentOrder } ?? levels.first
         let currentScore = current.flatMap { engine.skillState(forLevel: $0.id)?.score } ?? 0
 
-        // One skill row per level played so far: Detection, Differentiation, Identification…
         let accents: [ProgressAccent] = [.blue, .purple, .orange, .green]
         let symbols = ["ear", "square.on.square", "text.bubble", "book"]
         let skills: [ProgressSkill] = levels.enumerated().compactMap { index, level in
@@ -96,8 +94,6 @@ final class SessionProgressReportService: ProgressReportService {
         )
     }
 
-    // MARK: - Private
-
     private func listeningSessions() -> [SessionRecord] {
         let ids = Set(content.levels(for: .listening).flatMap(\.exerciseIds))
         return progress.allSessions().filter { ids.contains($0.exerciseId) }
@@ -109,7 +105,6 @@ final class SessionProgressReportService: ProgressReportService {
         return Double(sessions.reduce(0) { $0 + $1.correctCount }) / Double(total)
     }
 
-    /// This week (Mon…today) vs last week, plus Mon…Sun for the chart.
     private func weekly() -> (Double, Double, [ProgressDayValue]) {
         let cal = Calendar.current
         let today = cal.startOfDay(for: now())
@@ -122,9 +117,8 @@ final class SessionProgressReportService: ProgressReportService {
         }
         let letters = ["M", "T", "W", "T", "F", "S", "S"]
         let names = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
-        let todayIndex = (cal.component(.weekday, from: today) + 5) % 7   // Monday = 0
+        let todayIndex = (cal.component(.weekday, from: today) + 5) % 7
 
-        // Same days as the chart: Monday up to today. Last week = the 7 days before Monday.
         let thisWeek = Self.accuracy(range(0, todayIndex + 1)) ?? 0
         let lastWeek = Self.accuracy(range(todayIndex + 1, todayIndex + 8)) ?? thisWeek
         let daily = (0..<7).map { index -> ProgressDayValue in

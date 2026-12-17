@@ -1,23 +1,21 @@
 import Foundation
 
+// The child's hearing aid or implant, chosen during onboarding.
 enum HearingDevice: String, Codable, Hashable, CaseIterable {
     case hearingAid
     case cochlearImplant
     case both
 }
 
-/// The child using the app with their parent. Every field is optional
-/// because the profile step in onboarding can be skipped.
+// The child's details saved during onboarding, including the recommended starting level.
 struct ChildProfile: Codable, Identifiable, Hashable {
     let id: UUID
     var name: String?
     var dateOfBirth: Date?
     var hearingDevice: HearingDevice?
-    var activationDate: Date?           // date the aid or implant was switched on
-    var recommendedLevel: Int           // Listening level to start at
+    var activationDate: Date?
+    var recommendedLevel: Int
     var onboardingCompleted: Bool
-    /// When the current level was set (placement, own choice, or accepting a suggestion).
-    /// Level suggestions only look at games played since then. nil = use all history.
     var levelStartedAt: Date?
 
     init(

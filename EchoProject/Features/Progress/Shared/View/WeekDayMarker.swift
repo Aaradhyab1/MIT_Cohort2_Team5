@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A weekday letter over a circle: ticked when practised, outlined for today.
+// One day circle in the weekly streak.
 struct WeekDayMarker: View {
     let day: ProgressWeekDay
 

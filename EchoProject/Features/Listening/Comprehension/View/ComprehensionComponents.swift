@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Shared colours for the story questions: card fills, correct and incorrect marks, and matching lines.
 enum ComprehensionColor {
     static let correct = Color(hex: 0x1E9E5A)
     static let incorrect = Color(hex: 0xE0383E)
@@ -11,7 +12,6 @@ enum ComprehensionColor {
     static let slotBadge = Color(hex: 0xA1CCEB, opacity: 0.5)
     static let cardFill = Color.white.opacity(0.92)
     static let cardStroke = Color(hex: 0xDCE6F0)
-    /// The numbered place a dragged card is hovering over.
     static let slotTargetFill = Color(hex: 0xEAF3FF)
     static let slotTargetStroke = Color(hex: 0x0A7AFF, opacity: 0.55)
     static let dragHandle = Color(hex: 0x618CA3, opacity: 0.58)
@@ -34,7 +34,6 @@ enum ComprehensionColor {
     static let tutorialFlowerThumb = Color(hex: 0xFFEB85, opacity: 0.7)
     static let tutorialHandShadow = Color(red: 0.24, green: 0.15, blue: 0.08, opacity: 0.16)
 
-    // Matching lines and dots (Figma "Matching" game and tutorial)
     static let matchLine = Color(hex: 0x0A7AFF)
     static let matchCorrect = Color(hex: 0x149E6B)
     static let matchIncorrect = Color(hex: 0xDB3038)
@@ -43,6 +42,7 @@ enum ComprehensionColor {
     static let matchTileHighlight = Color(hex: 0x0573FF)
 }
 
+// Shared sizes and spacing for the question screens and their tutorials.
 enum ComprehensionLayout {
     static let questionTop: CGFloat = 24
     static let bottomButtonSideInset: CGFloat = 61
@@ -66,25 +66,21 @@ enum ComprehensionLayout {
     static let matchingTutorialLabelBottom: CGFloat = 9
     static let matchingTutorialDotSize: CGFloat = 22
     static let matchingTutorialLineWidth: CGFloat = 4
-    /// The hand artwork's canvas, and where its fingertip sits inside it.
     static let matchingTutorialHandSize = CGSize(width: 87, height: 96)
     static let matchingTutorialHandTip = CGPoint(x: 51, y: 15)
-    /// The hand starts this far below the board and slides up, as in Figma Step 30 → 31.
     static let matchingTutorialHandStartDrop: CGFloat = 240
 
-    // Matching game
     static let matchingTileGap: CGFloat = 50
     static let matchingRowSpacing: CGFloat = 20
     static let matchingDotSize: CGFloat = 19
-    /// Dots sit half over the tile edge, 3.5 pt into the gap.
     static let matchingDotInset: CGFloat = 3.5
     static let matchingLineWidth: CGFloat = 6
     static let matchingDotStroke: CGFloat = 3
     static let matchingHighlightStroke: CGFloat = 1.8
-    /// Extra room around a card that still counts as dropping on it.
     static let matchingDropSlop: CGFloat = 16
 }
 
+// Question title, instruction and the "How to play" pill at the top of both question screens.
 struct QuestionHeader: View {
     let title: String
     let subtitle: String
@@ -109,6 +105,7 @@ struct QuestionHeader: View {
     }
 }
 
+// Pill that opens the animated tutorial for the current question.
 struct HowToPlayPill: View {
     let action: () -> Void
 
@@ -135,6 +132,7 @@ struct HowToPlayPill: View {
     }
 }
 
+// Bottom action button (Check, Try again, Continue, Next) placed the same way on every story screen.
 struct ComprehensionBottomButton: View {
     let title: String
     var isEnabled = true
@@ -149,9 +147,8 @@ struct ComprehensionBottomButton: View {
     }
 }
 
+// Slightly softens bright story artwork so it sits calmly on screen.
 extension View {
-    /// Softens bright, high-contrast artwork so it sits calmly on screen. Used for every
-    /// Comprehension picture: hub categories, story pages, matching and ordering cards.
     func echoSoftContrast() -> some View {
         self
             .contrast(0.85)

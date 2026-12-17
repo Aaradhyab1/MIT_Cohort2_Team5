@@ -1,6 +1,6 @@
 import Foundation
 
-/// The two learning tracks, shown as the Listening and Speaking tabs.
+// Listening or Speaking, the app's two learning tracks.
 enum Track: String, Codable, Hashable, CaseIterable {
     case listening
     case speaking

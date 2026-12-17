@@ -1,6 +1,7 @@
 import Testing
 @testable import EchoProject
 
+// Score thresholds for Great Job, Almost There and Keep Practising.
 @MainActor
 struct OutcomeTests {
     @Test func eightyPercentOrMoreIsGreatJob() {

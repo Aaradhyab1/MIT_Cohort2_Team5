@@ -1,7 +1,6 @@
 import Foundation
 
-/// Today's practice text for each Speaking skill. Skill 1 is from Figma
-/// ("Speech Sounds"). TODO(copy): skills 2–3 follow the same voice; check with the designer.
+// Titles and summaries for each Speaking skill.
 enum SpeakingSkillCopy {
     static func heroTitle(forSkill number: Int) -> String {
         switch number {
@@ -21,7 +20,6 @@ enum SpeakingSkillCopy {
         }
     }
 
-    /// What the count pill counts: "4 sounds", "4 words".
     static func itemWord(forSkill number: Int) -> String {
         switch number {
         case 1: "sounds"

@@ -1,15 +1,11 @@
 import Foundation
 import Observation
 
-/// Completion screen shown at the end of every exercise, in both tracks.
-///
-/// An exercise opens it with `router.go(.completion(exerciseId:outcome:))` after
-/// saving its score. The pictures come from `CompletionArtwork` for the exercise's level.
+// Picks the completion title, message and art from the outcome; Continue goes home, Try again restarts the exercise.
 @Observable
 @MainActor
 final class CompletionViewModel {
     let outcome: Outcome
-    /// Pictures peeking over the card, with their size. Empty shows `symbol` instead.
     let artwork: CompletionArtwork
     var friendImages: [String] { artwork.images }
 
@@ -34,13 +30,12 @@ final class CompletionViewModel {
 
     var message: String {
         switch outcome {
-        case .greatJob: return "You did really well.\nKeep it up!"         // TODO(copy)
+        case .greatJob: return "You did really well.\nKeep it up!"
         case .almostThere: return "You’re doing great!\nKeep going!"
         case .keepPractising: return "You're getting better! Keep it up!"
         }
     }
 
-    /// Shown when there are no friend images, until the level's art is added.
     var symbol: String { "checkmark.seal.fill" }
 
     var primaryTitle: String {
@@ -48,14 +43,14 @@ final class CompletionViewModel {
     }
 
     var showsTryAgain: Bool {
-        outcome == .almostThere     // Figma: only Almost There offers Try Again
+        outcome == .almostThere
     }
 
     func primaryTapped() {
         router.popToRoot()
     }
 
-    /// Leave the completion screen and the finished exercise, then start it again.
+    // Pops the completion screen and the old game, then pushes a fresh game.
     func tryAgainTapped() {
         router.back()
         router.back()

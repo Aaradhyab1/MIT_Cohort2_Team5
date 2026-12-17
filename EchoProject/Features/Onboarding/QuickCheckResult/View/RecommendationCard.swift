@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Recommended starting level": the step row, then the level with its icon and one line about it.
+// Card with the level steps and the recommended level; the info button opens How scoring works.
 struct RecommendationCard: View {
     let recommendation: LevelRecommendation
     let levelCount: Int
@@ -22,7 +22,7 @@ struct RecommendationCard: View {
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
                     .buttonStyle(.plain)
-                    .padding(-12)   // 44 pt tap target without pushing the layout
+                    .padding(-12)
             }
 
             LevelStepRow(levelCount: levelCount, revealedStep: revealedStep)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Parent-facing Profile screen (Figma: 15 · Profile & Settings › Profile / Overview).
+// Screen: parent profile, opened from the home profile button; the child's details and current skills, plus Settings.
 struct ProfileOverviewView: View {
     @State private var vm: ProfileOverviewViewModel
 
@@ -32,7 +32,6 @@ struct ProfileOverviewView: View {
 
                 ProfileSection {
                     ProfileLinkRow(label: "Settings", action: vm.didTapSettings)
-                    // TODO: Help & support and About Echo pages aren't designed yet.
                     ProfileLinkRow(label: "Help & support") {}
                     ProfileLinkRow(label: "About Echo") {}
                 }

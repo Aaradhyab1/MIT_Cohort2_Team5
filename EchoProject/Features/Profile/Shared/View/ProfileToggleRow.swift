@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Label ……… [toggle]".
+// Row with a switch.
 struct ProfileToggleRow: View {
     let label: String
     @Binding var isOn: Bool

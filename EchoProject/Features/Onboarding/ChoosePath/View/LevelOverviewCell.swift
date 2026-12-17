@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One level in the overview: big number, icon, name and a one-line summary.
+// One level in the overview grid.
 struct LevelOverviewCell: View {
     let level: LevelGuide
 

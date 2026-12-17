@@ -1,9 +1,7 @@
 import Foundation
 
-/* Sound friends for the other Sounds exercises. They play like Vowel sounds, but a try
-only has to be a clear voice: there is no vowel match for "mmm" or "beep beep". */
+// Friends for the other Sounds exercises: consonants, syllables and patterns.
 extension SoundFriend {
-    /// Consonants you can hold: hum, hiss, buzz.
     static let consonantFriends: [SoundFriend] = [
         SoundFriend(
             id: "cow", name: "Cow", vowel: "mmm", ipa: "mː",
@@ -25,7 +23,6 @@ extension SoundFriend {
         ),
     ]
 
-    /// One-syllable animal and toy sounds.
     static let syllableFriends: [SoundFriend] = [
         SoundFriend(
             id: "sheep", name: "Sheep", vowel: "baa", ipa: "",
@@ -47,7 +44,6 @@ extension SoundFriend {
         ),
     ]
 
-    /// Repeated two-part patterns.
     static let patternFriends: [SoundFriend] = [
         SoundFriend(
             id: "frog", name: "Frog", vowel: "ribbit ribbit", ipa: "",
@@ -69,7 +65,7 @@ extension SoundFriend {
         ),
     ]
 
-    /// The friends for one Sounds exercise; vowels when the id is unknown.
+    // Picks the friends for an exercise id, falling back to the vowels.
     static func friends(for exerciseId: String) -> [SoundFriend] {
         switch exerciseId {
         case "sounds.consonant": consonantFriends

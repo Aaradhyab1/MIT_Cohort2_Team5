@@ -1,19 +1,15 @@
 import Foundation
 import Observation
 
-/// Speaking home: greeting, Today's practice for the current skill,
-/// "Your speech skills" (Sounds, Words, Sentences) and "Conversation time".
+// Builds Speaking home from content and progress, and routes each card to its library or How to play screen.
 @Observable
 @MainActor
 final class SpeakingHomeViewModel {
     private(set) var greeting = ""
     private(set) var todaysPractice: TodaysPractice?
-    /// Picture above "Start exercise": the exercise's own hero image, or nil for the
-    /// original Leo on his grass mound with animated sound waves (always on Speech Sounds).
     private(set) var heroImageName: String?
     private(set) var skillCards: [SkillCard] = []
     private(set) var conversation: ConversationInfo?
-    /// Level that "See all" opens: every conversation.
     private var conversationLevelId: String?
 
     private let content: any ContentRepository
@@ -34,8 +30,6 @@ final class SpeakingHomeViewModel {
         refresh()
     }
 
-    // MARK: - Building the screen
-
     func refresh() {
         greeting = Greeting.text(for: now())
 
@@ -44,7 +38,6 @@ final class SpeakingHomeViewModel {
         let conversationLevel = levels.first { content.exercises(inLevel: $0.id).first?.type == .conversation }
         conversationLevelId = conversationLevel?.id
 
-        // Current skill: the first one with an exercise still to finish.
         let current = practiceLevels.first { level in
             content.exercises(inLevel: level.id).contains { !progress.progress(for: $0.id).isComplete }
         } ?? practiceLevels.first
@@ -92,8 +85,6 @@ final class SpeakingHomeViewModel {
         }
     }
 
-    // MARK: - Actions
-
     func didTapStart() {
         guard let todaysPractice else { return }
         router.go(.beforeYouStart(exerciseId: todaysPractice.exerciseId))
@@ -103,29 +94,25 @@ final class SpeakingHomeViewModel {
         router.go(.levelLibrary(levelId: card.id))
     }
 
+    // Start talking opens the conversation's How to play screen.
     func didTapStartTalking() {
         guard let conversation else { return }
         router.go(.beforeYouStart(exerciseId: conversation.exerciseId))
     }
 
-    /// "See all" next to Conversation time: the list of every conversation.
     func didTapSeeAllConversations() {
         guard let conversationLevelId else { return }
         router.go(.levelLibrary(levelId: conversationLevelId))
     }
 
-    /// Profile button (single tap): opens the parent Profile (Figma "15 · Profile & Settings").
     func didTapProfile() {
         router.go(.profile)
     }
-
-    // MARK: - Private
 
     private func isInProgress(_ exerciseId: String) -> Bool {
         let p = progress.progress(for: exerciseId)
         return p.completedCount > 0 && !p.isComplete
     }
 
-    /// The skill whose hero always shows Leo calling out on the grass (Speech Sounds).
     private static let leoHeroSkill = 1
 }

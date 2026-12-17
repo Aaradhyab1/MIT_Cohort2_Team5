@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Progress tab: streak, sessions and learning paths.
-/// Figma: Precoding_FINAL › Progress_v2 · Revamp › 01 · Overview.
+// Screen: Progress tab; current levels, this week's streak, and a card per track that opens its details.
 struct ProgressOverviewView: View {
     @State private var vm: ProgressOverviewViewModel
 

@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+// Matching question: the child draws lines from each character to what it did, checks, and retries until correct.
 @Observable
 @MainActor
 final class MatchingViewModel {
@@ -33,13 +34,11 @@ final class MatchingViewModel {
         case right
     }
 
-    /// One end of a line: a card on one side of the board.
     struct Endpoint: Hashable {
         let side: Side
         let tileId: String
     }
 
-    /// A line the child has drawn from a character to an action.
     struct Connection: Identifiable, Hashable {
         let leftId: String
         let rightId: String
@@ -50,17 +49,13 @@ final class MatchingViewModel {
     let instruction: String
     let rows: [Row]
     private(set) var state: State = .answering
-    /// left tile id → right tile id
     private(set) var matches: [String: String] = [:]
-    /// The card a line is being dragged from, and the card under the finger.
     private(set) var dragOrigin: Endpoint?
     private(set) var dragTarget: Endpoint?
-    /// Goes up every time a line is connected, for the connect haptic.
     private(set) var connectionRevision = 0
 
     private(set) var isShowingTutorial = false
     private(set) var tutorialStep: ComprehensionTutorial.MatchingStep = .waiting
-    /// The Figma transition that led into `tutorialStep`, so the view animates it the same way.
     private(set) var tutorialTransition: (duration: TimeInterval, curve: ComprehensionTutorial.Curve) =
         (ComprehensionTutorial.animationDuration, .easeInOut)
     private(set) var tutorialPlaybackID = 0
@@ -68,6 +63,7 @@ final class MatchingViewModel {
     private var attempts = 0
     private let onFinished: (_ correctFirstTime: Bool) -> Void
 
+    // Characters come from the question item and actions from the answers item; matching pairs share the same id.
     init(question: ExerciseItem, answers: ExerciseItem, onFinished: @escaping (_ correctFirstTime: Bool) -> Void) {
         prompt = question.prompt ?? ""
         instruction = question.text ?? ""
@@ -78,8 +74,6 @@ final class MatchingViewModel {
         }
         self.onFinished = onFinished
     }
-
-    // MARK: - Shown on screen
 
     var subtitle: String {
         switch state {
@@ -101,11 +95,11 @@ final class MatchingViewModel {
 
     var isConnecting: Bool { dragOrigin != nil }
 
+    // Card and line states the View reads: connected, highlighted, and the result mark after Check.
     func isConnected(_ endpoint: Endpoint) -> Bool {
         partner(of: endpoint) != nil
     }
 
-    /// Blue outline: the card being dragged from, or the card the line would land on.
     func isHighlighted(_ endpoint: Endpoint) -> Bool {
         endpoint == dragOrigin || endpoint == dragTarget
     }
@@ -127,7 +121,6 @@ final class MatchingViewModel {
         rows.lazy.map { endpoint.side == .left ? $0.left : $0.right }.first { $0.id == endpoint.tileId }
     }
 
-    /// The cards on the other side, which this card can be connected to.
     func candidates(for endpoint: Endpoint) -> [Endpoint] {
         rows.map { row in
             endpoint.side == .left
@@ -136,13 +129,10 @@ final class MatchingViewModel {
         }
     }
 
-    /// The card this one is connected to, for VoiceOver.
     func connectedTile(for endpoint: Endpoint) -> Tile? {
         guard let partner = partner(of: endpoint) else { return nil }
         return tile(for: Endpoint(side: endpoint.side == .left ? .right : .left, tileId: partner))
     }
-
-    // MARK: - Tutorial (shown on screen)
 
     var tutorialHasStarted: Bool { tutorialStep.hasStarted }
     var tutorialIsComplete: Bool { tutorialStep.isCompleted }
@@ -150,9 +140,9 @@ final class MatchingViewModel {
     var tutorialShowsHand: Bool { tutorialStep.showsHand }
     var tutorialHandSpot: ComprehensionTutorial.MatchingHandSpot { tutorialStep.handSpot }
     var tutorialHandIsPressing: Bool { tutorialStep.handIsPressing }
-    /// On the last frame every line and dot turns green, as in Figma's checked frame.
     var tutorialIsChecked: Bool { tutorialIsComplete }
 
+    // Tutorial frames shown on screen while the How to play demo runs.
     func tutorialLineProgress(forPair index: Int) -> Double {
         tutorialStep.lineProgress(forPair: index)
     }
@@ -165,10 +155,7 @@ final class MatchingViewModel {
         tutorialStep.activeItems.contains(id)
     }
 
-    // MARK: - User actions: connecting
-
-    /// The finger went down on a card. Dragging from a card that already has a line picks
-    /// that line up, so it can be moved to another card or dropped to remove it.
+    // Line drawing flow: start on a card, hover a card on the other side, release to connect.
     func didBeginConnecting(from origin: Endpoint) {
         guard state == .answering, !isShowingTutorial, dragOrigin == nil else { return }
         disconnect(origin)
@@ -176,7 +163,6 @@ final class MatchingViewModel {
         dragTarget = nil
     }
 
-    /// The finger moved. Only a card on the other side can be the target.
     func didMoveConnection(over target: Endpoint?) {
         guard let origin = dragOrigin else { return }
         if let target, target.side != origin.side {
@@ -186,7 +172,6 @@ final class MatchingViewModel {
         }
     }
 
-    /// The finger lifted: connect to the card under it, or connect nothing.
     func didEndConnecting() {
         defer {
             dragOrigin = nil
@@ -196,14 +181,12 @@ final class MatchingViewModel {
         connect(origin, target)
     }
 
-    /// The system cancelled the drag (for example, a phone call).
     func didCancelConnecting() {
         dragOrigin = nil
         dragTarget = nil
     }
 
-    /// Connects two cards on opposite sides. Each card has at most one line, so any line
-    /// already on either card is replaced. Also used by the VoiceOver actions.
+    // Connects two cards; a card can only have one line, so an older line on either card is replaced.
     func connect(_ first: Endpoint, _ second: Endpoint) {
         guard state == .answering, first.side != second.side else { return }
         let (leftTileId, rightTileId) = first.side == .left
@@ -228,8 +211,7 @@ final class MatchingViewModel {
         }
     }
 
-    // MARK: - User actions: answer
-
+    // Correct when every character is joined to the action with the same id; counts the attempt.
     func didTapCheck() {
         guard canCheck else { return }
         didCancelConnecting()
@@ -243,12 +225,12 @@ final class MatchingViewModel {
         state = .answering
     }
 
+    // Reports back to the story whether it was right on the first try, which finishes the story.
     func didTapContinue() {
         onFinished(attempts == 1)
     }
 
-    // MARK: - User actions: tutorial
-
+    // Opens the How to play demo and plays it through its scripted frames.
     func didTapHowToPlay() {
         guard !isShowingTutorial else { return }
         didCancelConnecting()
@@ -265,8 +247,6 @@ final class MatchingViewModel {
         stopTutorialPlayback()
     }
 
-    /// Plays the demo step by step. Each wait covers the previous step's animation plus a
-    /// short hold, so every pair moves at the same pace.
     func playTutorial(reduceMotion: Bool) async {
         guard isShowingTutorial else { return }
         let playbackID = tutorialPlaybackID
@@ -283,8 +263,6 @@ final class MatchingViewModel {
             tutorialStep = transition.step
         }
     }
-
-    // MARK: - Private
 
     private func stopTutorialPlayback() {
         guard isShowingTutorial else { return }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Shows a spinner while loading, a retry message on failure, and the screen once loaded.
+// Shows a spinner while loading, an error with Retry, or the loaded content.
 struct ProgressStateView<Value: Hashable, Content: View>: View {
     let state: ProgressLoadState<Value>
     let retry: () async -> Void

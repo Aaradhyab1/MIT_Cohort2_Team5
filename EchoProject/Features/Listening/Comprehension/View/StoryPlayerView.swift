@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Screen: a story, then its two questions; which one shows depends on the ViewModel's state.
 struct StoryPlayerView: View {
     @State private var vm: StoryPlayerViewModel
 
@@ -7,6 +8,7 @@ struct StoryPlayerView: View {
         _vm = State(initialValue: vm)
     }
 
+    // Back opens the leave overlay; the toolbar shows "Question x of y" during the questions.
     var body: some View {
         content
             .echoExerciseBackground()
@@ -19,7 +21,7 @@ struct StoryPlayerView: View {
                             .foregroundStyle(EchoColor.textSecondary)
                             .fixedSize()
                     }
-                    .sharedBackgroundVisibility(.hidden)   // plain text, no glass bubble (iOS 26)
+                    .sharedBackgroundVisibility(.hidden)
                 }
             }
             .alert("Story sound", isPresented: errorIsShown) {
@@ -39,6 +41,7 @@ struct StoryPlayerView: View {
     }
 
     @ViewBuilder
+    // Switches between the story page, the Ordering question, the Matching question and loading or error states.
     private var content: some View {
         switch vm.state {
         case .loading:
@@ -58,20 +61,16 @@ struct StoryPlayerView: View {
                 MatchingQuestionView(vm: matching)
             }
         case .complete:
-            // The shared completion screen is pushed on top; nothing to draw here.
             Color.clear
         }
     }
 }
 
+// Story page: one full-screen portrait illustration, the audio bar, and the button to the questions once heard.
 private struct StoryPageView: View {
     let vm: StoryPlayerViewModel
 
     var body: some View {
-        // Story picture: one sharp, full-screen illustration. The story art is made in
-        // phone-shaped (portrait) versions with extra sky above and ground below, so it
-        // fills the screen edge to edge while the characters stay clear of the status bar
-        // and the audio player. No blur, fade, frame or second layer.
         Color.clear
             .background {
                 if let page = vm.currentPage {
@@ -98,6 +97,7 @@ private struct StoryPageView: View {
     }
 }
 
+// Audio player: play / pause / replay, a seek slider and elapsed / total time from the narrator.
 private struct StoryAudioBar: View {
     let vm: StoryPlayerViewModel
 
@@ -160,6 +160,7 @@ private struct StoryAudioBar: View {
     }
 }
 
+// Previews: silent uses the mock narrator, spoken uses the real iPhone voice.
 #Preview("Story, silent") {
     let container = AppContainer.dummy(startPastOnboarding: true)
     let vm = StoryPlayerViewModel(

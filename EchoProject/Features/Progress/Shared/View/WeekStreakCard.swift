@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "This week" hero: streak chip, number of sessions and one marker per day.
+// Card with this week's practice days and streak.
 struct WeekStreakCard: View {
     let week: ProgressWeekSummary
     let streakText: String

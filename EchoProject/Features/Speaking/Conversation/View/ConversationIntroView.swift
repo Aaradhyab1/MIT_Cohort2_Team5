@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// 01 — At the Ice Cream Shop: title, picture slot for the boy and shopkeeper,
-/// the "Meet your shopkeeper" card and Start Conversation.
+// Screen: the conversation intro with the scene picture, the "meet your shopkeeper" card and Start.
 struct ConversationIntroView: View {
     let onStart: () -> Void
 
@@ -19,7 +18,6 @@ struct ConversationIntroView: View {
                     .foregroundStyle(EchoColor.textTertiary)
             }
 
-            // Picture slot: boy and shopkeeper (Figma: 402 × 317).
             ConversationImageSlot(imageName: "img_conversation_intro")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 

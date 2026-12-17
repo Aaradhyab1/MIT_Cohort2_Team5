@@ -1,10 +1,6 @@
 import SwiftUI
 
-/// Vowel sounds practice: meet a sound friend, say its sound 3 times to bring it home.
-/// Figma: speech_temp › 14 · Speech — Sounds flow v2.
-///
-/// Artwork comes from Assets.xcassets; the path's goal falls back to a native drawing
-/// (`GoalArt`) until its picture is added.
+// Screen: meet a sound friend, hear its sound, then say it three times to bring it home.
 struct VowelPracticeView: View {
     @State private var vm: VowelPracticeViewModel
 
@@ -20,9 +16,6 @@ struct VowelPracticeView: View {
             artwork
                 .frame(maxHeight: .infinity)
             controls
-                // Same height as the mic button in every state, so swapping buttons never
-                // moves the artwork above.
-                // Bottom-aligned, so its buttons line up with every other screen's.
                 .frame(minHeight: 84, alignment: .bottom)
                 .padding(.bottom, EchoSpacing.bottomAction)
         }
@@ -33,8 +26,6 @@ struct VowelPracticeView: View {
         .animation(.easeInOut(duration: 0.25), value: vm.phase)
         .onDisappear(perform: vm.onDisappear)
     }
-
-    // Top
 
     @ViewBuilder
     private var positionLabel: some View {
@@ -47,8 +38,7 @@ struct VowelPracticeView: View {
             .accessibilityHidden(!showsPosition)
     }
 
-    /// Title and subtitle. A hidden two-line copy reserves the same height in every state,
-    /// so a one-line subtitle ("Say “aaa” again!") doesn't pull the path up.
+    // Title and subtitle; a hidden copy reserves space so the path never moves between states.
     private var header: some View {
         ZStack(alignment: .top) {
             SpeakingHeader(title: "Title", subtitle: "Line one\nLine two")
@@ -58,9 +48,8 @@ struct VowelPracticeView: View {
         }
     }
 
-    // Middle
-
     @ViewBuilder
+    // Meet screen shows the friend; practice shows the path; the end shows the stickers.
     private var artwork: some View {
         switch vm.phase {
         case .meet, .playing, .micDenied:
@@ -102,8 +91,6 @@ struct VowelPracticeView: View {
             SoundPathView(stops: vm.stops, progress: vm.pathProgress,
                           travelImage: vm.friend.travelImage, goalImage: vm.friend.goalImage)
                 .frame(height: 220)
-            // After a try that didn't count, "Listen again" sits above the stars (Figma).
-            // Its space is always kept, so the path and stars never shift when it appears.
             let showsReplay = vm.phase == .tryAgain
             SpeakingReplayButton(label: "Listen again", action: vm.didTapListenAgain)
                 .opacity(showsReplay ? 1 : 0)
@@ -113,9 +100,8 @@ struct VowelPracticeView: View {
         }
     }
 
-    // Bottom
-
     @ViewBuilder
+    // Bottom control for the current phase: play, pause, mic, Next sound or Done.
     private var controls: some View {
         switch vm.phase {
         case .meet:

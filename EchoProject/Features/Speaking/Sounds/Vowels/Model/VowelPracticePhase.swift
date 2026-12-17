@@ -1,21 +1,21 @@
 import Foundation
 
-/// Every state of the Vowel sounds practice (Figma: speech_temp › 14 · Speech — Sounds flow v2).
+// Every state of the sound-friend practice, from meeting a friend to finishing.
 enum VowelPracticePhase: Equatable {
     
-    case meet /// "Meet Plane", play button.
+    case meet
     
-    case playing /// Echo is saying the sound.
+    case playing
     
-    case ready /// Mic ready; the friend waits at its current stop.
+    case ready
     
-    case listening /// Recording one try.
+    case listening
     
-    case tryAgain /// The last try didn't count. The next stop shows a gentle "Try this one again".
+    case tryAgain
     
-    case reachedGoal /// Three good tries: the friend reached its goal.
+    case reachedGoal
     
-    case micDenied /// Microphone permission was refused.
+    case micDenied
     
-    case finished /// "You met 3 sound friends!"
+    case finished
 }

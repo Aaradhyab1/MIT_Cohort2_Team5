@@ -1,6 +1,6 @@
 import Foundation
 
-/// One "Label ……… Value" line in a Profile or Settings card, e.g. "Hearing device · Cochlear implant".
+// One label and value row on the profile screens.
 struct ProfileRow: Identifiable, Hashable {
     var id: String { label }
     let label: String

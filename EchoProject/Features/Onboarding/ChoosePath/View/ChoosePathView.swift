@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// "Where should we start?": Leo and Echo waving, the 4 levels at a glance,
-/// then Start the Quick Check or choose a level yourself.
-/// Figma: Precoding_FINAL › 02 · Onboarding › "Onboarding / Choose assessment or custom level".
+// Screen: choose how to start; take the Quick Check or pick a level yourself; the info button explains the levels.
 struct ChoosePathView: View {
     @State private var vm: ChoosePathViewModel
 
@@ -11,8 +9,6 @@ struct ChoosePathView: View {
     }
 
     var body: some View {
-        // The overlays sit next to the screen in a ZStack (not inside it), so they don't
-        // inherit the space reserved for the bottom buttons.
         ZStack {
             mainScreen
 
@@ -35,7 +31,6 @@ struct ChoosePathView: View {
     private var mainScreen: some View {
         ScrollView {
             VStack(spacing: 0) {
-                // Figma: "Art · Duo · Waving hello".
                 EchoAssetImage(name: "img_duo_waving")
                     .frame(width: 176, height: 176)
 

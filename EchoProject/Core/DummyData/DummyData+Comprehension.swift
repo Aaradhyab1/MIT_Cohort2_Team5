@@ -1,15 +1,16 @@
 import Foundation
 
+// The four Comprehension stories: their pages, ordering events and matching pairs.
 extension DummyData {
 
-    // MARK: - Comprehension exercises (Listening level 4)
-
+    // One matching pair: a character and what it did, sharing one id.
     struct MatchPair {
         let id: String
         let who: String
         let did: String
     }
 
+    // Turns a story's text into one exercise: page items, then the ordering and matching question items.
     private static func story(
         _ id: String,
         title: String,
@@ -52,15 +53,13 @@ extension DummyData {
             levelId: "listening.comprehension",
             type: .storyPlayer,
             title: title,
-            summary: "Listen to the story, then answer",            // TODO(copy)
+            summary: "Listen to the story, then answer",
             collection: "Stories",
             illustration: "ex_story-\(id)",
             items: pageItems + [ordering, matching, matchingAnswers]
         )
     }
 
-    /// Level 4 exercises. Kept in their own file so the Comprehension owner edits
-    /// only this file; the level itself is defined in DummyData+Listening.swift.
     static let comprehension: [Exercise] = [
         story(
             "cat-and-bird",
@@ -169,7 +168,7 @@ extension DummyData {
             levelId: "listening.comprehension",
             type: .ordering,
             title: "Ordering",
-            summary: "Put the story in order",                      // TODO(copy)
+            summary: "Put the story in order",
             illustration: "ex_ordering",
             items: []
         ),
@@ -178,7 +177,7 @@ extension DummyData {
             levelId: "listening.comprehension",
             type: .matching,
             title: "Matching",
-            summary: "Match what you hear",                         // TODO(copy)
+            summary: "Match what you hear",
             illustration: "ex_matching",
             items: []
         )

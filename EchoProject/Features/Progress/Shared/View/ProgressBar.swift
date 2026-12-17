@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A rounded bar that fills from the left.
+// Rounded horizontal progress bar.
 struct ProgressBar: View {
     let value: Double
     let tint: Color

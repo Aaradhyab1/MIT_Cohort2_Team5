@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Earlier levels": one dropdown per earlier level, each listing its exercises.
+// Screen: earlier levels as expandable sections, to replay any past exercise.
 struct EarlierLevelsView: View {
     @State private var vm: EarlierLevelsViewModel
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

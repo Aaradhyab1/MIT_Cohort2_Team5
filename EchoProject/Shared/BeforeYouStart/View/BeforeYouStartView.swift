@@ -1,24 +1,17 @@
 import SwiftUI
 
-/// "Before you start": shared intro shown before every exercise.
-/// Figma: "Exercise intro — Before you start · Animals (v2 template)".
+// Screen: How to play, shown before every exercise; artwork, title, time and rounds, steps, and Start.
 struct BeforeYouStartView: View {
-    /// @State keeps the same ViewModel while SwiftUI rebuilds this view.
     @State private var vm: BeforeYouStartViewModel
 
     init(vm: BeforeYouStartViewModel) {
         _vm = State(initialValue: vm)
     }
 
-    // Layout (the same on every exercise; Vowel is the reference):
-    // the picture, title, summary and pills always sit at the same height, the card always
-    // starts the same distance below them and only grows with its steps, and Start is
-    // pinned to the bottom like every other main button in the app.
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
                 intro
-                // The biggest gap separates "what is this" from "how do I play".
                 howToPlay
                     .padding(.top, EchoSpacing.section)
             }
@@ -36,9 +29,6 @@ struct BeforeYouStartView: View {
         .toolbar(.hidden, for: .tabBar)
     }
 
-    // MARK: - Sections
-
-    /// Artwork, title and pills form one group, so they sit close together.
     private var intro: some View {
         VStack(spacing: EchoSpacing.l) {
             artwork
@@ -71,7 +61,6 @@ struct BeforeYouStartView: View {
         .multilineTextAlignment(.center)
     }
 
-    /// "3 min" and "5 sounds" as light blue capsules.
     private var metaPills: some View {
         HStack(spacing: 6) {
             ForEach(vm.metaPills, id: \.self) { text in
@@ -106,7 +95,7 @@ struct BeforeYouStartView: View {
     }
 }
 
-/// A numbered "How to play" step: blue number badge, bold title, grey detail.
+// One numbered How to play step.
 private struct StepRow: View {
     let step: ExerciseInstructions.Step
 

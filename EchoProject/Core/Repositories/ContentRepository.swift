@@ -1,7 +1,6 @@
 import Foundation
 
-/// What exercises exist. Read-only.
-/// This release: `InMemoryContentRepository` serving `DummyData`.
+// Read-only access to levels, exercises and Quick Check questions.
 @MainActor
 protocol ContentRepository: AnyObject {
     func levels(for track: Track) -> [Level]
@@ -11,6 +10,7 @@ protocol ContentRepository: AnyObject {
     func quickCheckQuestions() -> [QuickCheckQuestion]
 }
 
+// Serves DummyData from memory; a real store can replace it without touching screens.
 @MainActor
 final class InMemoryContentRepository: ContentRepository {
     private let levelsById: [String: Level]

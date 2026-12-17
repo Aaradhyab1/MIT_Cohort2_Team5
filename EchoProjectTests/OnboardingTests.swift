@@ -3,6 +3,7 @@ import SwiftUI
 import Testing
 @testable import EchoProject
 
+// Splash timing and hand-off.
 @MainActor
 struct SplashViewModelTests {
     @Test func tappingSkipsToTheEnd() {
@@ -24,9 +25,9 @@ struct SplashViewModelTests {
     }
 }
 
+// Date picking and saving the child profile.
 @MainActor
 struct ChildProfileViewModelTests {
-    /// Fixed "today": 19 Nov 2026.
     private let today = Calendar.current.date(from: DateComponents(year: 2026, month: 11, day: 19))!
 
     private func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
@@ -111,6 +112,7 @@ struct ChildProfileViewModelTests {
     }
 }
 
+// Quick Check or custom level, and finishing onboarding.
 @MainActor
 struct ChoosePathViewModelTests {
     private func makeViewModel(
@@ -183,6 +185,7 @@ struct ChoosePathViewModelTests {
     }
 }
 
+// Answering questions and going back and forward.
 @MainActor
 struct QuickCheckViewModelTests {
     private func makeViewModel(
@@ -221,8 +224,8 @@ struct QuickCheckViewModelTests {
         vm.didTapBack()
         #expect(vm.currentAnswer == .often)
 
-        vm.didSelect(.often)        // same answer again
-        vm.goToNextQuestion()       // what the short pause triggers
+        vm.didSelect(.often)
+        vm.goToNextQuestion()
 
         #expect(vm.currentIndex == 1)
         #expect(vm.answers["qc-1"] == .often)
@@ -247,7 +250,7 @@ struct QuickCheckViewModelTests {
         for _ in 0..<5 { vm.goToNextQuestion() }
 
         #expect(vm.currentQuestion?.text == "Can your child identify each Ling sound just by hearing it?")
-        #expect(vm.currentQuestion?.choices == nil)   // no tappable-looking chips
+        #expect(vm.currentQuestion?.choices == nil)
     }
 
     @Test func afterTheLastQuestionTheResultIsSavedAndShown() {
@@ -266,6 +269,7 @@ struct QuickCheckViewModelTests {
     }
 }
 
+// Recommended level reveal and saving it.
 @MainActor
 struct QuickCheckResultViewModelTests {
     private func makeViewModel(router: AppRouter? = nil,
@@ -311,6 +315,7 @@ struct QuickCheckResultViewModelTests {
     }
 }
 
+// The scoring sheet's rows and opening and closing it.
 @MainActor
 struct HowScoringWorksTests {
     @Test func placementRowsListTheQuestionsForEachLevel() {

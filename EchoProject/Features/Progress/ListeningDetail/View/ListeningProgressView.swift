@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Figma: Precoding_FINAL › Progress_v2 · Revamp › 02 · Listening.
+// Screen: Listening progress; level, accuracy chart, learning path and skills.
 struct ListeningProgressView: View {
     @State private var vm: ListeningProgressViewModel
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A Listening or Speaking card on the overview. Tapping it opens that path's details.
+// Overview card for one track; tapping opens its details.
 struct LearningPathCard: View {
     let path: ProgressPathSummary
     let levelLine: String

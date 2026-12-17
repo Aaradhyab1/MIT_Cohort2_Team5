@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The line between two steps; fills blue from the left.
+// Line joining two step circles.
 struct StepConnector: View {
     let isFilled: Bool
 

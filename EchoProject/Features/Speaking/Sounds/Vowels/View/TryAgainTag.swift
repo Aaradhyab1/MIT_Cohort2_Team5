@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Small coral label under a stop that needs another go. Encouraging, never an error.
+// Gentle coral label under a stop that needs another go.
 struct TryAgainTag: View {
     var body: some View {
         Text("Try this one again")

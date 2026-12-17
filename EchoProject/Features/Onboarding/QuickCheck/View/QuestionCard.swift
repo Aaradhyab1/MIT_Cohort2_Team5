@@ -1,10 +1,6 @@
 import SwiftUI
 
-/// One Quick Check question: "Question n of 8", the question, a hint or Ling-sound chips,
-/// and the three answer buttons.
-///
-/// Every card uses the same spacing (12 after the label, 8 under the question, 24 above
-/// the answers) and is as tall as its content, so short questions don't leave a gap.
+// One question with its answer buttons or sound chips.
 struct QuestionCard: View {
     let vm: QuickCheckViewModel
     let question: QuickCheckQuestion

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "↗ 6% vs last week" pill.
+// Small up or down chip comparing with last week.
 struct TrendChip: View {
     let change: Double
 

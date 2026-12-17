@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "Story Hide & Seek" list from the Figma frame detection-library-story-hide-seek.
+// Screen: the exercises in one collection, e.g. Stories or Hide & Seek, as tappable cards.
 struct ExerciseCollectionView: View {
     @State private var vm: ExerciseCollectionViewModel
 
@@ -43,13 +43,10 @@ struct ExerciseCollectionView: View {
         .toolbar(.hidden, for: .tabBar)
     }
 
-    /// Figma "Practice Library / Exercise card": 354 × 116, white, radius 24.
     private func card(for row: ExerciseCollectionViewModel.Row) -> some View {
         HStack(spacing: EchoSpacing.s) {
             Image(row.illustration)
                 .resizable()
-                // Comprehension stories show the whole picture (cat, truck, moon) inside the
-                // square instead of cropping it; other levels keep filling the square.
                 .aspectRatio(contentMode: vm.softensArtwork ? .fit : .fill)
                 .contrast(vm.softensArtwork ? 0.85 : 1)
                 .saturation(vm.softensArtwork ? 0.9 : 1)
@@ -85,7 +82,7 @@ struct ExerciseCollectionView: View {
     }
 }
 
-/// Library → exercise → completion, all clickable in the canvas.
+// Preview of the whole collection flow.
 private struct HideAndSeekFlowPreview: View {
     @State private var container = AppContainer.dummy(startPastOnboarding: true)
 

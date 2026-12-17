@@ -1,6 +1,6 @@
 import Foundation
 
-/// One day's figure for a weekly chart. `value` is nil for days that haven't happened yet.
+// One day's value on a chart; empty for days without practice.
 struct ProgressDayValue: Identifiable, Hashable {
     let id: Int
     let letter: String

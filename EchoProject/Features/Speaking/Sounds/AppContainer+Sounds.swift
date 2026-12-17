@@ -1,9 +1,6 @@
 import Foundation
 
-/// ViewModel factories for Speaking — Sounds.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the placeholder Sounds ViewModel used by exercises without a real game yet.
 extension AppContainer {
     func makeSoundsPracticeViewModel(exerciseId: String) -> SoundsPracticeViewModel {
         SoundsPracticeViewModel(exerciseId: exerciseId, content: content, progress: progress, router: router)

@@ -1,10 +1,6 @@
 import SwiftUI
 
-/// Preview-only catalogue of every design token and shared component.
-///
-/// Open the canvas (Editor ▸ Canvas) to compare against Figma after changing a token.
-/// The "Large text" preview renders at an accessibility Dynamic Type size to check that
-/// layouts still work for parents who use bigger text.
+// Preview-only gallery of the design system components.
 private struct DesignSystemGallery: View {
     var body: some View {
         ScrollView {
@@ -68,7 +64,7 @@ private struct DesignSystemGallery: View {
     }
 }
 
-/// Shows the exercise backdrop with sample content on top.
+// Preview of an exercise background with sample content on top.
 private struct ExerciseBackgroundPreview: View {
     let backdrop: EchoBackdrop
 

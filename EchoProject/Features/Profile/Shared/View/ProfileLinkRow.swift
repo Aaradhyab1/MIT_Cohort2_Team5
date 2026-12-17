@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A tappable row with a chevron, e.g. "Settings ›".
+// Tappable row that opens another screen.
 struct ProfileLinkRow: View {
     let label: String
     var value: String? = nil

@@ -1,5 +1,6 @@
 import SwiftUI
 
+// Section title on the Progress screens.
 struct ProgressSectionHeader: View {
     let title: String
     var hint: String?

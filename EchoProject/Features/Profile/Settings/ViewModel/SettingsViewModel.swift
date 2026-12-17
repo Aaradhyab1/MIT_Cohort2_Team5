@@ -1,9 +1,7 @@
 import Foundation
 import Observation
 
-/// Parent Settings (Figma: 15 · Profile & Settings › Settings).
-/// Switches are saved on this iPhone. They don't change app behaviour yet: reminders,
-/// sound effects, music and haptics are wired up later.
+// Toggles are saved to UserDefaults; Reset clears all progress after confirmation.
 @Observable
 @MainActor
 final class SettingsViewModel {
@@ -19,7 +17,6 @@ final class SettingsViewModel {
     var backgroundMusic: Bool { didSet { defaults.set(backgroundMusic, forKey: Key.backgroundMusic) } }
     var haptics: Bool { didSet { defaults.set(haptics, forKey: Key.haptics) } }
 
-    /// TODO: let the parent pick the time once reminders are built.
     let reminderTime = "5:00 PM"
     let version: String
     var isResetConfirmationShown = false
@@ -55,7 +52,6 @@ final class SettingsViewModel {
         isResetConfirmationShown = true
     }
 
-    /// Clears scores and progress, then goes back to Home.
     func didConfirmReset() {
         progress.resetAll()
         router.popToRoot()

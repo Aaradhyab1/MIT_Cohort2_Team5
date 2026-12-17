@@ -1,9 +1,6 @@
 import Foundation
 
-/// ViewModel factories for Level 4 — Comprehension: the story, then Ordering and Matching.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the story player ViewModel; it also creates the Ordering and Matching question ViewModels itself.
 extension AppContainer {
     func makeStoryPlayerViewModel(exerciseId: String) -> StoryPlayerViewModel {
         StoryPlayerViewModel(

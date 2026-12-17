@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Listening tab home: greeting, Today's practice, this level's categories,
-/// games to replay, and the next level (locked).
-/// Figma: Precoding_FINAL › 03 v3 · Home › Home · Listening.
+// Screen: Listening tab home; greeting, Today's practice, level suggestion, category tiles, Up next and earlier levels.
 struct ListeningHomeView: View {
     @State private var vm: ListeningHomeViewModel
     @State private var isDemoSwitcherShown = false
@@ -17,6 +15,7 @@ struct ListeningHomeView: View {
 #endif
     }
 
+    // Every card calls one ViewModel action; the profile button opens the parent profile, and a long press switches demo child in debug builds.
     var body: some View {
         ScrollView {
             VStack(spacing: EchoSpacing.homeSection) {
@@ -67,21 +66,16 @@ struct ListeningHomeView: View {
                         }
                     }
                     .padding(.horizontal, EchoSpacing.screenHorizontal)
-                    // Level 1 has no "Exercises from…" row, so the locked cards follow the
-                    // circles directly; a little extra space keeps them from feeling cramped.
                     .padding(.top, vm.reviewCards.isEmpty ? EchoSpacing.s : 0)
                 }
             }
             .padding(.top, 10)
             .padding(.bottom, EchoSpacing.xxl)
         }
-        // Soften Home behind the level pop-up so the focus is on the choice.
         .blur(radius: vm.suggestionCard == nil ? 0 : 8)
         .animation(.easeInOut(duration: 0.25), value: vm.suggestionCard == nil)
         .echoScreenBackground()
         .toolbar(.hidden, for: .navigationBar)
-        // Level nudge as a standard iOS alert (HIG: a short, two-choice decision).
-        // The system dims the whole screen, tab bar included, and the parent picks an option.
         .alert(
             vm.suggestionCard?.title ?? "",
             isPresented: Binding(get: { vm.suggestionCard != nil }, set: { _ in }),
@@ -93,7 +87,6 @@ struct ListeningHomeView: View {
             Text(card.message)
         }
 #if DEBUG
-        // Hidden demo switcher: double-tap the profile button. TODO: move somewhere final.
         .confirmationDialog("Demo child", isPresented: $isDemoSwitcherShown) {
             ForEach(vm.demoProfiles) { demo in
                 Button(demo.displayName) { vm.switchDemo(to: demo) }

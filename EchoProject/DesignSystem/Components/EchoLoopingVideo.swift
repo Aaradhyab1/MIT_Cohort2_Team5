@@ -2,13 +2,7 @@ import SwiftUI
 import AVFoundation
 import UIKit
 
-/// Plays a short, muted video on repeat, such as Echo waving his trunk on Listening home.
-///
-/// Put `<videoName>.mp4` anywhere inside `EchoProject/Resources/` and Xcode copies it
-/// into the app. `fallbackImage` is drawn underneath: it fills the moment before the
-/// first frame appears, and it is all you see if the video file is missing.
-///
-///     EchoLoopingVideo(videoName: "echo_home_loop", fallbackImage: "img_echo_home_still")
+// Plays a short bundled video on a silent loop, e.g. animated hero art.
 struct EchoLoopingVideo: View {
     let videoName: String
     let fallbackImage: String
@@ -20,14 +14,12 @@ struct EchoLoopingVideo: View {
                 LoopingPlayerView(url: url)
             }
         }
-        .allowsHitTesting(false)   // taps pass through to whatever is behind
+        .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 }
 
-/// A transparent video surface (no black background or playback controls) that loops one clip.
-/// SwiftUI's `VideoPlayer` always draws black before the first frame, which flashes on
-/// light screens, so this wraps a plain `AVPlayerLayer` instead.
+// Wraps a UIKit player layer, since SwiftUI's VideoPlayer shows controls.
 private struct LoopingPlayerView: UIViewRepresentable {
     let url: URL
 
@@ -44,7 +36,7 @@ private struct LoopingPlayerView: UIViewRepresentable {
     }
 }
 
-/// A UIView whose layer is an AVPlayerLayer, looping one muted clip.
+// UIView whose layer is the video player layer.
 private final class PlayerLayerView: UIView {
     private let player = AVQueuePlayer()
     private var looper: AVPlayerLooper?

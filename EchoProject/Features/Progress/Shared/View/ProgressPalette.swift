@@ -1,21 +1,16 @@
 import SwiftUI
 
-/// Colours for the Progress tab, taken from the app-wide tokens (`EchoColor`) and the
-/// Echo Paper illustration palette, so Progress matches the Listening and Speaking tabs.
+// Colours used only by the Progress screens.
 enum ProgressPalette {
     static let textPrimary = EchoColor.textPrimary
     static let textSecondary = EchoColor.textSecondary
-    /// Listening: the same blue as the rest of the app.
     static let blue = EchoColor.accent
     static let blueSoft = EchoColor.heroSurface
-    /// Speaking: a softer mint-green from the illustration palette.
     static let green = Color(hex: 0x3FA77E)
     static let greenText = Color(hex: 0x2B7F5E)
     static let greenSoft = Color(hex: 0xE3F4EC)
-    /// Gentle periwinkle instead of a strong purple.
     static let purple = Color(hex: 0x5B7BE0)
     static let purpleSoft = Color(hex: 0xE8EDFC)
-    /// Warm honey (Echo Paper "sunshine" family) instead of a bright orange.
     static let orange = Color(hex: 0xE0A93A)
     static let orangeSoft = EchoColor.Paper.cream
     static let track = EchoColor.ringTrack
@@ -37,13 +32,10 @@ enum ProgressPalette {
         endPoint: .bottom
     )
 
-    // MARK: - Per track
-
     static func tint(_ track: ProgressTrack) -> Color {
         track == .listening ? blue : green
     }
 
-    /// Text on a tinted chip or caption needs a darker green to stay readable.
     static func tintText(_ track: ProgressTrack) -> Color {
         track == .listening ? blue : greenText
     }
@@ -54,8 +46,6 @@ enum ProgressPalette {
             : [EchoColor.Paper.mint, Color(hex: 0x3FA77E)]
         return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
     }
-
-    // MARK: - Accents
 
     static func accent(_ accent: ProgressAccent) -> Color {
         switch accent {

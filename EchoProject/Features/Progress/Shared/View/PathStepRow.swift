@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One level on the path timeline: a marker, a connector to the next level, and its text.
+// One level on the timeline, with its state.
 struct PathStepRow: View {
     let step: ProgressPathStep
     let tint: Color

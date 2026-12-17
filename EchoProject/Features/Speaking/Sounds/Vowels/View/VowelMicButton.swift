@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The big mic button. While Echo is listening it glows with soft rings.
+// Big mic button that glows while the app is listening.
 struct VowelMicButton: View {
     let isActive: Bool
     let action: () -> Void

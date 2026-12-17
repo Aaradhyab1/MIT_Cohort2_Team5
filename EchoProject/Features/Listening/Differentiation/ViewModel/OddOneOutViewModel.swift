@@ -1,14 +1,7 @@
 import Foundation
 import Observation
 
-/// Differentiation game: Mia, Leo and Zoe each say a sound; the child taps the one
-/// who sounded different. Used by every "Which One Sounds Different" exercise.
-///
-/// One round:
-///   start → each friend speaks in turn → choose
-///   wrong pick → "Almost! Try another friend!" → choose again (or replay)
-///   right pick → "That's right!" → "Great listening!" → next round
-/// After the last round the score is saved and the shared completion screen opens.
+// Runs Odd Sound Out: each friend speaks in turn with the shared voice, then the child picks the different one.
 @Observable
 @MainActor
 final class OddOneOutViewModel {
@@ -21,7 +14,6 @@ final class OddOneOutViewModel {
         case celebrate
     }
 
-    /// Everything one friend card needs, already worked out for the View.
     struct Card: Identifiable {
         enum Highlight { case none, speaking, correct, wrong }
         let id: String
@@ -41,10 +33,8 @@ final class OddOneOutViewModel {
     private let progress: any ProgressRepository
     private let router: AppRouter
 
-    /// Rounds the child got right on the first try.
     private var firstTryCorrect = 0
     private var missedThisRound = false
-    /// Goes up on every Start/Replay, so a sound sequence that was stopped can't move the screen on.
     private var playbackId = 0
 
     init(
@@ -61,9 +51,6 @@ final class OddOneOutViewModel {
         self.router = router
     }
 
-    // MARK: - Title card
-
-    /// "word" when the friends say real words (Odd Sound Out), otherwise "sound".
     private var unit: String {
         OddOneOutSounds.saysWords(exerciseId: exerciseId) ? "word" : "sound"
     }
@@ -89,8 +76,6 @@ final class OddOneOutViewModel {
         case .celebrate: return "\(oddName) said a different \(unit)."
         }
     }
-
-    // MARK: - Friend cards
 
     var cards: [Card] {
         friends.enumerated().map { index, option in
@@ -123,17 +108,13 @@ final class OddOneOutViewModel {
         }
     }
 
-    /// The friend shown big on the "Great listening!" screen.
     var oddAvatar: String { "img_avatar_\(oddId)" }
 
     var showsCelebration: Bool { phase == .celebrate }
     var showsBackButton: Bool { phase != .celebrate }
 
-    // MARK: - Bottom button
-
     enum BottomButton { case start, replay, replaying, next }
 
-    /// "Replay words" or "Replay sounds".
     var replayTitle: String { "Replay \(unit)s" }
 
     var bottomButton: BottomButton? {
@@ -141,17 +122,16 @@ final class OddOneOutViewModel {
         case .start: return .start
         case .speaking(_, let replay): return replay ? .replaying : nil
         case .choosing, .wrong: return .replay
-        case .correct: return nil          // the celebration follows by itself
+        case .correct: return nil
         case .celebrate: return .next
         }
     }
-
-    // MARK: - Actions
 
     func startTapped() { playSequence(replay: false) }
 
     func replayTapped() { playSequence(replay: true) }
 
+    // Right answer celebrates; a wrong one is marked and the child can try again or replay.
     func cardTapped(_ friendId: String) {
         guard canChoose, phase != .wrong(friendId: friendId) else { return }
         if friendId == oddId {
@@ -164,6 +144,7 @@ final class OddOneOutViewModel {
         }
     }
 
+    // Next round, or save the score and open the completion screen.
     func continueTapped() {
         switch phase {
         case .correct:
@@ -195,8 +176,6 @@ final class OddOneOutViewModel {
         }
     }
 
-    // MARK: - Private
-
     private var currentItem: ExerciseItem? {
         items.indices.contains(roundIndex) ? items[roundIndex] : nil
     }
@@ -212,8 +191,6 @@ final class OddOneOutViewModel {
         }
     }
 
-    /// After a right answer, show the green card for a moment, then the celebration.
-    /// Uses the playback id so a late timer can't fire after leaving or moving on.
     private func showCelebrationSoon() {
         playbackId += 1
         let id = playbackId
@@ -224,7 +201,7 @@ final class OddOneOutViewModel {
         }
     }
 
-    /// Each friend says their sound in turn, with a short pause between them.
+    // Plays the three friends one after another, highlighting whoever is speaking.
     private func playSequence(replay: Bool) {
         playbackId += 1
         let id = playbackId

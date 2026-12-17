@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Rows of label + value separated by hairlines. `emphasis` picks which side is bold:
-/// the value in blue ("2 points") or the label ("Level 1 · Detection").
+// A list of scoring rows with dividers.
 struct ScoringRowList: View {
     enum Emphasis {
         case label

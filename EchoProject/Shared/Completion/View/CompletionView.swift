@@ -1,9 +1,6 @@
 import SwiftUI
 
-/// "Great Job!" / "Almost There!" / "Exercise Completed" over the landscape background.
-/// Shared by every exercise; the characters come from `CompletionArtwork` for the level.
-/// Matches the Figma completion frames: characters peek over a frosted card,
-/// with Continue and Try Again below.
+// Screen: shown after every exercise; characters over a frosted card with the result, Continue and sometimes Try again.
 struct CompletionView: View {
     @State private var vm: CompletionViewModel
 
@@ -16,7 +13,7 @@ struct CompletionView: View {
             ZStack(alignment: .top) {
                 friends
                 card
-                    .padding(.top, 119)     // the card overlaps the bottom of the friends
+                    .padding(.top, 119)
             }
             .padding(.top, 160)
 
@@ -30,8 +27,6 @@ struct CompletionView: View {
         .toolbar(.hidden, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
     }
-
-    // MARK: - Characters (or a symbol when the level has no art yet)
 
     @ViewBuilder
     private var friends: some View {
@@ -66,16 +61,14 @@ struct CompletionView: View {
         }
     }
 
-    // MARK: - Frosted card (Figma "Glass card", 342 × 211)
-
     private var card: some View {
         VStack(spacing: EchoSpacing.l) {
             Text(vm.title)
                 .echoFont(.display, .bold)
-                .foregroundStyle(Color(hex: 0x0A2472))      // Figma title navy
+                .foregroundStyle(Color(hex: 0x0A2472))
             Text(vm.message)
                 .echoFont(.body)
-                .foregroundStyle(Color(hex: 0x4A4F80))      // Figma message colour
+                .foregroundStyle(Color(hex: 0x4A4F80))
         }
         .multilineTextAlignment(.center)
         .padding(.horizontal, EchoSpacing.xl)
@@ -85,8 +78,6 @@ struct CompletionView: View {
         .overlay(RoundedRectangle(cornerRadius: EchoRadius.cardLarge).stroke(.white.opacity(0.85), lineWidth: 1))
         .shadow(color: Color(hex: 0x2173B2, opacity: 0.12), radius: 12, y: 8)
     }
-
-    // MARK: - Continue / Try Again
 
     private var buttons: some View {
         VStack(spacing: EchoSpacing.buttonStack) {

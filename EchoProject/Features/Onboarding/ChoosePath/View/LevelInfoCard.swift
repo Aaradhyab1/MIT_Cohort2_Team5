@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One level in "The 4 levels": number, name, summary, icon, a paragraph and an example.
+// One level's explanation inside the level info overlay.
 struct LevelInfoCard: View {
     let level: LevelGuide
 

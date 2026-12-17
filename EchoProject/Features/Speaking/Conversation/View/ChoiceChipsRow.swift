@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The 2–3 choices the child can say, as white pills with a small picture slot each.
-/// The choice the child said is outlined in blue.
+// The 2 to 3 choices as pills; the one the child said is outlined.
 struct ChoiceChipsRow: View {
     let choices: [ConversationChoice]
     var chosen: ConversationChoice? = nil

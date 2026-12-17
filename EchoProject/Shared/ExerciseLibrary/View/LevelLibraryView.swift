@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Exercise list for one level (PRECODING: "Differentiation / Exercise library").
-/// A heading, then a List with one Section per collection, each row an exercise card
-/// with artwork, title and a "0 / 10" progress bar.
+// Screen: every exercise in a level, grouped into sections; tapping one opens its How to play screen.
 struct LevelLibraryView: View {
     @State private var vm: LevelLibraryViewModel
 
@@ -53,8 +51,7 @@ struct LevelLibraryView: View {
     }
 }
 
-/// One exercise card in the library list. Lives in this folder because the shared
-/// `EchoExerciseCard` is the 160 pt carousel card, not this full-width row.
+// One exercise row with its art, title and progress.
 private struct LevelLibraryRow: View {
     let row: LevelLibraryViewModel.Row
     let action: () -> Void
@@ -99,7 +96,6 @@ private struct LevelLibraryRow: View {
 }
 
 private extension View {
-    /// Removes the List's default row look so each card floats on the screen background.
     func libraryRow() -> some View {
         listRowBackground(Color.clear)
             .listRowSeparator(.hidden)

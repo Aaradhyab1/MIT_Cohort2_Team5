@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// "HEAR EACH SOUND" card from Words pronunciation help: one tappable chip per sound
-/// ("S", "U", "N") and the how-to-say-it line underneath. The chip being spoken is
-/// highlighted.
+// "Hear each sound" card: one chip per sound, highlighted while it is spoken.
 struct SoundChipsCard: View {
     let chips: [String]
     let hint: String

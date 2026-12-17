@@ -1,6 +1,6 @@
 import Foundation
 
-/// ViewModel factory for the parent Settings screen.
+// Builds the Settings ViewModel.
 extension AppContainer {
     func makeSettingsViewModel() -> SettingsViewModel {
         SettingsViewModel(profile: profile, progress: progress, router: router)

@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+// Runs one story: narrates each page, then the Ordering and Matching questions, then saves the score.
 @Observable
 @MainActor
 final class StoryPlayerViewModel {
@@ -40,8 +41,6 @@ final class StoryPlayerViewModel {
     private(set) var hasHeardPage = false
     private(set) var errorMessage: String?
     private var isDraggingSlider = false
-    /// The story's real length with the app's voice, once measured. Until then the bar
-    /// shows an estimate from the word count.
     private var measuredDuration: TimeInterval?
     private var measuring: Task<Void, Never>?
 
@@ -50,10 +49,9 @@ final class StoryPlayerViewModel {
     private let progress: any ProgressRepository
     private let router: AppRouter
     private var correctFirstTime = 0
-    /// Questions the child finished. A question can only be finished once it is answered
-    /// correctly (Continue appears only then), so retries along the way don't lower this.
     private var solvedCount = 0
 
+    // Narrator events (started, progress, finished, failed) come back through onEvent into handle(_:).
     init(
         exerciseId: String,
         content: any ContentRepository,
@@ -72,8 +70,7 @@ final class StoryPlayerViewModel {
         load()
     }
 
-    // MARK: - Shown on screen
-
+    // Screen state for the View: current page, audio bar times, the Next button and the question label.
     var currentPage: Page? {
         guard case .listening(let index) = state, pages.indices.contains(index) else { return nil }
         return pages[index]
@@ -91,7 +88,6 @@ final class StoryPlayerViewModel {
         Self.timeText(storyDuration * playbackFraction)
     }
 
-    /// Next appears once the page has been heard to the end (or the sound failed).
     var canGoNext: Bool {
         hasHeardPage
     }
@@ -108,9 +104,7 @@ final class StoryPlayerViewModel {
         }
     }
 
-    // MARK: - User actions
-
-    /// The round button on the audio bar: play, pause, resume or listen again.
+    // Audio bar button: starts, pauses, resumes or replays the narration with the shared app voice.
     func didTapPlay() {
         guard let page = currentPage else { return }
         errorMessage = nil
@@ -127,7 +121,7 @@ final class StoryPlayerViewModel {
         }
     }
 
-    /// A new speed applies straight away, from the sentence being read.
+    // Changes narration speed and re-measures the length; the speed menu is hidden, so this stays at normal.
     func didSelectSpeed(_ newSpeed: NarrationSpeed) {
         guard newSpeed != speed else { return }
         speed = newSpeed
@@ -144,18 +138,19 @@ final class StoryPlayerViewModel {
         }
     }
 
+    // Seeking: the slider moves freely while dragged, and reading restarts from that sentence on release.
     func didDragSlider(to fraction: Double) {
         isDraggingSlider = true
         playbackFraction = min(max(fraction, 0), 1)
     }
 
-    /// Letting go of the slider reads on from the sentence under the thumb.
     func didReleaseSlider() {
         isDraggingSlider = false
         guard let page = currentPage else { return }
         narrator.speak(page.text, from: playbackFraction, speed: speed)
     }
 
+    // Only enabled after the page was heard; the last page goes straight to the first question.
     func didTapNext() {
         guard case .listening(let index) = state, canGoNext else { return }
         narrator.stop()
@@ -164,13 +159,10 @@ final class StoryPlayerViewModel {
             state = .listening(pageIndex: index + 1)
             measureCurrentPage()
         } else {
-            // The story is over: go straight to the first question.
             startQuestions()
         }
     }
 
-    /// Title of the button under the story: "Next" between pages,
-    /// "Answer the questions" on the last page.
     var nextButtonTitle: String {
         guard case .listening(let index) = state, index + 1 < pages.count else {
             return "Answer the questions"
@@ -178,7 +170,6 @@ final class StoryPlayerViewModel {
         return "Next"
     }
 
-    /// Called when the story page goes away (back button, or moving on).
     func didLeaveStoryPage() {
         narrator.stop()
         if playback == .playing || playback == .paused {
@@ -190,6 +181,7 @@ final class StoryPlayerViewModel {
         errorMessage = nil
     }
 
+    // Opens Ordering first, then Matching; a story without questions finishes immediately.
     private func startQuestions() {
         if ordering != nil {
             state = .ordering
@@ -200,14 +192,12 @@ final class StoryPlayerViewModel {
         }
     }
 
-    // MARK: - Private
-
     private var storyDuration: TimeInterval {
         guard let page = currentPage else { return 0 }
         return measuredDuration ?? narrator.estimatedDuration(of: page.text, speed: speed)
     }
 
-    /// Measures how long the current page really takes to read, for the audio bar.
+    // Shows a word-count estimate first, then the real narration length once the narrator has measured it.
     private func measureCurrentPage() {
         measuring?.cancel()
         measuredDuration = nil
@@ -225,6 +215,7 @@ final class StoryPlayerViewModel {
         Duration.seconds(seconds.rounded()).formatted(.time(pattern: .minuteSecond))
     }
 
+    // Updates play state and progress from the narrator; a failed narration still unlocks Next.
     private func handle(_ event: NarrationEvent) {
         switch event {
         case .started, .resumed:
@@ -258,6 +249,7 @@ final class StoryPlayerViewModel {
         (ordering == nil ? 0 : 1) + (matching == nil ? 0 : 1)
     }
 
+    // Data comes from the content repository: items without options are pages, suffixed items are the questions.
     private func load() {
         guard let exercise = content.exercise(id: exerciseId) else {
             state = .error("This story could not be found.")
@@ -281,7 +273,6 @@ final class StoryPlayerViewModel {
             }
         }
 
-        // Before you start already explains the story, so it opens on the first page.
         if pages.isEmpty {
             startQuestions()
         } else {
@@ -290,6 +281,7 @@ final class StoryPlayerViewModel {
         }
     }
 
+    // Called when a question's Continue is tapped, which is only possible once it is answered correctly.
     private func questionDone(correct: Bool, next: State?) {
         solvedCount += 1
         if correct { correctFirstTime += 1 }
@@ -300,17 +292,15 @@ final class StoryPlayerViewModel {
         }
     }
 
-    /// Saves the score and opens the shared completion screen.
+    // Every solved question counts, so retries still end on Great Job; saves the session and opens the completion screen.
     private func finish() {
         let total = max(questionCount, 1)
-        // The feedback rewards getting there: all questions solved is Great Job, even if
-        // some took more than one try.
         let outcome = progress.finish(exerciseId: exerciseId, correct: solvedCount, total: total)
         state = .complete(allCorrectFirstTime: correctFirstTime == total)
         router.go(.completion(exerciseId: exerciseId, outcome: outcome))
     }
 
-    /// Back button: stops the narration and opens the shared "Leave this practice?" overlay.
+    // Stops narration and shows the shared "Leave this practice?" overlay.
     func didTapBack() {
         didLeaveStoryPage()
         router.presentLeavePractice()

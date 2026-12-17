@@ -1,7 +1,6 @@
 import AVFoundation
 
-/// Reads a story aloud with `AVSpeechSynthesizer`, one sentence per utterance so the
-/// child gets a short pause between sentences and the reader can restart at any sentence.
+// Reads stories with the iPhone voice, one sentence at a time, so it can pause and jump to any sentence.
 @MainActor
 final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
     var onEvent: ((NarrationEvent) -> Void)?
@@ -12,9 +11,7 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
     private var speed: NarrationSpeed = .normal
     private var sentences: [StorySentence] = []
     private var totalLength = 1
-    /// Utterances still to be spoken, by identity, mapped to their sentence index.
     private var queued: [ObjectIdentifier: Int] = [:]
-    /// Keeps the queued utterances alive so their identities stay unique.
     private var utterances: [AVSpeechUtterance] = []
     private var currentIndex = 0
     private var hasReportedStart = false
@@ -32,8 +29,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
             NotificationCenter.default.removeObserver(observer)
         }
     }
-
-    // MARK: - StoryNarrationService
 
     func speak(_ text: String, from fraction: Double, speed: NarrationSpeed) {
         cancelQueue()
@@ -61,7 +56,7 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
 
         for index in first..<sentences.count {
             let utterance = AVSpeechUtterance(string: sentences[index].text)
-            EchoVoice.apply(to: utterance, rate: speed.rate)   // same voice as the rest of the app
+            EchoVoice.apply(to: utterance, rate: speed.rate)
             utterance.postUtteranceDelay = StoryText.pauseAfterSentence
             utterances.append(utterance)
             queued[ObjectIdentifier(utterance)] = index
@@ -90,7 +85,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
             }
             _ = synthesizer.continueSpeaking()
         } else {
-            // The system stopped the speech (for example after a call): start the sentence again.
             let fraction = Double(sentences[currentIndex].offset) / Double(totalLength)
             speak(text, from: fraction, speed: speed)
         }
@@ -101,8 +95,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         deactivateAudioSession()
     }
 
-    /// Renders each sentence silently with the same voice and rate, adds up the audio, and
-    /// adds the pause after each sentence, so the audio bar shows the story's real length.
     func measuredDuration(of text: String, speed: NarrationSpeed) async -> TimeInterval? {
         let sentences = StoryText.sentences(in: text)
         guard !sentences.isEmpty else { return nil }
@@ -114,8 +106,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         return total
     }
 
-    /// Length of one sentence's speech, from `AVSpeechSynthesizer.write`, which produces the
-    /// audio without playing it. Gives up after a few seconds if the voice doesn't answer.
     nonisolated private static func audioLength(of sentence: String, rate: Float) async -> TimeInterval? {
         let utterance = AVSpeechUtterance(string: sentence)
         EchoVoice.apply(to: utterance, rate: rate)
@@ -126,7 +116,7 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
             synthesizer.write(utterance) { buffer in
                 guard let pcm = buffer as? AVAudioPCMBuffer else { return }
                 if pcm.frameLength == 0 {
-                    meter.finish()     // an empty buffer marks the end
+                    meter.finish()
                 } else {
                     meter.add(Double(pcm.frameLength) / pcm.format.sampleRate)
                 }
@@ -136,8 +126,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         withExtendedLifetime(synthesizer) {}
         return seconds
     }
-
-    // MARK: - Private
 
     private var isReading: Bool {
         !queued.isEmpty
@@ -151,8 +139,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         }
     }
 
-    /// `.playback` keeps the story audible with the silent switch on; `.spokenAudio`
-    /// tells the system this is speech, so other apps pause instead of mixing.
     private func activateAudioSession() throws {
         let session = AVAudioSession.sharedInstance()
         try session.setCategory(.playback, mode: .spokenAudio)
@@ -162,8 +148,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
     private func deactivateAudioSession() {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
-
-    // MARK: - Synthesizer callbacks
 
     private func utteranceStarted(_ id: ObjectIdentifier) {
         guard let index = queued[id] else { return }
@@ -196,8 +180,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         }
     }
 
-    // MARK: - Audio session
-
     private func observeAudioSession() {
         let center = NotificationCenter.default
         let session = AVAudioSession.sharedInstance()
@@ -223,7 +205,6 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         })
     }
 
-    /// A call, Siri or an alarm takes the audio: pause and wait for the child to tap play.
     private func handleInterruption(_ rawType: UInt?) {
         guard let rawType, let type = AVAudioSession.InterruptionType(rawValue: rawType) else { return }
         if type == .began {
@@ -231,13 +212,11 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
         }
     }
 
-    /// Headphones or a hearing-aid stream disconnected: pause rather than play out loud.
     private func handleRouteChange(_ rawReason: UInt?) {
         guard let rawReason, AVAudioSession.RouteChangeReason(rawValue: rawReason) == .oldDeviceUnavailable else { return }
         pause()
     }
 
-    /// The system's audio server restarted: the old synthesizer no longer works.
     private func handleMediaServicesReset() {
         let wasReading = isReading
         queued.removeAll()
@@ -250,6 +229,7 @@ final class SpeechStoryNarrationService: NSObject, StoryNarrationService {
     }
 }
 
+// Synthesizer callbacks arrive off the main thread and are passed back as narration events.
 extension SpeechStoryNarrationService: AVSpeechSynthesizerDelegate {
     nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
         let id = ObjectIdentifier(utterance)
@@ -280,8 +260,7 @@ extension SpeechStoryNarrationService: AVSpeechSynthesizerDelegate {
     }
 }
 
-/// Adds up rendered speech for `audioLength(of:rate:)` and answers exactly once.
-/// The synthesizer calls back on its own thread, so the state is behind a lock.
+// Adds up silently rendered speech to measure the story's real length.
 nonisolated private final class SpeechLengthMeter: @unchecked Sendable {
     private let lock = NSLock()
     private var seconds: TimeInterval = 0

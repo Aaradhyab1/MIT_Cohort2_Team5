@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The open dropdown: one row per level. Tapping a row picks it and closes the list.
+// The list of levels to pick from.
 struct LevelDropdownList: View {
     let levels: [LevelGuide]
     let onSelect: (LevelGuide) -> Void

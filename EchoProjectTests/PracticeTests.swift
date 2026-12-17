@@ -3,6 +3,7 @@ import SwiftUI
 import Testing
 @testable import EchoProject
 
+// How to play content, pills and Start.
 @MainActor
 struct BeforeYouStartViewModelTests {
     private let content = InMemoryContentRepository()
@@ -77,9 +78,9 @@ struct BeforeYouStartViewModelTests {
     }
 }
 
+// Leave this practice overlay behaviour.
 @MainActor
 struct LeavePracticeTests {
-    /// Listening tab with Before you start and the exercise pushed, overlay open.
     private func makeRouterInsideAnExercise() -> AppRouter {
         let router = AppRouter(isOnboardingComplete: true)
         router.go(.levelLibrary(levelId: "listening.identification"))
@@ -106,7 +107,7 @@ struct LeavePracticeTests {
         vm.leave()
 
         #expect(router.overlay == nil)
-        #expect(router.listeningPath.count == 1) // back on the level library
+        #expect(router.listeningPath.count == 1)
     }
 
     @Test func leaveNeverPopsPastTheRoot() {

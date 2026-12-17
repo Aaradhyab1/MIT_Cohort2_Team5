@@ -1,9 +1,6 @@
 import Foundation
 
-/// ViewModel factories for Speaking — Sentences.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the Sentences ViewModel with the content, live read-aloud listener, shared voice, progress and router.
 extension AppContainer {
     func makeSentencesPracticeViewModel(exerciseId: String) -> SentencesPracticeViewModel {
         SentencesPracticeViewModel(
@@ -13,7 +10,7 @@ extension AppContainer {
             voice: voice,
             progress: progress,
             router: router,
-            picksRandomPassages: true     // a different mix of passages each practice
+            picksRandomPassages: true
         )
     }
 }

@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Bottom sheet for one word: the word, how to say it ("MOR-ning") and a button
-/// to hear it slowly. Figma: "Paragraph Recitation / Pronunciation Sheet" (402 × 266)
-/// and "speech · paragraph · word · helper · ready / normal · playback".
+// Sheet for a tapped word: the word, how to say it, and a button to hear it slowly.
 struct PronunciationSheet: View {
     let word: ReadingWord
     let isPlaying: Bool

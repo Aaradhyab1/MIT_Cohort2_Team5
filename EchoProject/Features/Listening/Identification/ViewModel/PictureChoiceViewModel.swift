@@ -2,14 +2,7 @@ import Foundation
 import CoreGraphics
 import Observation
 
-/// Identification game: hear a sound, tap the picture that made it.
-/// Used by every Identification exercise (Instruments, Animals, Nature, Objects).
-///
-/// One round:
-///   ready ("Tap play") → playing → choosing ("Tap the instrument you heard.")
-///   wrong pick → red outline, "Not quite — try again!" → choose again (or replay)
-///   right pick → green outline, "That’s right! Great listening." → next round
-/// After the last round the score is saved and the shared completion screen opens.
+// Runs Identification: shows the learn-the-sounds step first, then plays each sound and checks the tapped picture.
 @Observable
 @MainActor
 final class PictureChoiceViewModel {
@@ -21,7 +14,6 @@ final class PictureChoiceViewModel {
         case correct
     }
 
-    /// Everything one picture on the meadow needs, already worked out for the View.
     struct Picture: Identifiable {
         enum Highlight { case none, correct, wrong }
         let id: String
@@ -33,16 +25,12 @@ final class PictureChoiceViewModel {
         let canTap: Bool
     }
 
-    /// What sits in the round button area above the question.
     enum AudioControl { case play, listening, replay }
 
-    /// Colour of the line under the question.
     enum HelperTone { case normal, wrong, correct }
 
     private(set) var phase: Phase = .ready
     private(set) var roundIndex = 0
-    /// The "Meet the instruments" step shown before the first question; nil once it's done
-    /// (or for exercises without one).
     private(set) var learning: LearnSoundsViewModel?
 
     private let exerciseId: String
@@ -51,13 +39,9 @@ final class PictureChoiceViewModel {
     private let progress: any ProgressRepository
     private let router: AppRouter
 
-    /// Rounds the child got right on the first try.
     private var firstTryCorrect = 0
     private var missedThisRound = false
-    /// Goes up whenever a sound starts or is stopped, so a sound that finishes
-    /// late can't change the screen afterwards.
     private var playbackId = 0
-    /// Same idea for the short pause after a right answer; goes up when the screen goes away.
     private var advanceId = 0
 
     init(
@@ -86,14 +70,10 @@ final class PictureChoiceViewModel {
         }
     }
 
-    // MARK: - Question card
-
     var progressText: String {
         "Question \(roundIndex + 1) of \(max(items.count, 1))"
     }
 
-    /// Before the sound plays the title invites the child to listen; once it has played
-    /// it asks the question ("Which instrument did you hear?").
     var title: String {
         switch phase {
         case .ready, .playing(replay: false):
@@ -129,15 +109,12 @@ final class PictureChoiceViewModel {
         }
     }
 
-    /// Replay works while the child is choosing; not while a sound plays or after the right answer.
     var canPlay: Bool {
         switch phase {
         case .ready, .choosing, .wrong: return true
         default: return false
         }
     }
-
-    // MARK: - Pictures on the meadow
 
     var pictures: [Picture] {
         options.compactMap { option in
@@ -160,8 +137,6 @@ final class PictureChoiceViewModel {
         }
     }
 
-    // MARK: - Actions
-
     func playTapped() {
         guard canPlay else { return }
         playbackId += 1
@@ -170,6 +145,7 @@ final class PictureChoiceViewModel {
         Task { await playSound(id: id) }
     }
 
+    // Right picture celebrates and moves on; a wrong one is marked so the child can try again.
     func pictureTapped(_ optionId: String) {
         guard canChoose, phase != .wrong(optionId: optionId) else { return }
         if optionId == answerId {
@@ -182,21 +158,16 @@ final class PictureChoiceViewModel {
         }
     }
 
-    /// Back button: stops the sound and asks "Leave this practice?" using the shared overlay.
-    /// After a right answer the round is already won, so moving on isn't cancelled.
     func backTapped() {
         stopSound()
         router.presentLeavePractice()
     }
 
-    /// The screen went away: stop the sound and anything still waiting to happen.
     func stopAll() {
         advanceId += 1
         stopSound()
         learning?.stopAll()
     }
-
-    // MARK: - Private
 
     private var currentItem: ExerciseItem? {
         items.indices.contains(roundIndex) ? items[roundIndex] : nil
@@ -230,13 +201,11 @@ final class PictureChoiceViewModel {
         } else {
             try? await Task.sleep(for: .seconds(2))
         }
-        // Only move on if this is still the latest sound and nobody left the screen.
         guard id == playbackId, case .playing = phase else { return }
         phase = .choosing
     }
 
-    /// Keeps the green outline on screen for a moment, then opens the next round
-    /// or, after the last one, saves the score and shows the completion screen.
+    // After a short celebration: next sound, or save the score and open the completion screen.
     private func moveOnAfterCelebrating() {
         advanceId += 1
         let id = advanceId

@@ -1,8 +1,7 @@
 import Foundation
 import Observation
 
-/// "About your child": two optional dates that help pick the right practice.
-/// Both can be left empty, and "Skip for now" saves nothing. No name is asked for.
+// Holds the two dates being picked and saves them to the child's profile before Choose your path.
 @Observable
 @MainActor
 final class ChildProfileViewModel {
@@ -15,9 +14,7 @@ final class ChildProfileViewModel {
     private(set) var dateOfBirth: Date?
     private(set) var activationDate: Date?
 
-    /// The field whose calendar sheet is open; nil when no sheet is showing.
     var editingField: DateField?
-    /// The date selected in the open calendar, saved only when Done is tapped.
     var draftDate = Date()
 
     private let router: AppRouter
@@ -31,7 +28,6 @@ final class ChildProfileViewModel {
         return formatter
     }()
 
-    /// Activation date is month and year only: parents rarely remember the exact day.
     private static let monthYearFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
@@ -39,15 +35,12 @@ final class ChildProfileViewModel {
         return formatter
     }()
 
-    /// "mm/dd/yyyy" or "mm/yyyy": shown while the field is empty.
     func placeholder(for field: DateField) -> String {
         field == .activationDate ? "mm/yyyy" : "mm/dd/yyyy"
     }
 
-    /// The open sheet asks for month and year only (activation date).
     var isMonthYearOnly: Bool { editingField == .activationDate }
 
-    /// Years the month/year picker offers: from the birth year (or 20 years back) to this year.
     var draftYears: [Int] {
         let cal = Calendar.current
         let last = cal.component(.year, from: today())
@@ -55,7 +48,6 @@ final class ChildProfileViewModel {
         return Array(first...last)
     }
 
-    /// Sets the draft to the 1st of the chosen month, kept inside the allowed range.
     func setDraft(month: Int, year: Int) {
         let cal = Calendar.current
         let date = cal.date(from: DateComponents(year: year, month: month, day: 1)) ?? draftDate
@@ -71,16 +63,12 @@ final class ChildProfileViewModel {
         activationDate = saved?.activationDate
     }
 
-    // MARK: - Text for the View
-
-    /// "11/19/2021", or nil while the field is empty (the View shows "mm/dd/yyyy").
     func text(for field: DateField) -> String? {
         date(for: field).map {
             field == .activationDate ? Self.monthYearFormatter.string(from: $0) : Self.formatter.string(from: $0)
         }
     }
 
-    /// Title of the calendar sheet.
     var editingTitle: String {
         switch editingField {
         case .dateOfBirth: "Date of birth"
@@ -89,14 +77,10 @@ final class ChildProfileViewModel {
         }
     }
 
-    /// Dates the open calendar allows: nothing in the future, and the activation
-    /// date can't be before the date of birth.
     var draftRange: ClosedRange<Date> {
         let lowest = editingField == .activationDate ? (dateOfBirth ?? .distantPast) : .distantPast
         return lowest...today()
     }
-
-    // MARK: - Actions
 
     func didTapField(_ field: DateField) {
         draftDate = date(for: field) ?? defaultDate(for: field)
@@ -107,7 +91,6 @@ final class ChildProfileViewModel {
         switch editingField {
         case .dateOfBirth:
             dateOfBirth = draftDate
-            // An activation date before the new birth date can't be right; clear it.
             if let activation = activationDate, activation < draftDate {
                 activationDate = nil
             }
@@ -128,6 +111,7 @@ final class ChildProfileViewModel {
         editingField = nil
     }
 
+    // Saves the dates (used later for hearing age) and moves on; Skip moves on without saving.
     func didTapContinue() {
         let saved = profile.currentProfile()
         profile.save(ChildProfile(
@@ -146,8 +130,6 @@ final class ChildProfileViewModel {
         router.go(.choosePath)
     }
 
-    // MARK: - Private
-
     private func date(for field: DateField) -> Date? {
         switch field {
         case .dateOfBirth: dateOfBirth
@@ -155,8 +137,6 @@ final class ChildProfileViewModel {
         }
     }
 
-    /// Where the calendar opens when the field is empty: three years ago for a
-    /// birth date (closer to a typical child's age), today for an activation date.
     private func defaultDate(for field: DateField) -> Date {
         switch field {
         case .dateOfBirth: Calendar.current.date(byAdding: .year, value: -3, to: today()) ?? today()

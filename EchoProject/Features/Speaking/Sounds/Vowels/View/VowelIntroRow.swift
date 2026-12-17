@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One row on "How it works": picture and a short step.
+// One row of the intro list: icon and short step.
 struct VowelIntroRow: View {
     let step: IntroStep
 

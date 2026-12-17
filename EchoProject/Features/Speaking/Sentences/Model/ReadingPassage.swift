@@ -1,22 +1,14 @@
 import Foundation
 
-/// One word of a passage, as a tappable chip.
+// One tappable word: what is shown, what should be said, and how to say it for the help sheet.
 struct ReadingWord: Identifiable, Hashable {
-    /// Position in the passage (0, 1, 2 …).
     let id: Int
-    /// What is shown, with its punctuation: "morning,".
     let text: String
-    /// What the child should say, cleaned up: "morning". Empty for a lone symbol.
     let spoken: String
-    /// How to say it, for the pronunciation sheet: "MOR-ning".
     let syllables: String
 }
 
-/// A sentence, rhyme or short story to read aloud.
-///
-/// Built from an `ExerciseItem`: `text` is the passage, and each `Option` gives the
-/// syllables for one word (`id` "morning", `label` "MOR-ning"). Words without an
-/// option show the word itself in capitals ("DOG").
+// A passage built from an ExerciseItem; each option gives one word's syllables.
 struct ReadingPassage: Identifiable, Hashable {
     let id: String
     let words: [ReadingWord]
@@ -39,7 +31,6 @@ struct ReadingPassage: Identifiable, Hashable {
         }
     }
 
-    /// The passage from one word onwards, as plain text.
     func text(from index: Int) -> String {
         words.dropFirst(index).map(\.text).joined(separator: " ")
     }

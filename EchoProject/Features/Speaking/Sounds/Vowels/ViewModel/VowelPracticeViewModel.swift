@@ -1,35 +1,19 @@
 import Foundation
 import Observation
 
-/// Vowel sounds: meet a sound friend, then say its sound 3 times to move it home.
-///
-/// Flow per friend: meet → (play) → ready → listening → ready … → reachedGoal.
-/// Each good try moves the friend one stop along the path and lights a star. A try that
-/// doesn't count keeps the friend where it is and marks the next stop "Try this one again",
-/// so nothing earned is ever taken away.
-///
-/// What counts as a good try: the microphone heard a voice for long enough, and the
-/// vowel check (`VowelCheckService`) heard the friend's vowel, not another sound.
-/// Saying "eee" to Plane, or any word, keeps Plane where it is.
+// Runs the sound-friend practice: plays each friend's sound, records tries, and moves the friend on good tries.
 @Observable
 @MainActor
 final class VowelPracticeViewModel {
-    /// Good tries needed to bring a friend home.
     static let triesPerFriend = 3
-    /// Below this loudness (0 ... 1) the recording counts as silence.
     static let voiceThreshold = 0.01
-    /// A try shorter than this doesn't count.
     static let minimumVoiceSeconds: TimeInterval = 0.5
-    /// One try stops recording on its own after this long.
     static let maxRecordingSeconds = 3
 
     let friends: [SoundFriend]
 
-    /// Starts on "Meet Plane": the how-to-play steps are on the shared Before you start
-    /// screen, so there is no second instructions screen here.
     private(set) var phase: VowelPracticePhase = .meet
     private(set) var friendIndex = 0
-    /// Good tries for the current friend (0 ... 3).
     private(set) var goodTries = 0
 
     private let exerciseId: String
@@ -40,7 +24,6 @@ final class VowelPracticeViewModel {
     private let router: AppRouter
     private var totalTries = 0
     private var task: Task<Void, Never>?
-    /// True while a finished try is being checked, so a second tap can't start another.
     private var isChecking = false
 
     init(
@@ -61,16 +44,13 @@ final class VowelPracticeViewModel {
         self.router = router
     }
 
-    // MARK: - Current friend
-
     var friend: SoundFriend { friends[min(friendIndex, friends.count - 1)] }
 
     var isLastFriend: Bool { friendIndex >= friends.count - 1 }
 
-    /// "Sound 1 of 3".
     var positionText: String { "Sound \(friendIndex + 1) of \(friends.count)" }
 
-    /// The two stops before the goal (the goal itself is the third).
+    // Screen state: path stops, progress along the path, and the title and subtitle for each phase.
     var stops: [PathStop] {
         (0..<(Self.triesPerFriend - 1)).map { index in
             if index < goodTries { return .reached }
@@ -79,12 +59,9 @@ final class VowelPracticeViewModel {
         }
     }
 
-    /// 0 at the start of the path, 1 at the goal.
     var pathProgress: Double { Double(goodTries) / Double(Self.triesPerFriend) }
 
     var isMicActive: Bool { phase == .listening }
-
-    // MARK: - Screen text
 
     var title: String {
         switch phase {
@@ -131,11 +108,9 @@ final class VowelPracticeViewModel {
         return quoted.dropLast().joined(separator: ", ") + " and " + (quoted.last ?? "")
     }
 
-    /// Button on the Hooray screen.
     var nextButtonTitle: String { isLastFriend ? "Finish" : "Next sound" }
 
-    // MARK: - Intro and meet
-
+    // Plays the friend's sound with the shared voice, then waits for the child's turn.
     func didTapPlay() {
         task?.cancel()
         phase = .playing
@@ -151,14 +126,11 @@ final class VowelPracticeViewModel {
         phase = .meet
     }
 
-    /// "Listen again" on the try-again screen.
     func didTapListenAgain() {
         task?.cancel()
         task = Task { await playFriendSound() }
     }
 
-    /// Vowels are read from their plain spelling ("ah"), other single sounds ("mmm")
-    /// from IPA; words like "baa" or "beep beep" have no IPA and are read slowly instead.
     private func playFriendSound() async {
         if let spoken = friend.spoken {
             await voice.speak(spoken, slowly: true)
@@ -169,9 +141,7 @@ final class VowelPracticeViewModel {
         }
     }
 
-    // MARK: - Trying
-
-    /// Mic button: starts a try, or ends it early if one is running.
+    // Mic: asks permission, records until tapped again or the time limit, then checks the try.
     func didTapMicrophone() {
         guard !isChecking else { return }
         if phase == .listening {
@@ -197,6 +167,7 @@ final class VowelPracticeViewModel {
         }
     }
 
+    // A good try moves the friend a stop and adds a star; a miss only marks the next stop as try again.
     private func finishTry() async {
         guard phase == .listening, !isChecking else { return }
         isChecking = true
@@ -211,7 +182,7 @@ final class VowelPracticeViewModel {
         phase = goodTries >= Self.triesPerFriend ? .reachedGoal : .ready
     }
 
-    /// A voice, long enough, and the friend's vowel.
+    // Good try: loud and long enough, and for vowels the on-device vowel check must also match.
     private func isGoodTry(_ result: RecordingResult) async -> Bool {
         guard result.peakLevel >= Self.voiceThreshold, result.duration >= Self.minimumVoiceSeconds else {
             return false
@@ -220,8 +191,7 @@ final class VowelPracticeViewModel {
         return await vowelCheck.check(result, expecting: friend.ipa).isMatch
     }
 
-    // MARK: - Moving on
-
+    // Moves to the next friend, or to the finished screen after the last one.
     func didTapNext() {
         if isLastFriend {
             phase = .finished
@@ -232,18 +202,18 @@ final class VowelPracticeViewModel {
         }
     }
 
-    /// "Done" on the last screen: saves the result and returns to the Sounds list.
+    // Saves the score (good tries out of all tries) and returns to where the practice was started.
     func didTapDone() {
         let goodTotal = friends.count * Self.triesPerFriend
         _ = progress.finish(exerciseId: exerciseId, correct: goodTotal, total: max(totalTries, goodTotal))
         router.leavePractice()
     }
 
-    /// Back button: asks "Leave this practice?" using the shared overlay.
     func didTapBack() {
         router.presentLeavePractice()
     }
 
+    // Stops the voice and any recording when the screen goes away.
     func onDisappear() {
         task?.cancel()
         voice.stop()

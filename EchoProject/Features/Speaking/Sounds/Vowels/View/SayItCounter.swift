@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "★★☆ 2 of 3": good tries so far for the current friend.
+// Stars showing good tries so far for the current friend.
 struct SayItCounter: View {
     let count: Int
     let total: Int

@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// A 46 pt pill for one answer: white with a border when idle, blue when chosen,
-/// and slightly pressed in while touched.
+// Look of an answer button, including its selected state.
 struct AnswerOptionButtonStyle: ButtonStyle {
     let isSelected: Bool
 
@@ -10,7 +9,7 @@ struct AnswerOptionButtonStyle: ButtonStyle {
             .echoFont(.supporting, .semibold)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
-            .padding(.horizontal, 10)   // "Sometimes" keeps clear of the pill's edges
+            .padding(.horizontal, 10)
             .foregroundStyle(isSelected ? EchoColor.textOnAccent : EchoColor.textPrimary)
             .frame(maxWidth: .infinity, minHeight: 46)
             .background(isSelected ? EchoColor.accent : .white.opacity(0.9), in: Capsule())

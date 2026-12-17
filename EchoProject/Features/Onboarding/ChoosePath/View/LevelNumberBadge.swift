@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A level number in a light blue circle, e.g. ③.
+// Small numbered circle for a level.
 struct LevelNumberBadge: View {
     let number: Int
 

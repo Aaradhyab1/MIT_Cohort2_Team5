@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The card at the top of each Progress screen. Uses the same `echoCard()` surface as
-/// the Listening and Speaking home tiles, so every tab looks alike.
+// Glass card surface used on the Progress screens.
 struct ProgressGlassCard<Content: View>: View {
     @ViewBuilder let content: Content
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One segment per level: full for finished levels, part-filled for the current one.
+// Bar split into one segment per level.
 struct LevelSegmentsBar: View {
     let level: ProgressLevel
     let tint: Color

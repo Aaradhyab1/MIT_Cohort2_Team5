@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// The white card with the passage, one tappable chip per word.
-/// Figma: "Paragraph / Tap a word for pronunciation" (354 wide, 16 padding, 20 radius).
+// The passage card with one tappable chip per word, coloured by the reading progress.
 struct ReadingPassageCard: View {
     let words: [ReadingWord]
     let highlight: (ReadingWord) -> WordHighlight
@@ -29,8 +28,7 @@ struct ReadingPassageCard: View {
     }
 }
 
-/// One word: 44 pt tall, 6 pt corners. Light blue before it is read (so it looks tappable),
-/// darker blue while it is being read, then green if said right or red if not.
+// One word chip; tapping it opens the pronunciation sheet.
 private struct WordChip: View {
     let word: ReadingWord
     let highlight: WordHighlight
@@ -71,8 +69,7 @@ private struct WordChip: View {
     }
 }
 
-/// Lays words out left to right and wraps to a new line when the row is full,
-/// like text in a book.
+// Wraps word chips onto new lines like text in a book.
 struct WordFlowLayout: Layout {
     var spacing: CGFloat = 2
 
@@ -121,16 +118,10 @@ struct WordFlowLayout: Layout {
     }
 }
 
-/// Colours from the Figma reading frames.
 enum SentencesStyle {
-    /// "Tap any word…" hint, #2563EB.
     static let hint = Color(hex: 0x2563EB)
-    /// Words already read, #A3E6C1.
     static let read = Color(hex: 0xA3E6C1)
-    /// The word being read now, #A8D4FF.
     static let current = Color(hex: 0xA8D4FF)
-    /// Words not reached yet: a light blue box, so every word looks tappable, #DCEBFF.
     static let untouched = Color(hex: 0xDCEBFF)
-    /// Words not said correctly yet, soft red #F8C4C4.
     static let incorrect = Color(hex: 0xF8C4C4)
 }

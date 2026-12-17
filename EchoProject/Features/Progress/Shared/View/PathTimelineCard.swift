@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// "The listening path" / "The speaking path": every level as a vertical timeline.
+// Vertical timeline of every level in the track.
 struct PathTimelineCard: View {
     let steps: [ProgressPathStep]
     let tint: Color

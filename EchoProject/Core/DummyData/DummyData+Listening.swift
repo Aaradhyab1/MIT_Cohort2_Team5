@@ -1,8 +1,7 @@
 import Foundation
 
+// Listening levels 1–4 and their exercises: Detection, Differentiation, Identification and Comprehension.
 extension DummyData {
-
-    // MARK: - Levels
 
     static let listeningLevels: [Level] = [
         Level(
@@ -10,7 +9,7 @@ extension DummyData {
             track: .listening,
             order: 1,
             title: "Detection",
-            subtitle: "Notice when a sound is there",               // TODO(copy)
+            subtitle: "Notice when a sound is there",
             illustration: "level_detection",
             exerciseIds: [
                 "detection.hide-and-seek.animal",
@@ -24,7 +23,7 @@ extension DummyData {
             track: .listening,
             order: 2,
             title: "Differentiation",
-            subtitle: "Tell sounds apart",                          // TODO(copy)
+            subtitle: "Tell sounds apart",
             illustration: "level_differentiation",
             exerciseIds: [
                 "differentiation.odd-sound-out",
@@ -41,7 +40,7 @@ extension DummyData {
             track: .listening,
             order: 3,
             title: "Identification",
-            subtitle: "Identify the sound you hear",                    // TODO(copy)
+            subtitle: "Identify the sound you hear",
             illustration: "level_identification",
             exerciseIds: [
                 "identification.animals",
@@ -55,7 +54,7 @@ extension DummyData {
             track: .listening,
             order: 4,
             title: "Comprehension",
-            subtitle: "Understand stories and instructions",        // TODO(copy)
+            subtitle: "Understand stories and instructions",
             illustration: "level_comprehension",
             exerciseIds: [
                 "comprehension.story.cat-and-bird",
@@ -68,8 +67,6 @@ extension DummyData {
         )
     ]
 
-    // MARK: - Exercises
-
     static let listeningExercises: [Exercise] = detection + differentiation + identification + comprehension
 
     private static let detection: [Exercise] = [
@@ -78,7 +75,7 @@ extension DummyData {
             levelId: "listening.detection",
             type: .listenAndRespond,
             title: "Listen for the Animal",
-            summary: "Find the hidden animal by its sound",         // TODO(copy)
+            summary: "Find the hidden animal by its sound",
             collection: "Story Hide & Seek",
             illustration: "ex_hide-and-seek-animal",
             items: [
@@ -103,12 +100,11 @@ extension DummyData {
             levelId: "listening.detection",
             type: .listenAndRespond,
             title: "Hear the Doorbell",
-            summary: "Who is at the door?",                         // TODO(copy)
+            summary: "Who is at the door?",
             collection: "Story Hide & Seek",
             illustration: "ex_hide-and-seek-doorbell",
             items: [
                 listenItem("doorbell-1", sound: "doorbell"),
-                // Silent round: nothing plays, so "I didn't hear it" is the right answer.
                 ExerciseItem(id: "doorbell-2", prompt: "Did you hear it?")
             ]
         ),
@@ -117,7 +113,7 @@ extension DummyData {
             levelId: "listening.detection",
             type: .listenAndRespond,
             title: "Spot the Clap",
-            summary: "Listen for a clap",                           // TODO(copy)
+            summary: "Listen for a clap",
             collection: "Story Hide & Seek",
             illustration: "ex_hide-and-seek-clap",
             items: [listenItem("clap-1", sound: "clap"), listenItem("clap-2", sound: "clap-soft")]
@@ -127,7 +123,7 @@ extension DummyData {
             levelId: "listening.detection",
             type: .listenAndRespond,
             title: "Catch the Drumbeat",
-            summary: "Listen for the drum",                         // TODO(copy)
+            summary: "Listen for the drum",
             collection: "Story Hide & Seek",
             illustration: "ex_hide-and-seek-drumbeat",
             items: [listenItem("drum-1", sound: "drum"), listenItem("drum-2", sound: "drum-soft")]
@@ -153,64 +149,62 @@ extension DummyData {
             levelId: "listening.differentiation",
             type: .oddOneOut,
             title: "Loud or Soft",
-            summary: "Find the softer sound",                       // TODO(copy)
+            summary: "Find the softer sound",
             collection: "Which One Sounds Different",
             illustration: "ex_loud-or-soft",
-            items: [oddOneOutItem("loud-1", prompt: "Which one is softer?", odd: .zoe)]   // TODO(copy)
+            items: [oddOneOutItem("loud-1", prompt: "Which one is softer?", odd: .zoe)]
         ),
         Exercise(
             id: "differentiation.high-or-low",
             levelId: "listening.differentiation",
             type: .oddOneOut,
             title: "High or Low",
-            summary: "Find the higher sound",                       // TODO(copy)
+            summary: "Find the higher sound",
             collection: "Which One Sounds Different",
             illustration: "ex_high-or-low",
-            items: [oddOneOutItem("pitch-1", prompt: "Which one is higher?", odd: .mia)]  // TODO(copy)
+            items: [oddOneOutItem("pitch-1", prompt: "Which one is higher?", odd: .mia)]
         ),
         Exercise(
             id: "differentiation.fast-or-slow",
             levelId: "listening.differentiation",
             type: .oddOneOut,
             title: "Fast or Slow",
-            summary: "Find the faster sound",                       // TODO(copy)
+            summary: "Find the faster sound",
             collection: "Which One Sounds Different",
             illustration: "ex_fast-or-slow",
-            items: [oddOneOutItem("tempo-1", prompt: "Which one is faster?", odd: .leo)]  // TODO(copy)
+            items: [oddOneOutItem("tempo-1", prompt: "Which one is faster?", odd: .leo)]
         ),
         Exercise(
             id: "differentiation.beat-match",
             levelId: "listening.differentiation",
             type: .oddOneOut,
             title: "Beat Match",
-            summary: "Same beat or different?",                     // TODO(copy)
+            summary: "Same beat or different?",
             illustration: "ex_beat-match",
-            items: [oddOneOutItem("beat-1", prompt: "Which beat is different?", odd: .zoe)]  // TODO(copy)
+            items: [oddOneOutItem("beat-1", prompt: "Which beat is different?", odd: .zoe)]
         ),
         Exercise(
             id: "differentiation.rhythm-match",
             levelId: "listening.differentiation",
             type: .oddOneOut,
             title: "Rhythm Match",
-            summary: "Same rhythm or different?",                   // TODO(copy)
+            summary: "Same rhythm or different?",
             illustration: "ex_rhythm-match",
-            items: [oddOneOutItem("rhythm-1", prompt: "Which rhythm is different?", odd: .mia)]  // TODO(copy)
+            items: [oddOneOutItem("rhythm-1", prompt: "Which rhythm is different?", odd: .mia)]
         ),
         Exercise(
             id: "differentiation.speech-sound-differences",
             levelId: "listening.differentiation",
             type: .oddOneOut,
             title: "Speech Sound Differences",
-            summary: "Hear the difference between speech sounds",   // TODO(copy)
+            summary: "Hear the difference between speech sounds",
             illustration: "ex_speech-sound-differences",
-            items: [oddOneOutItem("speech-1", prompt: "Which word is different?", odd: .leo)]  // TODO(copy)
+            items: [oddOneOutItem("speech-1", prompt: "Which word is different?", odd: .leo)]
         )
     ]
 
-    /// Instruments on the meadow, in Figma order: guitar, drums (back), flute, harmonium (front).
     private static let instruments = ["guitar", "drums", "flute", "harmonium"]
     private static let instrumentSounds = ["drums": "drum"]
-    /// Animals on the meadow, in Figma order: cow, goat (back), lion, elephant (front).
     private static let animals = ["cow", "goat", "lion", "elephant"]
 
     private static let identification: [Exercise] = [
@@ -219,11 +213,9 @@ extension DummyData {
             levelId: "listening.identification",
             type: .pictureChoice,
             title: "Instruments",
-            summary: "Which instrument is playing?",                // TODO(copy)
+            summary: "Which instrument is playing?",
             illustration: "ex_instruments",
             items: [
-                // Figma "08 · Level 3 — Instruments". Sounds: Resources/Audio/<instrument>.mp3
-                // (harmonium.mp3 is still to come; until then it just waits 2 s).
                 pictureItem("instruments-1", answer: "drums", choices: instruments,
                             prompt: "Which instrument did you hear?", sounds: instrumentSounds),
                 pictureItem("instruments-2", answer: "flute", choices: instruments,
@@ -235,11 +227,9 @@ extension DummyData {
             levelId: "listening.identification",
             type: .pictureChoice,
             title: "Animals",
-            summary: "Which animal made that sound?",               // TODO(copy)
+            summary: "Which animal made that sound?",
             illustration: "ex_animals",
             items: [
-                // Figma "09 · Level 3 — Animals": cow first, then elephant.
-                // Sounds: Resources/Audio/<animal>.mp3 (still to come; until then it just waits 2 s).
                 pictureItem("animals-1", answer: "cow", choices: animals,
                             prompt: "Which animal did you hear?"),
                 pictureItem("animals-2", answer: "elephant", choices: animals,
@@ -251,10 +241,10 @@ extension DummyData {
             levelId: "listening.identification",
             type: .pictureChoice,
             title: "Nature",
-            summary: "Which sound from nature is it?",              // TODO(copy)
+            summary: "Which sound from nature is it?",
             illustration: "ex_nature",
             items: [
-                pictureItem("nature-1", answer: "rain", choices: ["rain", "thunder", "wind", "birds"])   // TODO(copy)
+                pictureItem("nature-1", answer: "rain", choices: ["rain", "thunder", "wind", "birds"])
             ]
         ),
         Exercise(
@@ -262,10 +252,10 @@ extension DummyData {
             levelId: "listening.identification",
             type: .pictureChoice,
             title: "Objects",
-            summary: "Which object made that sound?",               // TODO(copy)
+            summary: "Which object made that sound?",
             illustration: "ex_objects",
             items: [
-                pictureItem("objects-1", answer: "clock", choices: ["clock", "phone", "car", "bell"])    // TODO(copy)
+                pictureItem("objects-1", answer: "clock", choices: ["clock", "phone", "car", "bell"])
             ]
         )
     ]

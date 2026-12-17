@@ -1,28 +1,18 @@
 import CoreGraphics
 
-/// Where each picture of an Identification exercise stands on the meadow.
-///
-/// Every position is in the 402 × 874 Figma frame (iPhone 16 Pro), measured from the
-/// top-left corner. The View scales the whole meadow to fill the screen, so the
-/// pictures stay on the grass on every iPhone size.
-/// Figma: edit_cl › 08 · Level 3 — Instruments, 09 · Level 3 — Animals.
+// Where each picture stands on the meadow for each Identification exercise.
 struct IdentificationScene {
-    /// What a picture stands on: instruments sit on cream mats, animals cast a soft shadow.
     enum Ground {
         case mat(CGRect)
         case shadow(CGRect)
     }
 
-    /// One picture on the meadow.
     struct Slot {
-        /// Asset name of the picture. Nil until the art is drawn; the mat then shows the name.
         let art: String?
         let artFrame: CGRect
         let ground: Ground
-        /// Centre of the name label on the "Meet the …" learning screen.
         let labelCenter: CGPoint
 
-        /// A picture standing on a mat; the label sits just under the mat.
         init(art: String?, artFrame: CGRect, mat: CGRect) {
             self.art = art
             self.artFrame = artFrame
@@ -30,7 +20,6 @@ struct IdentificationScene {
             self.labelCenter = CGPoint(x: mat.midX, y: mat.maxY + 20)
         }
 
-        /// A picture standing straight on the grass with a soft shadow under its feet.
         init(art: String, artFrame: CGRect, shadow: CGRect, labelCenter: CGPoint) {
             self.art = art
             self.artFrame = artFrame
@@ -39,17 +28,11 @@ struct IdentificationScene {
         }
     }
 
-    /// Size of the Figma frame all positions are measured in.
     static let canvasSize = CGSize(width: 402, height: 874)
 
-    /// "instrument" in "Tap the instrument you heard."
     let noun: String
-    /// Plays a "Meet the …" step first, where the child hears every sound once.
     var teachesSounds = false
-    /// Keyed by the option id from the exercise item, e.g. "drums".
     let slots: [String: Slot]
-
-    // MARK: - Scenes
 
     static func forExercise(_ exerciseId: String, optionIds: [String]) -> IdentificationScene {
         switch exerciseId {
@@ -59,9 +42,6 @@ struct IdentificationScene {
         }
     }
 
-    /// The four mats, in reading order: top-left, top-right, bottom-left, bottom-right.
-    /// The front row sits 32 pt higher than in Figma, so the "Start exercise" button
-    /// doesn't touch the flute and harmonium.
     private static let mats: [CGRect] = [
         CGRect(x: 38, y: 556, width: 140, height: 34),
         CGRect(x: 212, y: 556, width: 160, height: 34),
@@ -69,7 +49,6 @@ struct IdentificationScene {
         CGRect(x: 212, y: 696, width: 160, height: 34)
     ]
 
-    /// Instruments: guitar and drums at the back, flute and harmonium at the front.
     static let instruments = IdentificationScene(
         noun: "instrument",
         teachesSounds: true,
@@ -85,7 +64,6 @@ struct IdentificationScene {
         ]
     )
 
-    /// Animals: cow and goat at the back, lion and elephant at the front, standing on the grass.
     static let animals = IdentificationScene(
         noun: "animal",
         teachesSounds: true,
@@ -109,8 +87,6 @@ struct IdentificationScene {
         ]
     )
 
-    /// Exercises whose art isn't drawn yet (Nature, Objects): the same four mats,
-    /// each showing the option's name, so the game can still be played.
     static func placeholder(optionIds: [String]) -> IdentificationScene {
         var slots: [String: Slot] = [:]
         for (index, id) in optionIds.prefix(mats.count).enumerated() {

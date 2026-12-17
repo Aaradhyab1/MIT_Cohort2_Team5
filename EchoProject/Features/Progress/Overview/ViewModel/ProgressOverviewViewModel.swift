@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+// Loads the overview report from the report service and opens the Listening or Speaking details.
 @Observable
 @MainActor
 final class ProgressOverviewViewModel {
@@ -13,8 +14,6 @@ final class ProgressOverviewViewModel {
         self.service = service
         self.router = router
     }
-
-    // MARK: - Shown on screen
 
     var streakText: String {
         guard let week = state.value?.week else { return "" }
@@ -34,10 +33,7 @@ final class ProgressOverviewViewModel {
         "\(path.level.completedLevels) of \(path.level.total) levels complete"
     }
 
-    // MARK: - User actions
-
     func load() async {
-        // Always refetch: results change after every game (and with the demo switcher).
         await fetch()
     }
 
@@ -52,8 +48,6 @@ final class ProgressOverviewViewModel {
         state = .loading
         await fetch()
     }
-
-    // MARK: - Private
 
     private func fetch() async {
         do {

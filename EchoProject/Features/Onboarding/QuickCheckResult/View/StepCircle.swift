@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One step: a 28 pt circle with its number, light blue once reached.
+// One numbered step circle, reached or pending.
 struct StepCircle: View {
     let text: String
     let isReached: Bool

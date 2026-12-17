@@ -1,8 +1,6 @@
 import SwiftUI
 
-/// Dimmed full-screen layer with the "Leave this practice?" card in the middle.
-/// Figma: "Overlay — Leave this practice" / "Identification / Leave practice".
-/// Shown by RootView in a ZStack above every tab.
+// Overlay: "Leave this practice?" with Keep practising and Leave, drawn above the whole app.
 struct LeavePracticeOverlay: View {
     @State private var vm: LeavePracticeViewModel
 
@@ -12,7 +10,6 @@ struct LeavePracticeOverlay: View {
 
     var body: some View {
         ZStack {
-            // Dims the exercise behind; tapping it does nothing, the child must choose.
             EchoColor.scrim
                 .ignoresSafeArea()
 

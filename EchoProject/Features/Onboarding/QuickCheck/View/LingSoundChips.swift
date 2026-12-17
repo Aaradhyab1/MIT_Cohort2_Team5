@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The six Ling sounds as round chips (question 6). Tap to mark the ones the child knows.
+// Tappable chips for the Ling sounds question, where several can be selected.
 struct LingSoundChips: View {
     let choices: [String]
     let isSelected: (String) -> Bool

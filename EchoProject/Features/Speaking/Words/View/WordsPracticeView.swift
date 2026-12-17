@@ -1,122 +1,117 @@
 import SwiftUI
-import UIKit    // UIApplication.openSettingsURLString
+import UIKit
 
-/// Words practice with real speech checking. 
-/// Draws one layout per `WordsPracticePhase`; all decisions live in WordsPracticeViewModel.
+// Screen: hear a word, record it, and see whether it was said right.
 struct WordsPracticeView: View {
-    @State private var vm: WordsPracticeViewModel /* Stores the screen’s view model in vm. @State tells SwiftUI to keep track of changes that affect this view. private means other code shouldn’t access this property directly. var declares a property that can change. */
+    @State private var vm: WordsPracticeViewModel
     
-    @Environment(\.openURL) private var openURL /* Gets SwiftUI’s openURL action from the environment and stores it in openURL. The screen uses it to open Settings. */
+    @Environment(\.openURL) private var openURL
 
-    init(vm: WordsPracticeViewModel) /* Defines how to create this screen. Whoever creates it must provide a WordsPracticeViewModel. */ {
+    init(vm: WordsPracticeViewModel)  {
         
-        _vm = State(initialValue: vm) /* Puts the provided view model into the @State property. The underscore accesses the property wrapper itself, so it can be initialized. */
+        _vm = State(initialValue: vm)
         
     }
 
+    // "Word x" sits in the nav bar; speech recognition is prepared when the screen appears.
     var body: some View {
-        practiceView /// Uses the layout defined later in the file.
+        practiceView
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .echoExerciseBackground()
-            .exerciseChrome(showsBack: !isFinished, onBack: vm.didTapBack) /* Adds shared exercise navigation elements. showsBack: !isFinished means show the back button unless the practice is finishe. onBack: vm.didTapBack tells the back button to call the view model’s didTapBack method when tapped. */
+            .exerciseChrome(showsBack: !isFinished, onBack: vm.didTapBack)
             .toolbar {
-                // "Word 1" in the navigation bar, on the same line as the back chevron.
                 if !isFinished {
                     ToolbarItem(placement: .topBarTrailing) {
                         Text(vm.positionText)
                             .echoFont(.body, .bold)
                             .foregroundStyle(EchoColor.textPrimary)
-                            .fixedSize() /// Sets the text’s font, color, and sizing behavior. These affect how the word position looks.
+                            .fixedSize()
                     }
-                    .sharedBackgroundVisibility(.hidden)   // plain text, no glass bubble
+                    .sharedBackgroundVisibility(.hidden)
                 }
             }
-            .task { await vm.onAppear() } /// When SwiftUI starts showing this view, it runs vm.onAppear(). await means this call may need to wait while speech preparation finishes.
+            .task { await vm.onAppear() }
             
-            .onDisappear { vm.stopAll() } /// When this view disappears, it asks the view model to stop ongoing work, such as recording or speech playback.
+            .onDisappear { vm.stopAll() }
         
     }
 
     private var isFinished: Bool {
-        if case .finished = vm.phase { return true } /// Checks whether the current phase is .finished. If it is, the value is true.
+        if case .finished = vm.phase { return true }
         
         return false
     }
 
-    // Practice
-
-    private var practiceView: some View { /// Defines the main screen layout as a private view property
+    // Word, character, the control for the current step, and the bottom buttons.
+    private var practiceView: some View {
 
         VStack(spacing: EchoSpacing.l) {
-            SpeakingHeader(title: vm.word, subtitle: vm.instruction) /// Shows a header. The current word becomes the title, and the current instruction becomes the subtitle.
+            SpeakingHeader(title: vm.word, subtitle: vm.instruction)
             
             SpeakingAvatar(imageName: "img_mia_calling", size: 200)
             
-            middle /// Shows the control appropriate for the current practice phase. The middle property is defined below.
+            middle
             
-            Spacer(minLength: 0) /// Adds flexible empty space
+            Spacer(minLength: 0)
             
-            bottomButtons /// Shows the buttons appropriate for the current phase.
+            bottomButtons
         }
         .padding(.horizontal, EchoSpacing.screenHorizontal)
-        // "Record" / "Next word" sit right on the safe area's bottom edge, just above the
-        // home indicator: 16 pt lower than before, where they looked too high.
     }
 
-    /// The control under the character, which changes with each step.
+    @ViewBuilder
     
-    @ViewBuilder /// Defines a private view property that can return different views. @ViewBuilder allows the branches below to produce different SwiftUI layouts
-    
+    // Control under the character: play, pause, mic, stop, recording replay, or the sound chips.
     private var middle: some View {
         
-        switch vm.phase { /// Checks the current practice phase and chooses what to show
+        switch vm.phase {
         
-        case .preparing, .checking: /// While speech is preparing or checking the recording, show a large progress indicator
+        case .preparing, .checking:
             ProgressView()
                 .controlSize(.large)
         
-        case .listen: /// In the listen phase, show a Play button. Tapping it calls vm.didTapPlay
+        case .listen:
             SpeakingControlButton(control: .play, label: "Play", action: vm.didTapPlay)
         
-        case .playing: /// While the word is being spoken, show a Pause button. Tapping it calls vm.didTapPause.
+        case .playing:
             SpeakingControlButton(control: .pause, action: vm.didTapPause)
         
-        case .listened: /// After the child has heard the word, show a button to hear it again.
+        case .listened:
             SpeakingReplayButton(label: "Listen Again", action: vm.didTapPlay)
         
-        case .readyToRecord, .noVoice, .recordingFailed: /// In these phases, show a microphone button so the child can start recording or try again.
+        case .readyToRecord, .noVoice, .recordingFailed:
             SpeakingControlButton(control: .microphone, action: vm.didTapMicrophone)
         
-        case .notUnderstood: /// If something was recorded but the app could not understand it, show a control for replaying the recording.
+        case .notUnderstood:
             RecordingReplayRow(duration: vm.recordingDuration, isPlaying: vm.isPlayingRecording,
                                action: vm.didTapPlayRecording)
-                .frame(maxWidth: 220)   // compact pill, not full width
+                .frame(maxWidth: 220)
        
-        case .recording: /// While recording, show a Stop button and a waveform animation.
+        case .recording:
             SpeakingControlButton(control: .stop, action: vm.didTapStop)
             RecordingWaveform()
         
-        case .result(.correct): /// This branch applies when the phase is a result and the verdict is correct.
+        case .result(.correct):
             RecordingReplayRow(duration: vm.recordingDuration, isPlaying: vm.isPlayingRecording,
                                action: vm.didTapPlayRecording)
-                .frame(maxWidth: 220)   // compact pill, not full width
+                .frame(maxWidth: 220)
             heardLabel
         
-        case .result: /// This branch handles other results, such as close or incorrect.
+        case .result:
             SpeakingReplayButton(label: "Retry", action: vm.didTapTryAgain)
             heardLabel
         
-        case .help, .guidedHelp: /// Use this branch while pronunciation help is being shown or spoken aloud.
+        case .help, .guidedHelp:
             SoundChipsCard(chips: vm.soundChips, hint: vm.hint,
                            highlightedIndex: vm.highlightedSoundIndex, onTapChip: vm.didTapSound)
         
-        case .micDenied, .unavailable, .finished: /// For these phases, show no middle control.
+        case .micDenied, .unavailable, .finished:
             EmptyView()
         }
     }
 
     @ViewBuilder
-    private var heardLabel: some View { /// Defines a small view for the recognized words.
+    private var heardLabel: some View {
         if let heard = vm.heardDescription {
             Text(heard)
                 .echoFont(.supporting)
@@ -124,10 +119,9 @@ struct WordsPracticeView: View {
         }
     }
 
-    // Bottom buttons
-
     @ViewBuilder
-    private var bottomButtons: some View { /// Defines the bottom-button area. It can show different buttons depending on the phase.
+    // Bottom buttons per step; Hear pronunciation only after a wrong answer, in reserved space.
+    private var bottomButtons: some View {
         VStack(spacing: EchoSpacing.buttonStack) {
             switch vm.phase {
             
@@ -164,9 +158,6 @@ struct WordsPracticeView: View {
                 EmptyView()
             }
         }
-        // Room for two buttons is always kept, with the main button at the top. So
-        // "Hear pronunciation" (shown only after a wrong answer) appears in space that is
-        // already there: the main button and everything above it never move.
         .frame(minHeight: EchoSize.buttonHeight * 2 + EchoSpacing.buttonStack, alignment: .top)
         .padding(.horizontal, 40)
     }

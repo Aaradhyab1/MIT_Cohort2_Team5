@@ -1,9 +1,6 @@
 import SwiftUI
 
-/// Temporary stand-in for a screen that has not been built yet.
-///
-/// Every route shows one until its real screen is implemented, so the app can be
-/// navigated end to end from the start. Delete once no route uses it.
+// Simple stand-in screen for features that are not built yet.
 struct PlaceholderScreen: View {
     let title: String
     var note: String? = nil

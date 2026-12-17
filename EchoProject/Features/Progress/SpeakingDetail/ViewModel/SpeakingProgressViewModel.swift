@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 
+// Loads the Speaking report, with loading, error and retry states.
 @Observable
 @MainActor
 final class SpeakingProgressViewModel {
@@ -14,19 +15,14 @@ final class SpeakingProgressViewModel {
         self.router = router
     }
 
-    // MARK: - Shown on screen
-
     var chipText: String {
         guard let level = state.value?.level else { return "" }
         return "Level \(level.number) of \(level.total)"
     }
 
-    /// The day with the most new words, highlighted in the chart.
     var bestDayId: Int? {
         state.value?.dailyWords.filter { $0.value != nil }.max { ($0.value ?? 0) < ($1.value ?? 0) }?.id
     }
-
-    // MARK: - User actions
 
     func load() async {
         if state.value != nil { return }
@@ -37,8 +33,6 @@ final class SpeakingProgressViewModel {
         state = .loading
         await fetch()
     }
-
-    // MARK: - Private
 
     private func fetch() async {
         do {

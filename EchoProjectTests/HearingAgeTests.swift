@@ -2,6 +2,7 @@ import Foundation
 import Testing
 @testable import EchoProject
 
+// Hearing age from the device activation date.
 @MainActor
 struct HearingAgeTests {
     private let now = Date()
