@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: "Great start!"; the steps light up to the recommended level, then Continue appears.

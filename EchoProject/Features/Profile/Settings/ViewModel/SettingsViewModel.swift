@@ -1,6 +1,4 @@
-// Foundation: for Bundle and UserDefaults.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Toggles are saved to UserDefaults; Reset clears all progress after confirmation.

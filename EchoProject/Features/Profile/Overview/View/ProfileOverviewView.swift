@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: parent profile, opened from the home profile button; the child's details and current skills, plus Settings.

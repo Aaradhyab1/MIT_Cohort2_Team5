@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: result after each passage, with the accuracy ring and Try again or Next sentence.

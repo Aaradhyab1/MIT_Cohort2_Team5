@@ -1,6 +1,4 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
-// UIKit: for UIApplication (opening Settings).
 import UIKit
 
 // Screen: hear a word, record it, and see whether it was said right.

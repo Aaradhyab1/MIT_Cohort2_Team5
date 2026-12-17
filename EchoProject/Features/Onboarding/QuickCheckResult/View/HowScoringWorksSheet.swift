@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Sheet explaining answer points and which scores lead to each level.

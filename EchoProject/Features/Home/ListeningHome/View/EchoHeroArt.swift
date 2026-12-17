@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Echo the elephant artwork for the home hero card.

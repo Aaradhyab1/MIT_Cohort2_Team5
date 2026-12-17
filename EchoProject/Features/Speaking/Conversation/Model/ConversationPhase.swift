@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Every state of the Conversation screen; the View draws one layout per phase.

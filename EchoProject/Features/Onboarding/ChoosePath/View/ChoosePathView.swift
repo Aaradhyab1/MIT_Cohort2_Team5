@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: choose how to start; take the Quick Check or pick a level yourself; the info button explains the levels.

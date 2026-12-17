@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // The three vowel friends (plane, owl, mouse) used in Vowel sounds.

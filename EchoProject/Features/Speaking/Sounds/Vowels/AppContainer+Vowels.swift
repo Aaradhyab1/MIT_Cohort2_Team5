@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Builds the sound-friend practice for every Sounds exercise, picking that exercise's friends.

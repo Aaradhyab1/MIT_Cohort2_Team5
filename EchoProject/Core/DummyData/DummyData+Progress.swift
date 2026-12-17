@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Fixed sample reports for the Progress tab, used where real history doesn't exist yet.

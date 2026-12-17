@@ -1,4 +1,3 @@
-// AVFoundation: audio and speech, via AVAudioSession, AVSpeechSynthesizer, AVSpeechUtterance and AVAudioPCMBuffer.
 import AVFoundation
 
 // Reads stories with the iPhone voice, one sentence at a time, so it can pause and jump to any sentence.

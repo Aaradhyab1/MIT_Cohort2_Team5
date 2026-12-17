@@ -1,6 +1,4 @@
-// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
-// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
 // Conversation role-play: matching spoken answers to choices and the turn-by-turn flow.

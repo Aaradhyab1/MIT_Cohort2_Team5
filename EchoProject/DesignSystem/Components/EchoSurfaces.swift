@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Card surfaces: the standard translucent card and the larger hero card.

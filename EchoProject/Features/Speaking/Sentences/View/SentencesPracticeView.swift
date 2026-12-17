@@ -1,6 +1,4 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
-// UIKit: for UIApplication (opening Settings).
 import UIKit
 
 // Screen: read a passage aloud while words light up; shows the completion view once a passage is scored.

@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Sheet for a tapped word: the word, how to say it, and a button to hear it slowly.

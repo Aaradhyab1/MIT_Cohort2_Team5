@@ -1,4 +1,3 @@
-// SwiftUI: the Shape and Path used to draw the line.
 import SwiftUI
 
 // The path line, drawn dashed ahead and solid behind the friend.

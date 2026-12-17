@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: the exercises in one collection, e.g. Stories or Hide & Seek, as tappable cards.

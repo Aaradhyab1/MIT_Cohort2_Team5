@@ -1,6 +1,4 @@
-// Foundation: for Date.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Builds Speaking home from content and progress, and routes each card to its library or How to play screen.

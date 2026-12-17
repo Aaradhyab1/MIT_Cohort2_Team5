@@ -1,8 +1,5 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// CoreGraphics: for CGPoint and CGRect.
 import CoreGraphics
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Plays each picture's sound once automatically, lets the child replay them, then hands over to the game.

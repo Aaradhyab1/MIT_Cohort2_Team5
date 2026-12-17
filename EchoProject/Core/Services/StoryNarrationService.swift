@@ -1,4 +1,3 @@
-// Foundation: for TimeInterval.
 import Foundation
 
 // What the narrator reports while reading a story.

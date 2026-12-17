@@ -1,8 +1,5 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
-// AVFoundation: audio and speech, via AVPlayerLayer, AVQueuePlayer and AVPlayerLooper.
 import AVFoundation
-// UIKit: for UIView, UIColor and UIViewRepresentable.
 import UIKit
 
 // Plays a short bundled video on a silent loop, e.g. animated hero art.

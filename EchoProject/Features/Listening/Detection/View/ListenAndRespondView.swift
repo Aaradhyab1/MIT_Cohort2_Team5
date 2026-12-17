@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Detection (Hide & Seek); play a sound, answer "I heard it" or not, then see what was hiding.

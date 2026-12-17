@@ -1,4 +1,3 @@
-// Foundation: for Date, UUID and Calendar.
 import Foundation
 
 // Two demo children with different histories, so demos can show both a confident and a struggling child.

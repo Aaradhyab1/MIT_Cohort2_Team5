@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Question 1, drag the story's events into the right order (or watch the tutorial).

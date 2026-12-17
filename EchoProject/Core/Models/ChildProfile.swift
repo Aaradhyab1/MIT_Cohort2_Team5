@@ -1,4 +1,3 @@
-// Foundation: for Date and UUID.
 import Foundation
 
 // The child's hearing aid or implant, chosen during onboarding.

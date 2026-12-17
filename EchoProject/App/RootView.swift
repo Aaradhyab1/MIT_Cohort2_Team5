@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Top-level screen: onboarding until it is done, then the tab bar; draws shared overlays on top of both.

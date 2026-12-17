@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Exercise card in libraries: art, title, a meta line and an optional tag; tapping it runs its action.

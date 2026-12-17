@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: animated "How to play" demo for Ordering, opened from the question's How to play pill.

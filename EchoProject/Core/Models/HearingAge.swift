@@ -1,4 +1,3 @@
-// Foundation: for Date and Calendar.
 import Foundation
 
 // Works out how long the child has been hearing with their device, from the activation date.

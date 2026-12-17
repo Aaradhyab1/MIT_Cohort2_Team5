@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: every exercise in a level, grouped into sections; tapping one opens its How to play screen.

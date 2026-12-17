@@ -1,6 +1,4 @@
-// Foundation: for NSAttributedString.
 import Foundation
-// AVFoundation: audio and speech, via AVSpeechSynthesizer and AVSpeechUtterance.
 import AVFoundation
 
 // Says a word, line or single sound aloud and returns when it has finished.

@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Shared colours for the story questions: card fills, correct and incorrect marks, and matching lines.

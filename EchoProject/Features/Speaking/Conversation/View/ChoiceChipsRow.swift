@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // The 2 to 3 choices as pills; the one the child said is outlined.

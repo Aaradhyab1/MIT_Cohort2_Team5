@@ -1,6 +1,4 @@
-// Foundation: for TimeInterval.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Matching question: the child draws lines from each character to what it did, checks, and retries until correct.

@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Finds which offered choice the child said in a free sentence; none or two choices means ask again.

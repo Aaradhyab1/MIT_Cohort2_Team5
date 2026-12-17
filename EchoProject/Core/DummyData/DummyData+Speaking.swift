@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Speaking levels and their exercises: Sounds, Words, Sentences and Conversation content.

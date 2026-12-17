@@ -1,6 +1,4 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Placeholder logic: back opens the leave overlay, Finish saves a demo score and opens the completion screen.

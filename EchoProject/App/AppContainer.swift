@@ -1,6 +1,4 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Composition root: creates every repository and service once; each feature's make…ViewModel factory lives in its own folder as an extension.

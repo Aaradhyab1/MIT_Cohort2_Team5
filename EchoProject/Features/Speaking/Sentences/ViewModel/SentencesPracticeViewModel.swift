@@ -1,6 +1,4 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Runs Sentences: listens live while the child reads, highlights words, scores each passage and saves progress.

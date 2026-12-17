@@ -1,4 +1,3 @@
-// CoreGraphics: for CGPoint, CGSize and CGRect.
 import CoreGraphics
 
 // Where each picture stands on the meadow for each Identification exercise.

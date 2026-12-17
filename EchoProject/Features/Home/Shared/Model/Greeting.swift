@@ -1,4 +1,3 @@
-// Foundation: for Date and Calendar.
 import Foundation
 
 // "Good morning, Aarav" based on the time of day.

@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Listening levels 1–4 and their exercises: Detection, Differentiation, Identification and Comprehension.

@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Uses the rounds a game actually plays, for games that pick only some of their items.

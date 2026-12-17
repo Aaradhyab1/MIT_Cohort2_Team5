@@ -1,4 +1,3 @@
-// Foundation: for Date, UUID and Calendar.
 import Foundation
 
 // Session history and per-exercise progress; every exercise calls finish when it ends.

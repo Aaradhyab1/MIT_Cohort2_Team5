@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Maps a Route to its screen, building each screen's ViewModel from the container.

@@ -1,6 +1,4 @@
-// Foundation: for TimeInterval and Data.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Runs one story: narrates each page, then the Ordering and Matching questions, then saves the score.

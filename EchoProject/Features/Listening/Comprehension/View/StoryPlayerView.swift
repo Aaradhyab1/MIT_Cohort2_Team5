@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: a story, then its two questions; which one shows depends on the ViewModel's state.

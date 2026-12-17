@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Shared pieces of the Speaking exercises: colours, header, controls and avatar.

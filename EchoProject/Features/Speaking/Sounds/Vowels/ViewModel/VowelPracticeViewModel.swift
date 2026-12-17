@@ -1,6 +1,4 @@
-// Foundation: for TimeInterval.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Runs the sound-friend practice: plays each friend's sound, records tries, and moves the friend on good tries.

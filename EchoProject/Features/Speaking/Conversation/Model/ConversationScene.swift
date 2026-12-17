@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // What makes one conversation its own place: who Mia plays, the backgrounds and the ending lines.

@@ -1,6 +1,4 @@
-// Charts: draws the progress chart.
 import Charts
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Ring showing progress through the current level.

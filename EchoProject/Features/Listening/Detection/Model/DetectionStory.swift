@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Where the hidden thing is (bush or house) and what appears when it is revealed.

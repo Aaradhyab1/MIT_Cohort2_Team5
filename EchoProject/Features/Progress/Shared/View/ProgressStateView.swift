@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Shows a spinner while loading, an error with Retry, or the loaded content.

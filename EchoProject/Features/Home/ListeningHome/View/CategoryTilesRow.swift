@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Horizontal row of category tiles for the current level; tapping a tile opens it.

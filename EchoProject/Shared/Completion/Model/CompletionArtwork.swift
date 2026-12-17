@@ -1,6 +1,4 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// CoreGraphics: for CGFloat.
 import CoreGraphics
 
 // Which pictures the completion screen shows for each exercise or level and result.

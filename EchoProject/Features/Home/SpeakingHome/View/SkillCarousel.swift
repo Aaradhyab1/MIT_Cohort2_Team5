@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Swipeable Speaking skill cards; tapping one opens that skill's exercise list.

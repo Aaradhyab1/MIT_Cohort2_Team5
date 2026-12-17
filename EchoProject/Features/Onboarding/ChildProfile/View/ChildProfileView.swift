@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: onboarding dates; tap a field to pick birth and device activation month and year, then Continue or Skip.

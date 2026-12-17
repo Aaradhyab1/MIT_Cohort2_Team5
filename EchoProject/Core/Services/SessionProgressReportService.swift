@@ -1,4 +1,3 @@
-// Foundation: for Date and Calendar.
 import Foundation
 
 // Progress tab built from real session history, so it changes with every game; Speaking still uses the mock.

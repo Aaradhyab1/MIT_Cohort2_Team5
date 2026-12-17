@@ -1,6 +1,4 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
-// UIKit: for UIApplication (opening Settings).
 import UIKit
 
 // Screen: Settings; toggles for reminders, sound and haptics, and a confirmed Reset progress.

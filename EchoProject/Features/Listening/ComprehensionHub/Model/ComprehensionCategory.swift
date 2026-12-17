@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // One hub tile; collection is nil for categories that are not built yet, so tapping them does nothing.

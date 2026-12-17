@@ -1,8 +1,5 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// CoreGraphics: for CGRect.
 import CoreGraphics
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Runs Identification: shows the learn-the-sounds step first, then plays each sound and checks the tapped picture.

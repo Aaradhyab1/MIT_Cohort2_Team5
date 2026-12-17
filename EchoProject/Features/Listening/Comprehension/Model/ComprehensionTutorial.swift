@@ -1,4 +1,3 @@
-// Foundation: for TimeInterval.
 import Foundation
 
 // Scripted "How to play" demos for Ordering and Matching: the steps, sample cards and timing of each animation.

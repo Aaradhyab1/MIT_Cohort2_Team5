@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Works out an exercise's real round count and an estimated duration from its content, for the pills.

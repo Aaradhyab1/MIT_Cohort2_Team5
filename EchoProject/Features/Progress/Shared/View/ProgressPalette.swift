@@ -1,4 +1,3 @@
-// SwiftUI: for Color.
 import SwiftUI
 
 // Colours used only by the Progress screens.

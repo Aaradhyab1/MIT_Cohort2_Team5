@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // How solid a skill is, from just starting to got it, based on recent scores.

@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Listening tab home; greeting, Today's practice, level suggestion, category tiles, Up next and earlier levels.

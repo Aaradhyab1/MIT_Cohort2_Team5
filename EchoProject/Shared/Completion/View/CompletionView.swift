@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: shown after every exercise; characters over a frosted card with the result, Continue and sometimes Try again.

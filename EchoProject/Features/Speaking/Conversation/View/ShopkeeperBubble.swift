@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Speech bubble with the speaker's name, their line, and a button to hear it again.

@@ -1,8 +1,5 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
-// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
 // Vowel sound reference matching.

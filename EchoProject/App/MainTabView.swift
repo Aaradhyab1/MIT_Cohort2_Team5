@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // The Listening, Speaking and Progress tabs, each with its own navigation stack so switching tabs keeps your place.

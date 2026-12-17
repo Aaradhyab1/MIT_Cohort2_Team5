@@ -1,6 +1,4 @@
-// Foundation: for Date.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Works out the recommended level from the Quick Check (or profile) and the child's hearing age, then reveals it step by step.

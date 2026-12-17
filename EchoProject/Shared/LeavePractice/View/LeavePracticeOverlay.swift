@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Overlay: "Leave this practice?" with Keep practising and Leave, drawn above the whole app.

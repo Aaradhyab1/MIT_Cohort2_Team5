@@ -1,6 +1,4 @@
-// Foundation: for Date.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Builds Listening home from the child's level, content and progress, and routes every tap.

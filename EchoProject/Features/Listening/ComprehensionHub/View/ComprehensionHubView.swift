@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Level 4 "Sound Comprehension" hub, a 2 x 2 grid of categories opened from Listening home.

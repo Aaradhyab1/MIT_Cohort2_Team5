@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Capsule under the friend showing its sound, e.g. "aaa".

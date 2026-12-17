@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // "Hear each sound" card: one chip per sound, highlighted while it is spoken.

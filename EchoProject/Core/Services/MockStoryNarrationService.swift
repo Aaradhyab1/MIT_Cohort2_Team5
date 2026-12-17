@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Fake narrator for previews and tests: simulates progress, or lets tests send events.

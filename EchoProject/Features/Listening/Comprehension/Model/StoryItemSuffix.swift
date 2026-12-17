@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // A story exercise mixes pages and questions in one item list; these id suffixes mark which items are the questions.

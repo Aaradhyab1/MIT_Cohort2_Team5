@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // One stop on the path: empty circle, star, or soft try-again ring.

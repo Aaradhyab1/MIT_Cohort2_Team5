@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Hardcoded sample content for this release; only repositories read it, never Views or ViewModels.

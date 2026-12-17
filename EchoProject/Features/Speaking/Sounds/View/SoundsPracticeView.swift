@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: placeholder for Sounds exercises that are not built yet, with a demo Finish button.

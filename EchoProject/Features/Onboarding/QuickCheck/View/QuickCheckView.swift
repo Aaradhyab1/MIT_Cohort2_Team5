@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Quick Check; one question card at a time with progress dots; answering moves to the next.

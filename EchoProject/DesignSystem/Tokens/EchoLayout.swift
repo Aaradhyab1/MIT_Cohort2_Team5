@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Spacing scale for padding and stack gaps, plus the shared bottom-button inset.

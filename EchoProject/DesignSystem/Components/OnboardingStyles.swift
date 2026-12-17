@@ -1,4 +1,3 @@
-// SwiftUI: for Color.
 import SwiftUI
 
 // Extra colours and shadows used only by the onboarding screens.

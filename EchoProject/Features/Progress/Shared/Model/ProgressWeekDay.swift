@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // One day in the weekly streak: practised, missed, today or ahead.

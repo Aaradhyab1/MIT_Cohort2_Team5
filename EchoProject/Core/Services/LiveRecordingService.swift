@@ -1,6 +1,4 @@
-// Foundation: for UUID, URL and FileManager.
 import Foundation
-// AVFoundation: audio and speech, via AVAudioPlayer, AVAudioRecorder, AVAudioSession and AVAudioApplication.
 import AVFoundation
 
 // Where recordings are saved, and cleaning them up.

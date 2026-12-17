@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Lines up the heard words with the passage; drives both the live highlighting and the final score.

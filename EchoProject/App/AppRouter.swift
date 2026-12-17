@@ -1,6 +1,4 @@
-// SwiftUI: NavigationPath, the stack of pushed screens for each tab.
 import SwiftUI
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // The three tabs at the bottom of the app.

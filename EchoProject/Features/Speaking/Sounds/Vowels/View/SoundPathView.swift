@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // The friend on its path with two stops; it moves forward only after a good try.

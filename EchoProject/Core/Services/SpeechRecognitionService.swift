@@ -1,8 +1,5 @@
-// Foundation: for URL and Locale.
 import Foundation
-// AVFoundation: audio and speech, via AVAudioFile, AVAudioEngine and AVAudioPCMBuffer.
 import AVFoundation
-// Speech: on-device speech recognition via SFSpeechRecognizer, SFSpeechAudioBufferRecognitionRequest, SpeechAnalyzer, SpeechTranscriber and AssetInventory.
 import Speech
 
 // Turns the child's speech into text; deciding if it is right is up to each ViewModel.

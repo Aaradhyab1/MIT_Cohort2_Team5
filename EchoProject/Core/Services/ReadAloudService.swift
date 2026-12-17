@@ -1,8 +1,5 @@
-// Foundation: for NotificationCenter and Locale.
 import Foundation
-// AVFoundation: audio and speech, via AVAudioSession, AVAudioEngine, AVAudioPCMBuffer and AVAudioApplication.
 import AVFoundation
-// Speech: on-device speech recognition via SFSpeechRecognizer and SFSpeechAudioBufferRecognitionRequest.
 import Speech
 
 // Why live listening could not start.

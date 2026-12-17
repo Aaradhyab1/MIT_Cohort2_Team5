@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // One tappable word: what is shown, what should be said, and how to say it for the help sheet.

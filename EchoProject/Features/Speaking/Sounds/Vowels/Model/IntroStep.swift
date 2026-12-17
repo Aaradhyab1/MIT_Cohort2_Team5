@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // One row on the "How it works" list, with a symbol or artwork icon.

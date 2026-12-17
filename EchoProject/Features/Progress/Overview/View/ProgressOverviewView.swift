@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Progress tab; current levels, this week's streak, and a card per track that opens its details.

@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: first launch splash; the logo animates, then it moves on by itself or when tapped.

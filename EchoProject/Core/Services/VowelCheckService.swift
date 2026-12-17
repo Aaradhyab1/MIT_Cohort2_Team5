@@ -1,4 +1,3 @@
-// Foundation: for TimeInterval.
 import Foundation
 
 // Result of checking one vowel try.

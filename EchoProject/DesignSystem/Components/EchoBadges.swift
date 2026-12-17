@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Small capsule with a fact such as "3 min" or "5 sounds".

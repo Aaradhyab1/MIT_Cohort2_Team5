@@ -1,4 +1,3 @@
-// AVFoundation: audio and speech, via AVSpeechUtterance and AVSpeechSynthesisVoice.
 import AVFoundation
 
 // The one voice setup for all speech in the app: language, rate, pitch and volume.

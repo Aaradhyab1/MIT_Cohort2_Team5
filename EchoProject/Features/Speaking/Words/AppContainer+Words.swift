@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Builds the Words ViewModel with the content, recorder, speech recogniser, shared voice, progress and router.

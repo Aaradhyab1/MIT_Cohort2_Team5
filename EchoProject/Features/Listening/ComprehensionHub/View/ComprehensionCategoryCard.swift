@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Hub tile showing the category picture, its name and a completed / target progress bar.

@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Builds the Listening home ViewModel, including the progress engine used for level suggestions.

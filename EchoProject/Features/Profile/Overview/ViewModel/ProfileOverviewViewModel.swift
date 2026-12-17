@@ -1,6 +1,4 @@
-// Foundation: for Date and Calendar.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Builds the profile rows from the saved profile, content and progress.

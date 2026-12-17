@@ -1,6 +1,4 @@
-// Foundation: for Bundle.
 import Foundation
-// AVFoundation: audio and speech, via AVAudioPlayer.
 import AVFoundation
 
 // Plays a sound clip and returns when it ends.

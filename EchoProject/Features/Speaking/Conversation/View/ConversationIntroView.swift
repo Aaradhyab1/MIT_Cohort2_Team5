@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: the conversation intro with the scene picture, the "meet your shopkeeper" card and Start.

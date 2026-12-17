@@ -1,8 +1,5 @@
-// Foundation: for Date, UUID and Calendar.
 import Foundation
-// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
-// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
 // Skill stages and level up or down suggestions from session history.

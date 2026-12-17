@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // The four Comprehension stories: their pages, ordering events and matching pairs.

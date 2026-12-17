@@ -1,6 +1,4 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
-// UIKit: for UIApplication (opening Settings).
 import UIKit
 
 // Screen: the spoken role-play; draws the intro, chat, finished or recovery layout for the current phase.

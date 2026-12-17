@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Card with the level steps and the recommended level; the info button opens How scoring works.

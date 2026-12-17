@@ -1,6 +1,4 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
-// UIKit: UIImage(named:), to check whether an artwork asset exists yet.
 import UIKit
 
 // The goal at the end of the path; uses its asset, or a drawn stand-in until the art exists.

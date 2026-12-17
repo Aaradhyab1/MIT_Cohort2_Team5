@@ -1,4 +1,3 @@
-// Foundation: for Date and UUID.
 import Foundation
 
 // Result shown on the completion screen; the score thresholds are defined here only.

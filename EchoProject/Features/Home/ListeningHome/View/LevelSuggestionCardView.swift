@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Card suggesting a level change, with accept and "not now" buttons.

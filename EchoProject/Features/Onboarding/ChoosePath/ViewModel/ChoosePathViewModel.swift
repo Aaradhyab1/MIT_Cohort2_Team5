@@ -1,6 +1,4 @@
-// Foundation: for Date.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Handles both paths: Quick Check, or choosing a level, which is saved before onboarding ends.

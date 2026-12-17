@@ -1,6 +1,4 @@
-// Foundation: for TimeInterval.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Ordering question: the child puts the story's events into numbered places, checks, and retries until correct.

@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Dimmed backdrop and sheet used by the onboarding overlays; tapping outside closes it.

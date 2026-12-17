@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Decides whether a heard word is the passage word, allowing spelling variants, sound-alikes and joined or split words.

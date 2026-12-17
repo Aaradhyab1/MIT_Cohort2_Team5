@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // The illustrated full-screen backgrounds used behind exercises.

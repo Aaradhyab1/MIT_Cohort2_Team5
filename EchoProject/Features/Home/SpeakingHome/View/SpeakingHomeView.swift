@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Speaking tab home; greeting, Today's practice, skill cards and the conversation card.

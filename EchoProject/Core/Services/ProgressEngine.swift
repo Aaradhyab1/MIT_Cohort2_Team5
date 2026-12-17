@@ -1,4 +1,3 @@
-// Foundation: for Date.
 import Foundation
 
 // Turns session history into skill stages and level suggestions.

@@ -1,12 +1,7 @@
-// Foundation: for URL, TimeInterval, DispatchQueue and Locale.
 import Foundation
-// AVFoundation: audio and speech, via AVAudioFile and AVAudioPCMBuffer.
 import AVFoundation
-// Accelerate: fast signal maths (vDSP) for analysing the recorded voice.
 import Accelerate
-// Speech: on-device speech recognition via SFSpeechRecognizer and SFSpeechURLRecognitionRequest.
 import Speech
-// os: OSAllocatedUnfairLock, a lock that is safe to use across threads.
 import os
 
 // Real vowel check: combines sound analysis with on-device speech recognition as a second opinion.

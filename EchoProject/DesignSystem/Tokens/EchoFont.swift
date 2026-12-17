@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Named text sizes used across the app, mapped to system text styles so Dynamic Type still works.

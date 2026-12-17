@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Hero card for today's practice: title, summary, art and a Start button.

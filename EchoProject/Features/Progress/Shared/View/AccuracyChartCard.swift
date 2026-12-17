@@ -1,6 +1,4 @@
-// Charts: draws the progress chart.
 import Charts
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Card with a bar chart of accuracy over the week.

@@ -1,6 +1,4 @@
-// Foundation: for Data.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Drives the hub: builds the four category tiles and opens the Stories list when tapped.

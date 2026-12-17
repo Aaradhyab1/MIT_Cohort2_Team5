@@ -1,10 +1,6 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
-// SwiftUI: lets these tests use the SwiftUI types that the app code exposes.
 import SwiftUI
-// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
-// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
 // Story flow: pages, questions in order, narration controls, scoring and leaving.

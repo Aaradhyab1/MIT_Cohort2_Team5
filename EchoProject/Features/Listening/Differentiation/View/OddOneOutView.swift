@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: Odd Sound Out; three friends make a sound and the child taps the one that sounded different.

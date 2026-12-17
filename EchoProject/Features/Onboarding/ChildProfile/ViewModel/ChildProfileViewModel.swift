@@ -1,6 +1,4 @@
-// Foundation: for Date, UUID, Calendar, DateComponents and Locale.
 import Foundation
-// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
 // Holds the two dates being picked and saves them to the child's profile before Choose your path.

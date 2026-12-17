@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Builds the ViewModels for the exercise lists: a level's library, a collection, and earlier levels.

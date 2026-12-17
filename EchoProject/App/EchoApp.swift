@@ -1,4 +1,3 @@
-// SwiftUI: the App entry point and its window.
 import SwiftUI
 
 // App entry point: creates the one AppContainer (dummy data, live mic and voice) and shares it and the router with every screen.

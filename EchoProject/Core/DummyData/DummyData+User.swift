@@ -1,4 +1,3 @@
-// Foundation: for Date, UUID and Calendar.
 import Foundation
 
 // Quick Check questions, a sample child profile and sample session history.

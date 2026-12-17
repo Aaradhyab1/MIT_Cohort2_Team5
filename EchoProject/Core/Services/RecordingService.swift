@@ -1,4 +1,3 @@
-// Foundation: for Date and TimeInterval.
 import Foundation
 
 // Which outcome the dummy recorder acts out, so demos can show every recording state.

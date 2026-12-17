@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Tappable chips for the Ling sounds question, where several can be selected.

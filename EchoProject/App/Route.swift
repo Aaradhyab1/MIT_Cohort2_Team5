@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Every screen that can be pushed; RouteDestinationView turns each case into its screen.

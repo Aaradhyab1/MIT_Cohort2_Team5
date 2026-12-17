@@ -1,4 +1,3 @@
-// CoreGraphics: for CGPoint and CGSize.
 import CoreGraphics
 
 // The arc the friend travels, as fractions of the drawing area so it scales with the screen.

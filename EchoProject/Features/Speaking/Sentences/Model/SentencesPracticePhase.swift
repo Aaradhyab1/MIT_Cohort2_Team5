@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Every state of the Sentences screen, including recovery states and the completed result.

@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Screen: meet a sound friend, hear its sound, then say it three times to bring it home.

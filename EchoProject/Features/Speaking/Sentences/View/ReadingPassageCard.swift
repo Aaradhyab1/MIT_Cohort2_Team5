@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // The passage card with one tappable chip per word, coloured by the reading progress.

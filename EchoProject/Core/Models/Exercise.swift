@@ -1,4 +1,3 @@
-// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
 // Which game template plays an exercise; one View and ViewModel per type.

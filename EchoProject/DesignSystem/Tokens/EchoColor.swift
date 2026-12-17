@@ -1,4 +1,3 @@
-// SwiftUI: for Color.
 import SwiftUI
 
 // App colour tokens for text, accents and surfaces; screens use these instead of literal colours.

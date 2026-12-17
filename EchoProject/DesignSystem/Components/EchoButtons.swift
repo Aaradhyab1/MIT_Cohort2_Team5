@@ -1,4 +1,3 @@
-// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
 // Main call-to-action style: blue capsule, same size on every screen, dims when disabled.
