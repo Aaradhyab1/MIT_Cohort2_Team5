@@ -16,7 +16,7 @@ final class OrderingViewModel {
         case correct
         case incorrect
     }
-why
+    
     struct Card: Identifiable, Hashable {
         let id: String
         let text: String
