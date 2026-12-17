@@ -1,8 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Sounds practice: listen to the sound, then record it, ten times.
-/// Figma: Precoding_FINAL › 11 · Speech — Sounds.
-/// TODO: Build the real game from Figma.
+// Screen: placeholder for Sounds exercises that are not built yet, with a demo Finish button.
 struct SoundsPracticeView: View {
     @State private var vm: SoundsPracticeViewModel
 

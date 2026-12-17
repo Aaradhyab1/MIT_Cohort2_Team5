@@ -1,19 +1,20 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Spoken-word contrasts for the Odd Sound Out rounds.
+// What one friend says, as plain text or a sound written in IPA.
 struct OddOneOutSound: Equatable {
     let text: String
     let ipa: String?
     let slowly: Bool
 }
 
+// The sound sets for each round, where one friend's sound is different.
 enum OddOneOutSounds {
     private struct Contrast {
         let shared: OddOneOutSound
         let different: OddOneOutSound
     }
 
-    /// Each round repeats one familiar word twice and uses a clearly different word once.
     private static let rounds: [Contrast] = [
         Contrast(
             shared: OddOneOutSound(text: "hello", ipa: nil, slowly: false),
@@ -25,8 +26,6 @@ enum OddOneOutSounds {
         )
     ]
 
-    /// Odd Sound Out uses real words ("hello" / "hi"), so the screen talks about words.
-    /// The other activities use sounds like "bah" / "dah".
     static func saysWords(exerciseId: String) -> Bool {
         exerciseId == "differentiation.odd-sound-out"
     }
@@ -37,7 +36,6 @@ enum OddOneOutSounds {
             return isOdd ? contrast.different : contrast.shared
         }
 
-        // Keep the existing prompts for the other differentiation activities unchanged.
         let syllables: [(String, String)] = [("bah", "dah"), ("moo", "mee"), ("pah", "tah")]
         let pair = syllables[roundIndex % syllables.count]
         if exerciseId == "differentiation.fast-or-slow" {

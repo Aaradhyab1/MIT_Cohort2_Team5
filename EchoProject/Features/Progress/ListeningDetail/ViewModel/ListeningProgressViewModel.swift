@@ -1,6 +1,9 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
+// Loads the Listening report, with loading, error and retry states.
 @Observable
 @MainActor
 final class ListeningProgressViewModel {
@@ -14,14 +17,11 @@ final class ListeningProgressViewModel {
         self.router = router
     }
 
-    // MARK: - Shown on screen
-
     var chipText: String {
         guard let level = state.value?.level else { return "" }
         return "Level \(level.number) of \(level.total)"
     }
 
-    /// The last day with a score, which the chart labels with a callout.
     var latestDayId: Int? {
         state.value?.dailyAccuracy.last { $0.value != nil }?.id
     }
@@ -30,10 +30,7 @@ final class ListeningProgressViewModel {
         (state.value?.accuracyChange ?? 0) >= 0
     }
 
-    // MARK: - User actions
-
     func load() async {
-        // Always refetch: results change after every game (and with the demo switcher).
         await fetch()
     }
 
@@ -41,8 +38,6 @@ final class ListeningProgressViewModel {
         state = .loading
         await fetch()
     }
-
-    // MARK: - Private
 
     private func fetch() async {
         do {

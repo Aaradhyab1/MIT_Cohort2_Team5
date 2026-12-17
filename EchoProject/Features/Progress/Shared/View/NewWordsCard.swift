@@ -1,7 +1,9 @@
+// Charts: draws the progress chart.
 import Charts
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "New words this week": total, a small Swift Charts bar chart per day, and example words.
+// Card listing words learned recently.
 struct NewWordsCard: View {
     let total: Int
     let days: [ProgressDayValue]

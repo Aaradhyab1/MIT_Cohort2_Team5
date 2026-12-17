@@ -1,7 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The two learning paths shown on the Progress tab. Also used as the navigation value
-/// that opens each path's detail screen.
+// Listening or Speaking on the Progress tab.
 enum ProgressTrack: String, CaseIterable, Identifiable, Hashable {
     case listening
     case speaking

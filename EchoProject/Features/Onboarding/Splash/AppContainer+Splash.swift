@@ -1,9 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// ViewModel factories for the splash screen.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the splash screen's ViewModel.
 extension AppContainer {
     func makeSplashViewModel() -> SplashViewModel {
         SplashViewModel(router: router)

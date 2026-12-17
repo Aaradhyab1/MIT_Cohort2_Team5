@@ -1,11 +1,9 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
-import UIKit    // UIImage(named:) to check whether the picture has been added yet
+// UIKit: UIImage(named:), to check whether an artwork asset exists yet.
+import UIKit
 
-/// Space reserved for a picture that has not been made yet.
-///
-/// Shows the image called `imageName` from Assets once it exists; until then the space
-/// stays empty, so the layout already matches Figma. To fill a slot, add an image set
-/// with exactly that name to Assets.xcassets. No code change is needed.
+// Shows an asset by name, or keeps the space empty until that picture is added.
 struct ConversationImageSlot: View {
     let imageName: String?
 

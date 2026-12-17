@@ -1,13 +1,11 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// One level on "The listening path" / "The speaking path" timeline.
+// One level on the learning path timeline: done, current or locked.
 struct ProgressPathStep: Identifiable, Hashable {
     enum State: Hashable {
-        /// Finished. `note` is a date or "Done".
         case done(note: String)
-        /// The level being worked on now.
         case current(completion: Double, note: String)
-        /// Not open yet. `note` is "Locked", "Up next" or "Later".
         case upcoming(note: String)
     }
 

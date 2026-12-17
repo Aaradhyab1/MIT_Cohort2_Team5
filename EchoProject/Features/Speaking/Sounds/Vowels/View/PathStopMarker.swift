@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// A stop on the sound path: empty circle, yellow star, or a gentle coral "try again" ring.
+// One stop on the path: empty circle, star, or soft try-again ring.
 struct PathStopMarker: View {
     let stop: PathStop
 

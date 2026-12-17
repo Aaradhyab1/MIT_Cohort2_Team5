@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Identification game: hear a sound, tap the picture that made it.
-/// Figma: edit_cl › 08 · Level 3 — Instruments, 09 · Level 3 — Animals. Layout only; decisions live in the ViewModel.
+// Screen: Identification; hear a sound and tap the matching picture on the meadow.
 struct PictureChoiceView: View {
     @State private var vm: PictureChoiceViewModel
 
@@ -25,14 +25,10 @@ struct PictureChoiceView: View {
         .onDisappear { vm.stopAll() }
     }
 
-    // MARK: - Game
-
     private var game: some View {
         ZStack {
             meadow
 
-            // Positions below come from the Figma frames (status bar ends at 62):
-            // back button and progress at 66, play button at 164, question at 250, helper at 298.
             VStack(spacing: 0) {
                 header
                     .padding(.top, 4)
@@ -59,8 +55,6 @@ struct PictureChoiceView: View {
         .animation(.easeInOut(duration: 0.25), value: vm.phase)
     }
 
-    // MARK: - Header (Figma "Navigation")
-
     private var header: some View {
         HStack {
             EchoIconButton(systemImage: "chevron.left", accessibilityLabel: "Back", action: vm.backTapped)
@@ -71,8 +65,6 @@ struct PictureChoiceView: View {
         }
         .frame(height: 50)
     }
-
-    // MARK: - Play / listening / replay (Figma "Audio Controller")
 
     @ViewBuilder
     private var audioButton: some View {
@@ -102,9 +94,6 @@ struct PictureChoiceView: View {
         }
     }
 
-    // MARK: - Meadow with the pictures
-
-    /// The pictures standing on their mats; MeadowCanvas scales it all to the screen.
     private var meadow: some View {
         MeadowCanvas {
             ForEach(vm.pictures) { picture in
@@ -130,7 +119,6 @@ struct PictureChoiceView: View {
                         .scaledToFit()
                 }
             } else {
-                // Art not drawn yet: the name stands on the mat instead.
                 Text(picture.label)
                     .echoFont(.body, .semibold)
                     .foregroundStyle(EchoColor.textPrimary)
@@ -155,7 +143,7 @@ struct PictureChoiceView: View {
     }
 }
 
-/// Blue bars that bounce while the sound plays (Figma "Waveform", 148 × 56).
+// Animated bars while the sound plays.
 private struct ListeningWaveform: View {
     private let heights: [CGFloat] = [14, 24, 38, 26, 46, 32, 56, 40, 50, 40, 56, 32, 46, 26, 38, 24, 14]
     @State private var bouncing = false
@@ -180,10 +168,7 @@ private struct ListeningWaveform: View {
     }
 }
 
-// MARK: - Previews
-
-/// Whole Instruments flow in the canvas: Play → pick → completion screen.
-/// Uses the real router stack. The leave overlay is drawn by RootView, so run the app to see it.
+// Preview of the whole Identification flow.
 private struct IdentificationFlowPreview: View {
     var exerciseId = "identification.instruments"
     @State private var container = AppContainer.dummy(startPastOnboarding: true)

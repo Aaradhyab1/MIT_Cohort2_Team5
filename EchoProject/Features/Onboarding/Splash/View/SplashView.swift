@@ -1,13 +1,11 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Launch screen: Echo arrives on his grass mound, the name settles under him,
-/// then the screen dissolves into About your child.
-/// Figma: Precoding_FINAL › 01 · App launch (3 keyframes + "Motion spec / splash").
+// Screen: first launch splash; the logo animates, then it moves on by itself or when tapped.
 struct SplashView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var vm: SplashViewModel
 
-    /// Side of the square Echo stands in ("Echo art", 210.6 pt in Figma).
     private let artSize: CGFloat = 210
 
     init(vm: SplashViewModel) {
@@ -19,7 +17,7 @@ struct SplashView: View {
             artwork
             wordmark
         }
-        .offset(y: -20)   // the lockup sits a little above the middle of the screen
+        .offset(y: -20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .opacity(isFadedOut ? 0 : 1)
         .contentShape(Rectangle())
@@ -36,7 +34,6 @@ struct SplashView: View {
         }
         .onChange(of: vm.phase) { _, newPhase in
             guard newPhase == .done else { return }
-            // Open About your child without the usual slide, so the hand-off reads as a dissolve.
             var transaction = Transaction()
             transaction.disablesAnimations = true
             withTransaction(transaction) {
@@ -45,20 +42,14 @@ struct SplashView: View {
         }
     }
 
-    // MARK: - Pieces
-
-    /// Glow, Echo on his grass mound, and the two sparkles.
     private var artwork: some View {
         ZStack {
-            // The glow has its own size in each keyframe, so it is not scaled with Echo.
             Circle()
                 .fill(RadialGradient(colors: [.white, .white.opacity(0)], center: .center,
                                      startRadius: 0, endRadius: glowSize * 0.65))
                 .frame(width: glowSize * 1.3, height: glowSize * 1.3)
 
             ZStack(alignment: .topLeading) {
-                // "Echo art": Echo on the same grass mound and front grass as the About-the-child screen, as one transparent picture.
-                // It is 372 × 235 pt and starts 81 pt left of and 6 pt above the 210 pt square.
                 EchoAssetImage(name: "img_echo_art")
                     .frame(width: 372, height: 235)
                     .offset(x: -81, y: -6)
@@ -92,10 +83,6 @@ struct SplashView: View {
             .opacity(layout == .lockup ? 1 : 0)
     }
 
-    // MARK: - Values per keyframe
-
-    /// Reduce Motion skips all movement: everything is laid out as the final lockup
-    /// from the start and only fades in.
     private var layout: SplashViewModel.Phase {
         if reduceMotion { return .lockup }
         switch vm.phase {
@@ -108,7 +95,6 @@ struct SplashView: View {
         vm.phase == .handOff || vm.phase == .done
     }
 
-    /// Glow diameter in Figma: 140 → 300 → 320.
     private var glowSize: CGFloat {
         switch layout {
         case .entrance: 140
@@ -117,7 +103,6 @@ struct SplashView: View {
         }
     }
 
-    /// Echo starts 64 pt lower, then the lockup lifts him 26 pt.
     private var artOffset: CGFloat {
         switch layout {
         case .entrance: 64
@@ -126,7 +111,6 @@ struct SplashView: View {
         }
     }
 
-    /// The name rises 28 pt into place, then lifts 26 pt with Echo.
     private var wordmarkOffset: CGFloat {
         switch layout {
         case .entrance: 28
@@ -135,7 +119,6 @@ struct SplashView: View {
         }
     }
 
-    /// Ease-out curve (0.22, 1, 0.36, 1) from the motion spec, with each step's length.
     private var animation: Animation {
         switch vm.phase {
         case .handOff: .easeOut(duration: 0.35)

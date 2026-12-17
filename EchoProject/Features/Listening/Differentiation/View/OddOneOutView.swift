@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Differentiation game: Mia, Leo and Zoe each say a sound; tap the one who was different.
-/// Figma: edit_cl › 07 · Level 2 — Differentiation. Layout only; decisions live in the ViewModel.
+// Screen: Odd Sound Out; three friends make a sound and the child taps the one that sounded different.
 struct OddOneOutView: View {
     @State private var vm: OddOneOutViewModel
 
@@ -22,8 +22,6 @@ struct OddOneOutView: View {
             header
                 .padding(.top, 17)
 
-            // One fixed-size stage for the cards and the celebration, so nothing
-            // below it (or the header above) moves when the content changes.
             ZStack(alignment: .top) {
                 if vm.showsCelebration {
                     celebration
@@ -51,19 +49,14 @@ struct OddOneOutView: View {
         .onDisappear { vm.stopAll() }
     }
 
-    // MARK: - Layout constants (shared so spacing stays the same in every phase)
-
+    // Fixed sizes so nothing moves between phases.
     private enum Layout {
-        /// Space between header, cards and the button.
         static let gap: CGFloat = 24
         static let cardWidth: CGFloat = 171
         static let cardHeight: CGFloat = 207
         static let cardSpacing: CGFloat = 20
-        /// Two rows of cards; the celebration (300 tall) fits inside this too.
         static let stageHeight: CGFloat = cardHeight * 2 + cardSpacing
     }
-
-    // MARK: - Header: plain title and helper text, no card behind it (matches the other flows)
 
     private var header: some View {
         VStack(spacing: EchoSpacing.s) {
@@ -72,7 +65,6 @@ struct OddOneOutView: View {
                 .foregroundStyle(Color(hex: 0x181F2F))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-            // Always reserve two lines so a longer or shorter line never pushes the cards.
             Text(vm.subtitle)
                 .echoFont(.body)
                 .foregroundStyle(Color(hex: 0x455269))
@@ -81,8 +73,6 @@ struct OddOneOutView: View {
         .multilineTextAlignment(.center)
         .frame(maxWidth: 362)
     }
-
-    // MARK: - Friend cards: Mia and Leo in a row, Zoe centred below
 
     private var friendCards: some View {
         let cards = vm.cards
@@ -94,7 +84,6 @@ struct OddOneOutView: View {
         }
     }
 
-    /// Figma "Friend card": 171 × 207, frosted white, outline shows the card's state.
     private func friendCard(_ card: OddOneOutViewModel.Card) -> some View {
         Button {
             vm.cardTapped(card.id)
@@ -143,8 +132,6 @@ struct OddOneOutView: View {
             .shadow(color: Color(hex: 0x003333, opacity: 0.2), radius: 6, y: 4)
     }
 
-    // MARK: - "Great listening!" (Figma "Differentiation / correct")
-
     private var celebration: some View {
         ZStack {
             avatar(vm.oddAvatar, size: 236, border: 5.9)
@@ -162,7 +149,6 @@ struct OddOneOutView: View {
                 .overlay(Circle().stroke(.white, lineWidth: 4))
                 .offset(x: 93, y: 122)
 
-            // Sparkles around the ring, at the Figma positions.
             sparkle(26).offset(x: -148, y: -147)
             sparkle(22).offset(x: 140, y: -139)
             sparkle(18).offset(x: -164, y: 29)
@@ -180,8 +166,6 @@ struct OddOneOutView: View {
             .font(.system(size: size))
             .foregroundStyle(Color(hex: 0xFFC857))
     }
-
-    // MARK: - Bottom button
 
     @ViewBuilder
     private var bottomButton: some View {
@@ -212,7 +196,7 @@ struct OddOneOutView: View {
     }
 }
 
-/// Whole exercise in the canvas: Start → friends speak → choose → Great listening → … → completion.
+// Preview of the whole game flow.
 private struct OddOneOutFlowPreview: View {
     @State private var container = AppContainer.dummy(startPastOnboarding: true)
 

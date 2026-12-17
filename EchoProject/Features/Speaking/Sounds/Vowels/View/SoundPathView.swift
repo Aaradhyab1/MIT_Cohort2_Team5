@@ -1,18 +1,14 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The friend on its path to the goal, with two stops on the way.
-///
-/// The solid trail grows behind the friend; the rest of the way is dashed.
-/// Figma: "Sounds v2 / Plane · Your turn · …".
+// The friend on its path with two stops; it moves forward only after a good try.
 struct SoundPathView: View {
     let stops: [PathStop]
-    /// 0 at the start, 1 at the goal.
     let progress: Double
     let travelImage: String
     let goalImage: String
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Measured width of the "Try this one again" tag, so it can sit clear of the friend.
     @State private var tagWidth: CGFloat = 0
 
     var body: some View {
@@ -50,8 +46,6 @@ struct SoundPathView: View {
                 }
                 .zIndex(1)
 
-                // The friend stays where it is after a try that doesn't count, and is always drawn on
-                // top, so nothing on the path covers or tints it.
                 EchoAssetImage(name: travelImage)
                     .frame(width: friendSize, height: friendSize)
                     .position(x: friendPoint.x,
@@ -64,14 +58,11 @@ struct SoundPathView: View {
         .accessibilityLabel(accessibilityText)
     }
 
-    /// The friend's picture: the design size, 62% of the path height.
     static func friendSize(in size: CGSize) -> CGFloat { size.height * 0.62 }
 
-    /// Where the path starts across the width.
     static func startX(friendSize: CGFloat, width: CGFloat) -> Double { 0.10 }
 
-    /// Centres the tag under its stop, nudged right just enough to clear the friend's
-    /// picture and kept inside the path area.
+    // Places the "Try this one again" tag under its stop without overlapping the friend.
     private func tagCenterX(under stopX: CGFloat, clearOf friendTrailing: CGFloat, in width: CGFloat) -> CGFloat {
         let half = tagWidth / 2
         let clear = friendTrailing + EchoSpacing.s + half

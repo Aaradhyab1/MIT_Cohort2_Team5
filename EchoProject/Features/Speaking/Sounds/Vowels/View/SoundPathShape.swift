@@ -1,6 +1,7 @@
+// SwiftUI: the Shape and Path used to draw the line.
 import SwiftUI
 
-/// The path line. Draw it dashed for the way still to go, and trimmed and solid for the trail.
+// The path line, drawn dashed ahead and solid behind the friend.
 struct SoundPathShape: Shape {
     var startX: Double = 0.10
 

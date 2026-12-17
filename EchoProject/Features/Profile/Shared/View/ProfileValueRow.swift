@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Label ……… Value", optionally with a chevron when the row can be tapped.
+// Row showing a label and its value.
 struct ProfileValueRow: View {
     let label: String
     var value: String? = nil

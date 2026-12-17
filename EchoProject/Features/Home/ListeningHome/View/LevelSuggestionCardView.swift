@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The gentle "try Level 2" / "ready for Level 4?" card on Listening home.
+// Card suggesting a level change, with accept and "not now" buttons.
 struct LevelSuggestionCardView: View {
     let card: LevelSuggestionCard
     let onAccept: () -> Void
@@ -34,7 +35,7 @@ struct LevelSuggestionCardView: View {
         }
         .padding(EchoSpacing.l)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .echoHeroCard()      // same glassy surface as Today's practice
+        .echoHeroCard()
         .accessibilityElement(children: .contain)
     }
 

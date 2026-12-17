@@ -1,8 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Often / Sometimes / Never as three separate buttons.
-/// Each is a white pill with a hairline border and a soft shadow, so it reads as tappable;
-/// the chosen one turns blue. Same look as the Ling-sound chips.
+// The answer buttons for a question.
 struct AnswerOptions: View {
     let options: [QuickCheckAnswer]
     let selected: QuickCheckAnswer?

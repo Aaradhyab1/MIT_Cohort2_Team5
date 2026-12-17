@@ -1,7 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Words for the level nudge on Listening home. Written for the parent,
-/// kept warm: nothing is lost, and the child can come back any time.
+// Text for the "move up / try an easier level" card on Listening home.
 struct LevelSuggestionCard: Equatable {
     let suggestion: LevelSuggestion
     let title: String

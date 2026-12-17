@@ -1,6 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// One day in the "This week" streak row.
+// One day in the weekly streak: practised, missed, today or ahead.
 struct ProgressWeekDay: Identifiable, Hashable {
     enum State: Hashable {
         case practiced

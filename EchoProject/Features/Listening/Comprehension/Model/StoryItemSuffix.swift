@@ -1,7 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Story items: pages have no options; ids ending in these suffixes are the questions.
-/// Ordering options are in the correct order; matching answers share ids with their characters.
+// A story exercise mixes pages and questions in one item list; these id suffixes mark which items are the questions.
 enum StoryItemSuffix {
     static let ordering = ".ordering"
     static let matching = ".matching"

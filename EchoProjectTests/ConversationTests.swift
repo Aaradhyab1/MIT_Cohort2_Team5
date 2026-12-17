@@ -1,7 +1,9 @@
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
-/// Conversation: matching the child's answer to a choice, and the ViewModel on dummy services.
+// Conversation role-play: matching spoken answers to choices and the turn-by-turn flow.
 @MainActor
 struct ConversationTests {
 
@@ -10,8 +12,6 @@ struct ConversationTests {
         ConversationChoice(id: "vanilla", label: "Vanilla", imageName: nil),
         ConversationChoice(id: "strawberry", label: "Strawberry", imageName: nil)
     ]
-
-    // MARK: - ChoiceMatcher
 
     @Test func findsTheChoiceInsideASentence() {
         #expect(ChoiceMatcher.choice(in: "I want chocolate please", from: flavours)?.id == "chocolate")
@@ -38,8 +38,6 @@ struct ConversationTests {
         #expect(ChoiceMatcher.choice(in: "come", from: cupOrCone) == nil)
     }
 
-    // MARK: - Data
-
     @Test func conversationHasThreeTurnsWithTwoOrThreeChoices() {
         let content = InMemoryContentRepository()
         let items = content.exercise(id: "conversation.ice-cream-shop")?.items ?? []
@@ -57,8 +55,6 @@ struct ConversationTests {
         #expect(ConversationTurn.listed(["a", "b", "c"]) == "a, b or c")
     }
 
-    // MARK: - ViewModel
-
     private func makeViewModel(heard: String? = nil) -> (ConversationViewModel, AppContainer) {
         let container = AppContainer.dummy(startPastOnboarding: true)
         let speech = DummySpeechRecognitionService()
@@ -75,13 +71,12 @@ struct ConversationTests {
         return (vm, container)
     }
 
-    /// Start, wait for the shopkeeper, record, stop, wait for checking.
     private func answerFirstTurn(_ vm: ConversationViewModel) async throws {
         vm.didTapStart()
-        try await Task.sleep(for: .milliseconds(900))     // shopkeeper asks, recording starts by itself
+        try await Task.sleep(for: .milliseconds(900))
         #expect(vm.phase == .recording)
         vm.didTapStop()
-        try await Task.sleep(for: .milliseconds(800))     // speech recognition
+        try await Task.sleep(for: .milliseconds(800))
     }
 
     @Test func startsOnTheIntro() {
@@ -119,10 +114,10 @@ struct ConversationTests {
     @Test func recordingStopsByItselfOneSecondAfterAChoiceIsHeard() async throws {
         let (vm, _) = makeViewModel(heard: "chocolate please")
         vm.didTapStart()
-        try await Task.sleep(for: .milliseconds(900))     // shopkeeper asks, recording starts by itself
-        try await Task.sleep(for: .milliseconds(1_200))   // heard after 0.8 s, still waiting 1 s
+        try await Task.sleep(for: .milliseconds(900))
+        try await Task.sleep(for: .milliseconds(1_200))
         #expect(vm.phase == .recording)
-        try await Task.sleep(for: .milliseconds(1_500))   // stopped and checked
+        try await Task.sleep(for: .milliseconds(1_500))
         #expect(vm.order.map(\.label) == ["Chocolate"])
         vm.stopAll()
     }

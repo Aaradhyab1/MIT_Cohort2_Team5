@@ -1,9 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// ViewModel factories for Level 1 — Detection.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the Detection game's ViewModel.
 extension AppContainer {
     func makeListenAndRespondViewModel(exerciseId: String) -> ListenAndRespondViewModel {
         ListenAndRespondViewModel(

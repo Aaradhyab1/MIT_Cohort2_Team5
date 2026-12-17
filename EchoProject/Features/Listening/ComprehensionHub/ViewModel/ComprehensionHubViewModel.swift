@@ -1,8 +1,9 @@
+// Foundation: for Data.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// Level 4 "Sound Comprehension": four category tiles in a 2 × 2 grid.
-/// Stories opens the story list; the other three look the same but do nothing yet.
+// Drives the hub: builds the four category tiles and opens the Stories list when tapped.
 @Observable
 @MainActor
 final class ComprehensionHubViewModel {
@@ -22,7 +23,7 @@ final class ComprehensionHubViewModel {
         load()
     }
 
-    /// Called on appear too, so the counts are fresh after playing a story.
+    // Data comes from the content repository (which stories exist) and the progress repository (how many were played).
     func load() {
         categories = [
             category(id: "stories", title: "Stories", image: "img_comprehension_stories", collection: "Stories"),
@@ -32,6 +33,7 @@ final class ComprehensionHubViewModel {
         ]
     }
 
+    // Only Stories has a collection, so only it navigates; the router pushes the Stories exercise list.
     func didTap(_ category: ComprehensionCategory) {
         guard let collection = category.collection else { return }
         router.go(.exerciseCollection(levelId: Self.levelId, collection: collection))
@@ -41,7 +43,7 @@ final class ComprehensionHubViewModel {
         router.back()
     }
 
-    /// Adds up the "x / 10" progress of every exercise in the collection.
+    // Adds up completed and target counts of every exercise in the category's collection for its progress bar.
     private func category(id: String, title: String, image: String, collection: String? = nil) -> ComprehensionCategory {
         var item = ComprehensionCategory(id: id, title: title, imageName: image, collection: collection)
         if let collection {

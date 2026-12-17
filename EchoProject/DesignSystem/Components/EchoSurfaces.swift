@@ -1,8 +1,8 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
+// Card surfaces: the standard translucent card and the larger hero card.
 extension View {
-    /// Translucent white card with a hairline border and soft shadow.
-    /// Used for exercise cards, skill cards and grouped content.
     func echoCard(cornerRadius: CGFloat = EchoRadius.card) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         return background(EchoColor.cardSurface, in: shape)
@@ -10,7 +10,6 @@ extension View {
             .echoShadow(.card)
     }
 
-    /// Large card that presents the recommended exercise at the top of Home.
     func echoHeroCard() -> some View {
         let shape = RoundedRectangle(cornerRadius: EchoRadius.hero, style: .continuous)
         return background(EchoColor.heroSurface, in: shape)

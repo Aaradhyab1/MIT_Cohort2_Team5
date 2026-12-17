@@ -1,27 +1,22 @@
+// Foundation: for Date, UUID and Calendar.
 import Foundation
 
-/// Sessions, per-exercise progress and Progress-tab summaries.
-/// This release: `InMemoryProgressRepository`, pre-filled from `DummyData`
-/// and updated in memory while the app is open.
+// Session history and per-exercise progress; every exercise calls finish when it ends.
 @MainActor
 protocol ProgressRepository: AnyObject {
-    /// Call when an exercise reaches its completion screen.
     @discardableResult
     func finish(exerciseId: String, correct: Int, total: Int) -> Outcome
     func progress(for exerciseId: String) -> ExerciseProgress
     func summary(for track: Track) -> TrackSummary
-    /// Every session so far, oldest first. Read by `ProgressEngine`.
     func allSessions() -> [SessionRecord]
-    /// Days in a row with practice, ending today or yesterday.
     func streakDays() -> Int
-    /// Settings › Reset progress: clears every session and exercise counter.
     func resetAll()
 #if DEBUG
-    /// Demo switcher only: swap in another child's history.
     func replaceSessions(_ sessions: [SessionRecord])
 #endif
 }
 
+// Starts from sample history and updates in memory while the app is open.
 @MainActor
 final class InMemoryProgressRepository: ProgressRepository {
     private let content: any ContentRepository
@@ -41,6 +36,7 @@ final class InMemoryProgressRepository: ProgressRepository {
         self.now = now
     }
 
+    // Records a session, bumps the exercise's count and keeps its best outcome; returns the outcome for the completion screen.
     @discardableResult
     func finish(exerciseId: String, correct: Int, total: Int) -> Outcome {
         let outcome = Outcome.from(correct: correct, total: total)
@@ -107,8 +103,6 @@ final class InMemoryProgressRepository: ProgressRepository {
         )
     }
 
-    /// Consecutive days with at least one session, ending today (or yesterday,
-    /// so the streak does not drop to 0 before today's practice).
     func streakDays() -> Int {
         let calendar = Calendar.current
         let practisedDays = Set(sessions.map { calendar.startOfDay(for: $0.startedAt) })

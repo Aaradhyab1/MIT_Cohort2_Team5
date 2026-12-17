@@ -1,7 +1,7 @@
+// Foundation: for Date and TimeInterval.
 import Foundation
 
-/// Which recording path the dummy service acts out, so every prototype
-/// screen (including mic denied and no voice) can be shown in the demo.
+// Which outcome the dummy recorder acts out, so demos can show every recording state.
 enum RecordingScenario: String, CaseIterable, Identifiable {
     case normal
     case micDenied
@@ -10,19 +10,17 @@ enum RecordingScenario: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
-/// Raw facts about a recording. Deciding what they mean (e.g. "no voice")
-/// is the ViewModel's job, not the service's.
+// Raw facts about a recording; ViewModels decide what they mean.
 struct RecordingResult: Hashable {
-    let fileName: String?       // nil for dummy recordings
+    let fileName: String?
     let duration: TimeInterval
-    let peakLevel: Double       // 0.0 (silence) ... 1.0 (loud)
+    let peakLevel: Double
 }
 
+// Records the child through the microphone and plays the recording back.
 @MainActor
 protocol RecordingService: AnyObject {
     var isRecording: Bool { get }
-    /// Loudness right now while recording, 0.0 (silence) ... 1.0 (loud), sampled ten
-    /// times a second. Lets a screen notice the child has stopped talking.
     var currentLevel: Double { get }
     func requestPermission() async -> Bool
     func startRecording()
@@ -30,13 +28,12 @@ protocol RecordingService: AnyObject {
     func playRecording(_ result: RecordingResult) async
 }
 
+// Fake recorder for previews, tests and demos.
 @MainActor
 final class DummyRecordingService: RecordingService {
-    /// Set from a hidden debug menu so a demo can show every recording state.
     var scenario: RecordingScenario = .normal
 
     private(set) var isRecording = false
-    /// The dummy never hears a voice; its screens stop through live captions instead.
     let currentLevel = 0.0
     private var startedAt: Date?
 

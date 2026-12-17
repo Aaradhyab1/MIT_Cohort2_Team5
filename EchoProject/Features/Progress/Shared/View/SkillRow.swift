@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// A skill with its icon, status, score and a progress bar underneath.
+// One skill with its status.
 struct SkillRow: View {
     let skill: ProgressSkill
     let tint: Color

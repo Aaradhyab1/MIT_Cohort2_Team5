@@ -1,11 +1,9 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Small capsule showing a fact about an exercise, such as its length or number of items.
-///
-///     EchoMetaPill(text: "5 min", systemImage: "clock")
+// Small capsule with a fact such as "3 min" or "5 sounds".
 struct EchoMetaPill: View {
     let text: String
-    /// Optional SF Symbol shown before the text.
     var systemImage: String? = nil
 
     var body: some View {
@@ -23,8 +21,7 @@ struct EchoMetaPill: View {
     }
 }
 
-/// Floating badge showing the child's current level, e.g. "③ You're at Level 3".
-/// Pinned to the top of the Home hero card.
+// Floating "Level 2" badge on cards.
 struct EchoLevelBadge: View {
     let level: Int
     let text: String

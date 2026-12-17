@@ -1,28 +1,19 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// CoreGraphics: for CGFloat.
 import CoreGraphics
 
-/// Which pictures the shared completion screen shows, per exercise or level and result.
-///
-/// Every exercise ends on the same completion screen; only the pictures change,
-/// as in the Figma completion frames of each section. A level not listed here
-/// shows the default symbol until its art is added.
+// Which pictures the completion screen shows for each exercise or level and result.
 struct CompletionArtwork {
     let images: [String]
-    /// Size of each picture.
     var width: CGFloat = 170
     var height: CGFloat = 174
-    /// Moves the art up, so more of a tall picture shows above the card.
     var lift: CGFloat = 0
-    /// Crops the picture to a circle with a white ring.
     var circular = false
 
-    /// Echo holding a star card (Figma "Story practice complete"). The picture is cut off
-    /// where the card starts, so it sits right on the card's top edge: legs and tail
-    /// are hidden behind the card.
     static let echoStarCard = CompletionArtwork(images: ["img_echo_star_card"], width: 188, height: 121)
 
     static func artwork(exerciseId: String, levelId: String?, outcome: Outcome) -> CompletionArtwork {
-        // Exercises whose story has no animals get their own picture.
         switch exerciseId {
         case "detection.hide-and-seek.doorbell":
             switch outcome {

@@ -1,9 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// How sure the child is with a skill (a level, or one game). Never shown as a raw count.
-///   0–35%  → just starting   (clinically: not present)
-///   36–79% → getting there   (clinically: in process)
-///   80–100% → got it!        (clinically: acquired)
+// How solid a skill is, from just starting to got it, based on recent scores.
 enum SkillStage: Int, Comparable, Hashable {
     case justStarting
     case gettingThere
@@ -18,7 +16,6 @@ enum SkillStage: Int, Comparable, Hashable {
 
     static func < (lhs: SkillStage, rhs: SkillStage) -> Bool { lhs.rawValue < rhs.rawValue }
 
-    /// Parent-friendly label for tags on cards and the Progress tab.
     var label: String {
         switch self {
         case .justStarting: "Just starting"
@@ -28,28 +25,24 @@ enum SkillStage: Int, Comparable, Hashable {
     }
 }
 
-/// The engine's view of one level or one game.
+// A skill's stage plus the numbers behind it.
 struct SkillState: Hashable {
-    let id: String            // level id or exercise id
-    let score: Double         // 0…1, rolling over the most recent answers
+    let id: String
+    let score: Double
     let stage: SkillStage
     let sessionCount: Int
 }
 
-/// What the engine suggests for the current level. Shown to the parent, never the child.
+// A nudge to move up or down a level, shown on Listening home.
 enum LevelSuggestion: Equatable {
     case stepDown(from: Int, to: Int)
     case stepUp(from: Int, to: Int)
 }
 
-/// Every threshold in one place, so they are easy to tune.
+// The score cut-offs and session counts behind the skill stages and suggestions.
 enum ProgressThresholds {
-    /// 36% and up is "Getting there".
     static let gettingTherePercent = 36
-    /// 80% and up is "Got it!".
     static let gotItPercent = 80
-    /// The rolling score looks at this many recent sessions.
     static let rollingSessions = 5
-    /// This many "Just starting" sessions in a row at the current level suggests a step down.
     static let stepDownSessions = 3
 }

@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "About your child": Leo on the grass, two optional date fields, Continue and Skip.
-/// Figma: Precoding_FINAL › 02 · Onboarding › "Onboarding / Child profile — optional".
+// Screen: onboarding dates; tap a field to pick birth and device activation month and year, then Continue or Skip.
 struct ChildProfileView: View {
     @State private var vm: ChildProfileViewModel
 
@@ -12,7 +12,6 @@ struct ChildProfileView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                // Figma: "Art · Leo · Birthday cupcake" — Leo on the shared grass mound.
                 EchoGrassStage(size: 128, characterScale: 1.077, characterTop: -0.115) {
                     EchoAssetImage(name: "img_leo_cupcake")
                 }
@@ -31,7 +30,7 @@ struct ChildProfileView: View {
 
                 form
                     .padding(.top, 33)
-                    .padding(.horizontal, 13)   // card is 336 pt wide on a 402 pt screen
+                    .padding(.horizontal, 13)
             }
             .multilineTextAlignment(.center)
             .padding(.horizontal, EchoSpacing.screenHorizontal)
@@ -40,13 +39,11 @@ struct ChildProfileView: View {
         .scrollBounceBehavior(.basedOnSize)
         .echoScreenBackground()
         .toolbar(.hidden, for: .navigationBar)
-        .navigationBarBackButtonHidden()   // no swiping back to the splash
+        .navigationBarBackButtonHidden()
         .sheet(item: $vm.editingField) { _ in
             calendarSheet
         }
     }
-
-    // MARK: - Card
 
     private var form: some View {
         VStack(spacing: 18.5) {
@@ -69,15 +66,13 @@ struct ChildProfileView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.plain)
-            .padding(.top, -12)   // Skip sits 6.5 pt under Continue in Figma
+            .padding(.top, -12)
         }
         .padding(.horizontal, 23.5)
         .padding(.top, 21.5)
         .padding(.bottom, 20)
         .echoCard()
     }
-
-    // MARK: - Calendar
 
     private var calendarSheet: some View {
         NavigationStack {
@@ -105,7 +100,6 @@ struct ChildProfileView: View {
         .presentationDetents([vm.isMonthYearOnly ? .height(320) : .height(480)])
     }
 
-    /// Month and year wheels for the activation date (no day).
     private var monthYearPicker: some View {
         let cal = Calendar.current
         let month = cal.component(.month, from: vm.draftDate)
@@ -126,11 +120,9 @@ struct ChildProfileView: View {
     }
 }
 
-/// One date field: label with a calendar icon, the date (or "mm/dd/yyyy"), and a hairline.
-/// Tapping anywhere on it opens the calendar.
+// One tappable date field showing the chosen month and year or a placeholder.
 private struct DateFieldRow: View {
     let title: String
-    /// Nil while no date is chosen.
     let value: String?
     var placeholder = "mm/dd/yyyy"
     let action: () -> Void

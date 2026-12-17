@@ -1,33 +1,25 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Shown after every sentence or paragraph: cheering kids over a frosted card with the
-/// result and the real accuracy in a ring. One view for all four categories and all four
-/// results; only the words, the ring colour and the buttons change.
-/// Figma: Precoding_FINAL › 13 · Speech — Paragraphs › "Paragraphs / Completion".
+// Screen: result after each passage, with the accuracy ring and Try again or Next sentence.
 struct SentencesCompletionView: View {
     let result: SentencesResult
-    /// "Next sentence", or "Back to home" after the last passage.
     var continueTitle = "Back to home"
     let onTryAgain: () -> Void
     let onContinue: () -> Void
 
-    /// How far the card covers the bottom of the kids.
     private static let cardOverlap: CGFloat = 22
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Fills the ring from empty when the screen appears.
     @State private var ringFill = 0.0
 
     var body: some View {
         VStack(spacing: 0) {
-            // The kids stand behind the card, which covers the bottom of their shirts
-            // (Figma: kids at y 140–356, card from y 334, so a 22 pt overlap).
             ZStack(alignment: .top) {
                 Image("img_duo_cheering")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 305, height: 172)
-                    // Fade the cut edge, so no hard line shows through the frosted card.
                     .mask {
                         LinearGradient(
                             stops: [.init(color: .black, location: 0.8), .init(color: .clear, location: 1)],
@@ -54,8 +46,6 @@ struct SentencesCompletionView: View {
         .sensoryFeedback(.success, trigger: ringFill) { _, _ in result.tier == .amazing }
     }
 
-    // MARK: - Frosted card (Figma "frosted results", 342 × 286, 42 pt corners)
-
     private var card: some View {
         VStack(spacing: 4) {
             Text(result.tier.title)
@@ -80,8 +70,7 @@ struct SentencesCompletionView: View {
         .shadow(color: Color(hex: 0x2173B2, opacity: 0.12), radius: 12, y: 8)
     }
 
-    // MARK: - Accuracy ring (116 pt, filled to the real percentage)
-
+    // Ring that fills to the real accuracy percent when the screen appears.
     private var accuracyRing: some View {
         ZStack {
             Circle()
@@ -107,15 +96,14 @@ struct SentencesCompletionView: View {
 
     private var ringColor: Color {
         switch result.tier {
-        case .keepTrying: Color(hex: 0xF4A261)     // soft orange
-        case .almostThere: Color(hex: 0xF4C542)    // yellow
-        case .greatJob: Color(hex: 0xA3D977)       // light green
-        case .amazing: Color(hex: 0x34C997)        // green
+        case .keepTrying: Color(hex: 0xF4A261)
+        case .almostThere: Color(hex: 0xF4C542)
+        case .greatJob: Color(hex: 0xA3D977)
+        case .amazing: Color(hex: 0x34C997)
         }
     }
 
-    // MARK: - Try again / Next sentence or Back to home (Figma "Completion actions", 280 wide)
-
+    // Try again only for lower scores; the other button goes to the next passage or back home.
     private var buttons: some View {
         VStack(spacing: EchoSpacing.buttonStack) {
             if result.tier.offersTryAgain {

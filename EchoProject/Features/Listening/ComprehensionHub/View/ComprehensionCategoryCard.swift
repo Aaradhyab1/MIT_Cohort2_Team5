@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// White tile with a picture, the category name and its progress.
-/// Every tile looks the same; only built categories (Stories) respond to a tap.
+// Hub tile showing the category picture, its name and a completed / target progress bar.
 struct ComprehensionCategoryCard: View {
     let category: ComprehensionCategory
     let action: () -> Void

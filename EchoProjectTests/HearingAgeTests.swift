@@ -1,7 +1,11 @@
+// Foundation: for Date and Calendar.
 import Foundation
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
+// Hearing age from the device activation date.
 @MainActor
 struct HearingAgeTests {
     private let now = Date()

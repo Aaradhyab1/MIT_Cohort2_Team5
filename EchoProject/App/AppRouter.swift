@@ -1,21 +1,21 @@
+// SwiftUI: NavigationPath, the stack of pushed screens for each tab.
 import SwiftUI
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
+// The three tabs at the bottom of the app.
 enum AppTab: Hashable {
     case listening
     case speaking
     case progress
 }
 
-/// Single source of truth for navigation.
-///
-/// ViewModels call `router.go(.exercise(exerciseId: id))`, `router.back()` etc.
-/// Views never push or build destinations themselves.
+// Single source of truth for navigation: ViewModels call go, back or popToRoot, and the paths drive each NavigationStack.
 @Observable
 @MainActor
 final class AppRouter {
     enum Overlay: String, Identifiable {
-        case leavePractice      // "Leave this practice?"
+        case leavePractice
         var id: String { rawValue }
     }
 
@@ -32,9 +32,7 @@ final class AppRouter {
         self.isOnboardingComplete = isOnboardingComplete
     }
 
-    // MARK: - Navigation
-
-    /// Pushes onto onboarding until it is finished, then onto the current tab.
+    // Pushes onto onboarding until it is finished, then onto the current tab's stack.
     func go(_ route: Route) {
         updateCurrentPath { $0.append(route) }
     }
@@ -53,14 +51,14 @@ final class AppRouter {
         selectedTab = tab
     }
 
+    // Ends onboarding: RootView swaps the onboarding stack for the tab bar.
     func finishOnboarding() {
         onboardingPath = NavigationPath()
         selectedTab = .listening
         isOnboardingComplete = true
     }
 
-    // MARK: - Overlays
-
+    // Overlays drawn by RootView above everything, e.g. "Leave this practice?".
     func presentLeavePractice() {
         overlay = .leavePractice
     }
@@ -69,16 +67,13 @@ final class AppRouter {
         overlay = nil
     }
 
-    /// "Leave" on the leave overlay: closes it and returns to the screen the exercise
-    /// was started from, removing the exercise and its Before you start screen.
+    // Leave on the overlay: removes the exercise and its intro screen, back to where it was started.
     func leavePractice() {
         overlay = nil
         updateCurrentPath { path in
             path.removeLast(min(2, path.count))
         }
     }
-
-    // MARK: - Private
 
     private func updateCurrentPath(_ change: (inout NavigationPath) -> Void) {
         guard isOnboardingComplete else {

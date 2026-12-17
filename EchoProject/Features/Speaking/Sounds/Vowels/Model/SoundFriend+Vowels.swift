@@ -1,7 +1,8 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
+// The three vowel friends (plane, owl, mouse) used in Vowel sounds.
 extension SoundFriend {
-    /// The three friends in one Vowel sounds practice, in order.
     static let vowelFriends: [SoundFriend] = [
         SoundFriend(
             id: "plane", name: "Plane", vowel: "aaa", ipa: "ɑː",

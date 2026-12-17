@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Choose a starting level": a dropdown of the 4 levels, then Continue once one is picked.
-/// Figma: "Overlay — Custom level / closed", "/ open" and "/ selected 1–4".
+// Overlay to pick a starting level from a dropdown and continue.
 struct CustomLevelOverlay: View {
     let vm: ChoosePathViewModel
 

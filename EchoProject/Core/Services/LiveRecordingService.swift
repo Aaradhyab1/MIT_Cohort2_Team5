@@ -1,9 +1,9 @@
+// Foundation: for UUID, URL and FileManager.
 import Foundation
+// AVFoundation: audio and speech, via AVAudioPlayer, AVAudioRecorder, AVAudioSession and AVAudioApplication.
 import AVFoundation
 
-/// Where recordings are kept: a private temporary folder on the iPhone.
-/// Recordings never leave the device. Each new recording replaces the old ones,
-/// and the system clears the folder on its own.
+// Where recordings are saved, and cleaning them up.
 enum RecordingFiles {
     static var folder: URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("EchoRecordings", isDirectory: true)
@@ -18,10 +18,8 @@ enum RecordingFiles {
     }
 }
 
-/// Puts the shared audio session into play-and-record mode, so one screen can
-/// speak to the child and then listen to them.
+// Sets the shared audio session so the app can record and play aloud.
 enum EchoAudioSession {
-    /// Returns false (and prints why in the Xcode console) if iOS refused the setup.
     @discardableResult
     static func activate() -> Bool {
         let session = AVAudioSession.sharedInstance()
@@ -36,11 +34,7 @@ enum EchoAudioSession {
     }
 }
 
-/// Records the child with the real microphone (AVAudioRecorder) and plays
-/// the recording back (AVAudioPlayer).
-///
-/// While recording it samples the loudness ten times a second and keeps the
-/// loudest value, so a ViewModel can tell "no voice" from "said something".
+// Real microphone recording, with a level meter so silence can be detected.
 @MainActor
 final class LiveRecordingService: RecordingService {
     private(set) var isRecording = false
@@ -67,7 +61,6 @@ final class LiveRecordingService: RecordingService {
         isRecording = false
         guard EchoAudioSession.activate() else { return }
 
-        // Keep only the newest attempt on the phone.
         RecordingFiles.deleteAll()
         do {
             try FileManager.default.createDirectory(at: RecordingFiles.folder, withIntermediateDirectories: true)
@@ -76,7 +69,6 @@ final class LiveRecordingService: RecordingService {
             return
         }
 
-        // 16 kHz mono is what speech recognition works best with, and keeps files small.
         let fileName = "attempt-\(UUID().uuidString).wav"
         let settings: [String: Any] = [
             AVFormatIDKey: Int(kAudioFormatLinearPCM),
@@ -117,7 +109,7 @@ final class LiveRecordingService: RecordingService {
             return RecordingResult(fileName: nil, duration: 0, peakLevel: 0)
         }
         sampleLevel()
-        let duration = recorder.currentTime     // read before stop(), which resets it
+        let duration = recorder.currentTime
         recorder.stop()
         self.recorder = nil
         print("[Echo recording] Recorded \(String(format: "%.1f", duration)) s, loudest level \(String(format: "%.3f", loudestLevel)).")
@@ -146,8 +138,6 @@ final class LiveRecordingService: RecordingService {
         }
     }
 
-    // MARK: - Private
-
     private func stopPlayback() {
         player?.stop()
         player = nil
@@ -165,8 +155,8 @@ final class LiveRecordingService: RecordingService {
     private func sampleLevel() {
         guard let recorder else { return }
         recorder.updateMeters()
-        let decibels = Double(recorder.peakPower(forChannel: 0))   // -160 (silence) ... 0 (loudest)
-        let level = pow(10, decibels / 20)                          // the same loudness on a 0 ... 1 scale
+        let decibels = Double(recorder.peakPower(forChannel: 0))
+        let level = pow(10, decibels / 20)
         currentLevel = level
         loudestLevel = max(loudestLevel, level)
     }

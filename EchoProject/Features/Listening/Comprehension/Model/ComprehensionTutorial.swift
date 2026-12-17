@@ -1,6 +1,9 @@
+// Foundation: for TimeInterval.
 import Foundation
 
+// Scripted "How to play" demos for Ordering and Matching: the steps, sample cards and timing of each animation.
 enum ComprehensionTutorial {
+    // Frames of the Ordering demo, played in order: cards appear, a hand drags each one into its numbered place.
     enum OrderingStep: Int, Equatable {
         case waiting
         case pointToSeed
@@ -32,24 +35,17 @@ enum ComprehensionTutorial {
         var hasStarted: Bool { self != .waiting }
     }
 
-    /// The "How to play" demo for Match the following. Every pair plays the same three beats,
-    /// so the rhythm stays even: the finger presses the fruit's dot, drags a line across to
-    /// its colour's dot, then lets go. Pairs play in `matchingPairs` order.
+    // Frames of the Matching demo: press a fruit's dot, drag a line to its colour, let go, then all pairs turn green.
     enum MatchingStep: Hashable {
         case waiting
-        /// Finger presses the fruit's dot.
         case touch(pair: Int)
-        /// Finger has dragged the line across to the colour's dot.
         case drag(pair: Int)
-        /// Finger lifts off; the pair stays connected.
         case release(pair: Int)
-        /// All pairs connected and checked.
         case completed
 
         var isCompleted: Bool { self == .completed }
         var hasStarted: Bool { self != .waiting }
 
-        /// The pair being demonstrated, if any.
         var pair: Int? {
             switch self {
             case .touch(let pair), .drag(let pair), .release(let pair): pair
@@ -74,7 +70,6 @@ enum ComprehensionTutorial {
             }
         }
 
-        /// The finger is pressed down (slightly smaller) while touching and dragging.
         var handIsPressing: Bool {
             switch self {
             case .touch, .drag: true
@@ -82,7 +77,6 @@ enum ComprehensionTutorial {
             }
         }
 
-        /// How much of each pair's line is drawn, 0...1, in `matchingPairs` order.
         func lineProgress(forPair index: Int) -> Double {
             switch self {
             case .waiting: 0
@@ -92,8 +86,6 @@ enum ComprehensionTutorial {
             }
         }
 
-        /// Cards with a blue outline and a filled dot: every connected pair, the fruit being
-        /// pressed, and the colour once the line reaches it. Cleared on the checked frame.
         var activeItems: Set<String> {
             guard let current = pair else { return [] }
             var items: Set<String> = []
@@ -142,8 +134,7 @@ enum ComprehensionTutorial {
         case easeOut
     }
 
-    /// One prototype connection: wait `delay` on the current frame (after its own animation
-    /// has finished), then animate into `step` over `duration`.
+    // How long to wait before a frame and which animation curve it uses, matching the Figma prototype.
     struct Transition<Step: Equatable> {
         let step: Step
         let delay: TimeInterval
@@ -156,12 +147,10 @@ enum ComprehensionTutorial {
     static let matchingTitle = "Find the matching pairs"
     static let matchingSubtitle = "Match each fruit to its color."
 
-    // Figma uses a 1.5 s opening wait, then 0.75 s delays and 0.48 s EaseInOut transitions.
     static let openingDelay: TimeInterval = 1.5
     static let frameDelay: TimeInterval = 0.75
     static let animationDuration: TimeInterval = 0.48
 
-    /// Figma starts with water, seed, flower; the walkthrough moves them into story order.
     static let orderingCards = [
         OrderingCard(id: "water", title: "Water the seed.", artwork: .water),
         OrderingCard(id: "seed", title: "Plant a seed.", artwork: .seed),
@@ -174,7 +163,6 @@ enum ComprehensionTutorial {
         MatchingPair(id: "grapes", fruit: "Grapes", fruitArtwork: "img_tutorial-grapes", colorId: "purple")
     ]
 
-    /// The right column order in Figma is intentionally different from the answer order.
     static let matchingColors = [
         MatchingColor(id: "red", title: "Red", artwork: "img_tutorial-red"),
         MatchingColor(id: "yellow", title: "Yellow", artwork: "img_tutorial-yellow"),
@@ -190,8 +178,6 @@ enum ComprehensionTutorial {
         Transition(step: .completed, delay: frameDelay)
     ]
 
-    /// The same timing for every pair: a smooth glide to the fruit, a short hold, one steady
-    /// drag across, then the finger lifts and moves on.
     static let matchingTransitions: [Transition<MatchingStep>] = {
         var transitions: [Transition<MatchingStep>] = []
         for pair in matchingPairs.indices {
@@ -203,8 +189,6 @@ enum ComprehensionTutorial {
         return transitions
     }()
 
-    /// Seconds between entering one matching step and entering the next: the previous
-    /// animation finishes, then the hold before this one.
     static func matchingPause(before index: Int) -> TimeInterval {
         guard matchingTransitions.indices.contains(index) else { return 0 }
         let previousAnimation = index == 0 ? 0 : matchingTransitions[index - 1].duration

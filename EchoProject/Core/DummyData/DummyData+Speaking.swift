@@ -1,8 +1,8 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
+// Speaking levels and their exercises: Sounds, Words, Sentences and Conversation content.
 extension DummyData {
-
-    // MARK: - Levels (the four Speaking sections)
 
     static let speakingLevels: [Level] = [
         Level(
@@ -10,7 +10,7 @@ extension DummyData {
             track: .speaking,
             order: 1,
             title: "Sounds",
-            subtitle: "Vowels, consonants and syllables",           // TODO(copy)
+            subtitle: "Vowels, consonants and syllables",
             illustration: "level_sounds",
             exerciseIds: ["sounds.vowel", "sounds.consonant", "sounds.syllable", "sounds.speech-sound-pattern"]
         ),
@@ -19,7 +19,7 @@ extension DummyData {
             track: .speaking,
             order: 2,
             title: "Words",
-            subtitle: "Say words beat by beat",                     // TODO(copy)
+            subtitle: "Say words beat by beat",
             illustration: "level_words",
             exerciseIds: ["words.one-syllable", "words.two-syllable", "words.three-syllable", "words.four-plus-syllable"]
         ),
@@ -28,7 +28,7 @@ extension DummyData {
             track: .speaking,
             order: 3,
             title: "Sentences",
-            subtitle: "Read along and tap any word",                // TODO(copy)
+            subtitle: "Read along and tap any word",
             illustration: "level_sentences",
             exerciseIds: [
                 "sentences.simple-phrases",
@@ -42,50 +42,41 @@ extension DummyData {
             track: .speaking,
             order: 4,
             title: "Conversation",
-            subtitle: "Practise a real-life chat",                  // TODO(copy)
+            subtitle: "Practise a real-life chat",
             illustration: "level_conversation",
             exerciseIds: ["conversation.ice-cream-shop", "conversation.doctor-visit", "conversation.new-friend"]
         )
     ]
 
-    // Exercises
-
     static let speakingExercises: [Exercise] = [
-        // Sounds: listen, then record 10 times
         Exercise(
             id: "sounds.vowel", levelId: "speaking.sounds", type: .listenAndRecord,
-            title: "Vowel", summary: "Say the vowel sound",                         // TODO(copy)
+            title: "Vowel", summary: "Say the vowel sound",
             illustration: "ex_vowel",
-            items: [recordItem("vowel-a", text: "a")]                               // TODO(copy)
+            items: [recordItem("vowel-a", text: "a")]
         ),
         Exercise(
             id: "sounds.consonant", levelId: "speaking.sounds", type: .listenAndRecord,
-            title: "Consonant", summary: "Say the consonant sound",                 // TODO(copy)
+            title: "Consonant", summary: "Say the consonant sound",
             illustration: "ex_consonant",
-            items: [recordItem("consonant-m", text: "m")]                           // TODO(copy)
+            items: [recordItem("consonant-m", text: "m")]
         ),
         Exercise(
             id: "sounds.syllable", levelId: "speaking.sounds", type: .listenAndRecord,
-            title: "Syllable", summary: "Say the syllable",                         // TODO(copy)
+            title: "Syllable", summary: "Say the syllable",
             illustration: "ex_syllable",
-            items: [recordItem("syllable-ba", text: "ba")]                          // TODO(copy)
+            items: [recordItem("syllable-ba", text: "ba")]
         ),
         Exercise(
             id: "sounds.speech-sound-pattern", levelId: "speaking.sounds", type: .listenAndRecord,
-            title: "Speech Sound Pattern", summary: "Copy the sound pattern",       // TODO(copy)
+            title: "Speech Sound Pattern", summary: "Copy the sound pattern",
             illustration: "ex_speech-sound-pattern",
-            items: [recordItem("pattern-ba-ba", text: "ba ba")]                     // TODO(copy)
+            items: [recordItem("pattern-ba-ba", text: "ba ba")]
         ),
 
-        // Words: listen, say the word once, checked with speech recognition (Figma: 12 · Speech — Words).
-        // Grouped by syllables (beats): 1, 2, 3, then 4 or more, each list shortest word first.
-        // Each exercise holds 20 words;
-        // every practice picks 5 of them at random (WordsPracticeViewModel.wordsPerSession).
-        // Pronunciation help splits every word by syllable: "dog" stays one part,
-        // "ap · ple" is two, "ba · na · na" is three.
         Exercise(
             id: "words.one-syllable", levelId: "speaking.words", type: .listenAndRecord,
-            title: "1 syllable", summary: "One beat, like Sun",                     // TODO(copy)
+            title: "1 syllable", summary: "One beat, like Sun",
             illustration: "img_1_syllable",
             items: [
                 wordItem("Sun", parts: [("SUN", "sun")], accepted: ["sun", "son"]),
@@ -112,7 +103,7 @@ extension DummyData {
         ),
         Exercise(
             id: "words.two-syllable", levelId: "speaking.words", type: .listenAndRecord,
-            title: "2 syllables", summary: "Two beats, like Ap-ple",                // TODO(copy)
+            title: "2 syllables", summary: "Two beats, like Ap-ple",
             illustration: "img_2_syllable",
             items: [
                 wordItem("Baby", parts: [("BA", "bay"), ("BY", "bee")]),
@@ -139,7 +130,7 @@ extension DummyData {
         ),
         Exercise(
             id: "words.three-syllable", levelId: "speaking.words", type: .listenAndRecord,
-            title: "3 syllables", summary: "Three beats, like Ba-na-na",            // TODO(copy)
+            title: "3 syllables", summary: "Three beats, like Ba-na-na",
             illustration: "img_3_syllable",
             items: [
                 wordItem("Piano", parts: [("PI", "pee"), ("A", "an"), ("NO", "oh")]),
@@ -166,7 +157,7 @@ extension DummyData {
         ),
         Exercise(
             id: "words.four-plus-syllable", levelId: "speaking.words", type: .listenAndRecord,
-            title: "4 syllables & more", summary: "Long words, like Wa-ter-mel-on",  // TODO(copy)
+            title: "4 syllables & more", summary: "Long words, like Wa-ter-mel-on",
             illustration: "img_4_or_more_syllable",
             items: [
                 wordItem("Avocado", parts: [("A", "ah"), ("VO", "voh"), ("CA", "kah"), ("DO", "doe")]),
@@ -192,13 +183,6 @@ extension DummyData {
             ]
         ),
 
-        // Sentences: read aloud while the words light up, tap a word to hear it.
-        // Each item is one passage; its options give syllables for longer words.
-        // Grouped by how the language is built, not by word count, and each category
-        // gets a little harder from its first passage to its last.
-
-        // Simple phrases: 3–5 words that are not a full sentence (no verb).
-        // Everyday expressions → a thing with a describing word → a longer naming phrase.
         Exercise(
             id: "sentences.simple-phrases", levelId: "speaking.sentences", type: .readAlong,
             title: "Simple Phrases", summary: "Read short groups of words",
@@ -229,8 +213,6 @@ extension DummyData {
             ]
         ),
 
-        // Short sentences: one complete idea, simple words.
-        // A feeling → describing something → a plan with a place and a time.
         Exercise(
             id: "sentences.short-sentences", levelId: "speaking.sentences", type: .readAlong,
             title: "Short Sentences", summary: "Read a sentence with one idea",
@@ -257,8 +239,6 @@ extension DummyData {
             ]
         ),
 
-        // Combined sentences: two ideas joined by and, but, or, so.
-        // A "but" sentence → a longer "so" sentence.
         Exercise(
             id: "sentences.combined-sentences", levelId: "speaking.sentences", type: .readAlong,
             title: "Combined Sentences", summary: "Join two ideas with and, but, or, so",
@@ -285,8 +265,6 @@ extension DummyData {
             ]
         ),
 
-        // Paragraphs: 3–5 connected sentences about one topic.
-        // A daily routine in three sentences.
         Exercise(
             id: "sentences.paragraphs", levelId: "speaking.sentences", type: .readAlong,
             title: "Paragraphs", summary: "Read a few sentences about one topic",
@@ -337,15 +315,10 @@ extension DummyData {
             ]
         ),
 
-        // Conversation: a real-life role-play (Figma: kalp › 14 · Speech — Conversation).
-        // Each turn is a question with 2–3 choices, so there is one definite answer to check.
-        // An answer that is not one of the choices makes the shopkeeper ask again
-        // ("Sorry, you can only choose …", built by ConversationTurn.retryLine).
-        // `image` / Option `image` are empty picture slots until those assets are added.
         Exercise(
             id: "conversation.ice-cream-shop", levelId: "speaking.conversation", type: .conversation,
-            title: "Ice Cream Shop", summary: "Order your favourite ice cream",     // TODO(copy)
-            illustration: "img_mia_serving_ice_cream",   // Mia the shopkeeper, new art style
+            title: "Ice Cream Shop", summary: "Order your favourite ice cream",
+            illustration: "img_mia_serving_ice_cream",
             repetitions: 1,
             items: [
                 conversationTurn(
@@ -371,7 +344,6 @@ extension DummyData {
                 )
             ]
         ),
-        // Doctor Visit: Mia is the doctor. 4 turns; a calm, familiar check-up routine.
         Exercise(
             id: "conversation.doctor-visit", levelId: "speaking.conversation", type: .conversation,
             title: "Doctor Visit", summary: "Tell the doctor how you feel",
@@ -408,7 +380,6 @@ extension DummyData {
                 )
             ]
         ),
-        // New Friend: Mia meets the child at the park. 5 turns of small talk and making a plan.
         Exercise(
             id: "conversation.new-friend", levelId: "speaking.conversation", type: .conversation,
             title: "New Friend", summary: "Make a friend at the park",
@@ -454,10 +425,6 @@ extension DummyData {
         )
     ]
 
-    // Builders
-
-    /// A passage to read aloud. `syllables` tells the pronunciation sheet how to say
-    /// longer words ("morning" → "MOR-ning"); other words show in capitals ("DOG").
     private static func readingItem(_ id: String, _ text: String, syllables: [String: String] = [:]) -> ExerciseItem {
         ExerciseItem(
             id: id,
@@ -467,11 +434,6 @@ extension DummyData {
         )
     }
 
-    /// A conversation turn: the shopkeeper's question, the choices the child can say, and
-    /// how the shopkeeper confirms an answer ("{choice}" is replaced by it).
-    /// `background` is the full-screen shop for this turn: Mia with the counter showing
-    /// what she is asking about (flavours, cup and cone, toppings).
-    /// "img_choice_<choice>" (e.g. "img_choice_chocolate") is the picture for each choice.
     private static func conversationTurn(_ id: String, question: String, choices: [String],
                                          background: String? = nil, confirmation: String,
                                          prompt: String = "Tell the shopkeeper what you would like.",
@@ -491,13 +453,6 @@ extension DummyData {
         )
     }
 
-    /// A word to say, broken into parts for pronunciation help.
-    ///
-    /// Each part is (chip text, how it sounds), one part per syllable: "AP" + "PLE" said
-    /// "ap", "pull". A one-syllable word is a single part, said as the word itself ("dog"). The sound is spelled like a word so the voice says it
-    /// smoothly. The hint shown to the parent,
-    /// e.g. "s · un → sun", is built from the chips.
-    /// `accepted` lists what counts as said right; it defaults to the word itself.
     private static func wordItem(_ word: String, parts: [(chip: String, sound: String)], accepted: [String]? = nil) -> ExerciseItem {
         let id = word.lowercased()
         let hint = parts.count > 1

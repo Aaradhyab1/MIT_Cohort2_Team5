@@ -1,6 +1,7 @@
+// Foundation: for TimeInterval.
 import Foundation
 
-/// What the narrator reports back while it reads a story.
+// What the narrator reports while reading a story.
 enum NarrationEvent: Equatable {
     case started
     case progress(Double)
@@ -10,8 +11,7 @@ enum NarrationEvent: Equatable {
     case failed(String)
 }
 
-/// Reading speeds offered to the child. Ages 5–8 follow a story best at roughly
-/// 120–160 words per minute, a little slower than the adult default.
+// Narration speeds; normal uses the app's standard voice rate.
 enum NarrationSpeed: String, CaseIterable, Identifiable {
     case slow
     case normal
@@ -35,8 +35,6 @@ enum NarrationSpeed: String, CaseIterable, Identifiable {
         }
     }
 
-    /// `AVSpeechUtterance.rate`, where 0.5 is the system default.
-    /// Normal is the app's standard voice pace (`EchoVoice`), the same as in Words.
     var rate: Float {
         switch self {
         case .slow: EchoVoice.slowRate
@@ -54,22 +52,19 @@ enum NarrationSpeed: String, CaseIterable, Identifiable {
     }
 }
 
-/// Reads a story's text aloud. Events arrive on the main actor through `onEvent`.
+// Reads a story aloud, sentence by sentence, and reports progress through onEvent.
 @MainActor
 protocol StoryNarrationService: AnyObject {
     var onEvent: ((NarrationEvent) -> Void)? { get set }
-    /// Starts reading from the sentence at `fraction` (0...1) of the text.
     func speak(_ text: String, from fraction: Double, speed: NarrationSpeed)
     func pause()
     func resume()
     func stop()
-    /// How long reading `text` really takes with the app's voice, in seconds, including
-    /// the pause after each sentence. `nil` when it can't be measured (previews, tests).
     func measuredDuration(of text: String, speed: NarrationSpeed) async -> TimeInterval?
 }
 
+// Defaults: a word-count estimate of the length, and no measurement unless the narrator supports it.
 extension StoryNarrationService {
-    /// Rough length from the word count, used until the real length has been measured.
     func estimatedDuration(of text: String, speed: NarrationSpeed) -> TimeInterval {
         StoryText.estimatedDuration(of: text, speed: speed)
     }
@@ -79,18 +74,16 @@ extension StoryNarrationService {
     }
 }
 
-/// One sentence of a story and where it starts in the full text (UTF-16 offset,
-/// the unit `AVSpeechSynthesizer` reports progress in).
+// One sentence of a story and where it starts in the text.
 struct StorySentence: Equatable {
     let text: String
     let offset: Int
 }
 
+// Splits story text into sentences and estimates reading time.
 enum StoryText {
-    /// Seconds of silence after each sentence, so young listeners can follow along.
     static let pauseAfterSentence: TimeInterval = 0.35
 
-    /// Rough reading time in seconds from the word count, plus the pause after each sentence.
     static func estimatedDuration(of text: String, speed: NarrationSpeed = .normal) -> TimeInterval {
         let words = text.split { $0.isWhitespace }.count
         return Double(words) / speed.wordsPerMinute * 60 + Double(sentences(in: text).count) * pauseAfterSentence

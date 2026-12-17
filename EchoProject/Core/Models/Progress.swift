@@ -1,13 +1,12 @@
+// Foundation: for Date and UUID.
 import Foundation
 
-/// Result shown on the completion screen.
+// Result shown on the completion screen; the score thresholds are defined here only.
 enum Outcome: String, Codable, Hashable, CaseIterable {
     case greatJob
     case almostThere
     case keepPractising
 
-    /// Maps a score to a completion screen: 80% and above, 50–79%, under 50%.
-    /// Thresholds live here, in one place, so they can be tuned without touching any screen.
     static func from(correct: Int, total: Int) -> Outcome {
         guard total > 0 else { return .keepPractising }
         let ratio = Double(correct) / Double(total)
@@ -16,7 +15,6 @@ enum Outcome: String, Codable, Hashable, CaseIterable {
         return .keepPractising
     }
 
-    /// Higher is better; used to keep the best outcome per exercise.
     var rank: Int {
         switch self {
         case .keepPractising: return 0
@@ -31,7 +29,7 @@ enum Outcome: String, Codable, Hashable, CaseIterable {
     }
 }
 
-/// One time an exercise was played to the end.
+// One finished play of an exercise: when, and how many answers were right.
 struct SessionRecord: Codable, Identifiable, Hashable {
     let id: UUID
     let exerciseId: String
@@ -41,7 +39,7 @@ struct SessionRecord: Codable, Identifiable, Hashable {
     var outcome: Outcome?
 }
 
-/// Drives the "3/10" on exercise cards.
+// How many times an exercise has been completed, driving the "3 / 10" on cards.
 struct ExerciseProgress: Codable, Hashable {
     let exerciseId: String
     var completedCount: Int
@@ -51,6 +49,7 @@ struct ExerciseProgress: Codable, Hashable {
     var isComplete: Bool { completedCount >= targetCount }
 }
 
+// Completed exercises out of all exercises in one level.
 struct LevelCompletion: Codable, Hashable, Identifiable {
     var id: String { levelId }
     let levelId: String
@@ -58,7 +57,7 @@ struct LevelCompletion: Codable, Hashable, Identifiable {
     let totalExercises: Int
 }
 
-/// Everything the Progress tab shows for one track.
+// Summary of one track for the Progress tab.
 struct TrackSummary: Codable, Hashable {
     let track: Track
     let streakDays: Int

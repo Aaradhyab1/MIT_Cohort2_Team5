@@ -1,5 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
+// Card listing the track's skills.
 struct SkillsCard: View {
     let skills: [ProgressSkill]
     let tint: Color

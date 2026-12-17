@@ -1,6 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// ViewModel factory for the parent Profile screen.
+// Builds the parent profile ViewModel.
 extension AppContainer {
     func makeProfileOverviewViewModel() -> ProfileOverviewViewModel {
         ProfileOverviewViewModel(profile: profile, content: content, progress: progress, router: router)

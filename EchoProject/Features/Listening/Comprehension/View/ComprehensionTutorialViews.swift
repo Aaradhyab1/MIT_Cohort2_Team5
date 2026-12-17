@@ -1,5 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
+// Screen: animated "How to play" demo for Ordering, opened from the question's How to play pill.
 struct ComprehensionOrderingTutorialView: View {
     let vm: OrderingViewModel
 
@@ -31,12 +33,12 @@ struct ComprehensionOrderingTutorialView: View {
     }
 }
 
+// Screen: animated "How to play" demo for Matching; each frame animates with its own Figma timing.
 struct ComprehensionMatchingTutorialView: View {
     let vm: MatchingViewModel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    /// Each frame animates in with the duration and curve of its own Figma connection.
     private var animation: Animation? {
         guard !reduceMotion else { return nil }
         let transition = vm.tutorialTransition
@@ -68,6 +70,7 @@ struct ComprehensionMatchingTutorialView: View {
     }
 }
 
+// Shared tutorial layout: title, the demo board, and "Got it" once the demo has finished.
 private struct ComprehensionTutorialScreen<Step: Equatable, Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -143,6 +146,7 @@ private struct ComprehensionTutorialScreen<Step: Equatable, Content: View>: View
     }
 }
 
+// Ordering demo board: numbered places on top, the sample cards and the moving hand.
 private struct ComprehensionOrderingTutorialBoard: View {
     let vm: OrderingViewModel
     let namespace: Namespace.ID
@@ -274,9 +278,7 @@ private struct TutorialDragHandle: View {
     }
 }
 
-/// The demo board from Figma Steps 30–41: three fruits on the left, three colours on the
-/// right, and one hand that drags a line from each fruit's dot to its colour's dot.
-/// Everything is placed from the measured board width, so it fits any iPhone.
+// Matching demo board: fruits on the left, colours on the right, lines drawn as the hand drags.
 private struct ComprehensionMatchingTutorialBoard: View {
     let vm: MatchingViewModel
 
@@ -340,8 +342,7 @@ private struct ComprehensionMatchingTutorialBoard: View {
         .accessibilityLabel("Example: drag a line from each fruit to its colour. Banana to Yellow, Apple to Red, Grapes to Purple.")
     }
 
-    // MARK: - Geometry (measured from the board's top-left corner)
-
+    // Geometry helpers: every dot and line position is worked out from the measured board size.
     private func rowCenterY(_ row: Int) -> CGFloat {
         tileHeight / 2 + rowStep * CGFloat(row)
     }
@@ -358,9 +359,6 @@ private struct ComprehensionMatchingTutorialBoard: View {
         colors.firstIndex { $0.id == id } ?? 0
     }
 
-    /// Where the fingertip points. The finger always travels in a straight line from a fruit's
-    /// dot to its colour's dot, with the same curve as the line, so the line grows right
-    /// under the fingertip.
     private var fingertip: CGPoint {
         switch vm.tutorialHandSpot {
         case .offscreen:
@@ -393,7 +391,6 @@ private struct ComprehensionMatchingTutorialBoard: View {
     }
 }
 
-/// A straight line between two dots. `trim` draws it growing from the fruit's dot.
 private struct TutorialLine: Shape {
     let start: CGPoint
     let end: CGPoint
@@ -406,7 +403,6 @@ private struct TutorialLine: Shape {
     }
 }
 
-/// The 22 pt connector dot on a card's inner edge.
 private struct MatchingTutorialDot: View {
     enum Style {
         case idle
@@ -436,7 +432,6 @@ private struct MatchingTutorialDot: View {
     }
 }
 
-/// A 140 × 114 card: artwork 14 pt from the top, label 9 pt from the bottom.
 private struct MatchingTutorialTile: View {
     let title: String
     let artwork: String
@@ -473,8 +468,7 @@ private struct MatchingTutorialTile: View {
     }
 }
 
-/// The pointing hand in the Ordering demo: the same artwork as the Matching demo,
-/// large enough to see clearly on the cards.
+// The hand artwork that performs the demo drags.
 private struct ComprehensionTutorialHand: View {
     var body: some View {
         Image("img_tutorial-hand")

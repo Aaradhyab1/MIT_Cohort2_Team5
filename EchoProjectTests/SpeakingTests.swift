@@ -1,11 +1,11 @@
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
-/// Words: pronunciation scoring and the ViewModels, on dummy services.
+// Words practice flow and pronunciation scoring.
 @MainActor
 struct SpeakingTests {
-
-    // MARK: - PronunciationScorer
 
     @Test func cleansPunctuationCaseAndDigits() {
         #expect(PronunciationScorer.words(in: "Up, 2 Dogs!") == ["up", "two", "dogs"])
@@ -37,8 +37,6 @@ struct SpeakingTests {
         #expect(PronunciationScorer.judge(heard: "", accepted: ["up"]) == .incorrect)
     }
 
-    // MARK: - Words model
-
     @Test func wordItemReadsPartsHintAndAnswers() {
         let item = WordPracticeItem(ExerciseItem(
             id: "word-sun", text: "Sun",
@@ -59,7 +57,6 @@ struct SpeakingTests {
                 let word = WordPracticeItem(item)
                 #expect(!word.parts.isEmpty, "\(word.word) needs at least one part")
                 #expect(word.parts.allSatisfy { $0.sound != nil }, "\(word.word) has a part without a sound")
-                // The parts spell the word: "S" + "UN" = "SUN".
                 #expect(word.soundChips.joined() == word.word.uppercased(), "\(word.word) parts don't spell it")
             }
         }
@@ -77,8 +74,6 @@ struct SpeakingTests {
             #expect(WordPracticeItem(item).parts.count >= 4, "\(item.text ?? "") should have 4 or more parts")
         }
     }
-
-    // MARK: - ViewModels
 
     @Test func wordsListShowsTheFourWordExercises() {
         let container = AppContainer.dummy(startPastOnboarding: true)
@@ -146,7 +141,7 @@ struct SpeakingTests {
         let vm = container.makeWordsPracticeViewModel(exerciseId: "words.two-syllable")
         await vm.onAppear()
         vm.didTapRecord()
-        try await Task.sleep(for: .milliseconds(100))   // permission checks run first
+        try await Task.sleep(for: .milliseconds(100))
         #expect(vm.phase == .recording)
         vm.stopAll()
     }

@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "The 4 levels": what each level practises, with an everyday example. Scrolls inside the panel.
-/// Figma: "Overlay — Level information".
+// Overlay explaining every level.
 struct LevelInfoOverlay: View {
     let levels: [LevelGuide]
     let onClose: () -> Void

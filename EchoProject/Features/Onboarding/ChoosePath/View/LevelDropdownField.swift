@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The dropdown's field: "Choose a level", or the picked level with its number.
-/// The chevron points up while the list is open.
+// Field showing the chosen level; tapping opens the list.
 struct LevelDropdownField: View {
     let selected: LevelGuide?
     let isOpen: Bool

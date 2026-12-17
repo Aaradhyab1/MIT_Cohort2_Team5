@@ -1,13 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Style for the main call to action on a screen, such as "Start" or "Continue".
-///
-/// Blue capsule with a soft glow, `EchoSize.buttonWidth` wide (narrower if its container
-/// is) and 56 pt tall, the same on every screen. Dims when disabled and shrinks slightly
-/// while pressed.
-///
-///     Button("Start", action: viewModel.start)
-///         .buttonStyle(.echoPrimary)
+// Main call-to-action style: blue capsule, same size on every screen, dims when disabled.
 struct EchoPrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -25,12 +19,10 @@ struct EchoPrimaryButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == EchoPrimaryButtonStyle {
-    /// See `EchoPrimaryButtonStyle`.
     static var echoPrimary: EchoPrimaryButtonStyle { .init() }
 }
 
-/// Blue Liquid Glass capsule for the main action on exercise and result screens.
-/// Same size as `echoPrimary` (`EchoSize.buttonWidth` × `EchoSize.buttonHeight`).
+// Blue Liquid Glass version of the main button for exercise and result screens.
 struct EchoGlassProminentButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -48,18 +40,15 @@ struct EchoGlassProminentButtonStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == EchoGlassProminentButtonStyle {
-    /// See `EchoGlassProminentButtonStyle`.
     static var echoGlassProminent: EchoGlassProminentButtonStyle { .init() }
 }
 
 extension ButtonStyle where Self == SpeakingSecondaryButtonStyle {
-    /// Clear Liquid Glass capsule for the second action under `echoGlassProminent`.
     static var echoGlass: SpeakingSecondaryButtonStyle { .init() }
 }
 
+// Pins a screen's main buttons at the bottom, the same distance above the home indicator everywhere.
 extension View {
-    /// Pins a screen's main buttons to the bottom, centred and `EchoSpacing.bottomAction`
-    /// above the home indicator, the same on every screen. Content scrolls above them.
     func echoBottomActions<Actions: View>(@ViewBuilder _ actions: () -> Actions) -> some View {
         safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: EchoSpacing.buttonStack) {
@@ -73,12 +62,9 @@ extension View {
     }
 }
 
-/// Round 44 pt Liquid Glass button showing an SF Symbol.
-/// Used for profile, back and close actions that float over content.
+// Round glass icon button, e.g. the custom back button.
 struct EchoIconButton: View {
-    /// SF Symbol name, e.g. `"person.fill"`.
     let systemImage: String
-    /// Spoken by VoiceOver, since the button has no visible text.
     let accessibilityLabel: String
     let action: () -> Void
 
@@ -88,7 +74,7 @@ struct EchoIconButton: View {
                 .font(.system(size: 20))
                 .foregroundStyle(.black)
                 .frame(width: 44, height: 44)
-                .contentShape(.circle)   // whole circle is tappable, not just the glyph
+                .contentShape(.circle)
         }
         .buttonStyle(.plain)
         .glassEffect(.regular.interactive(), in: .circle)

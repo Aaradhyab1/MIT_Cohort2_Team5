@@ -1,6 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// An everyday speaking win, for example a new phrase.
+// A highlight from recent speaking practice.
 struct ProgressSpeechMoment: Identifiable, Hashable {
     let id: String
     let glyph: String

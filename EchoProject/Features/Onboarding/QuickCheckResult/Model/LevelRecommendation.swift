@@ -1,12 +1,12 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The level shown in the "Recommended starting level" card: "Level 3 · Identification",
-/// one line about it, and its icon.
+// The recommended level with its icon and explanation.
 struct LevelRecommendation: Hashable {
     let number: Int
-    let heading: String         // "Level 3 · Identification"
-    let blurb: String           // "Identify everyday sounds, animals and voices."
-    let symbol: String          // SF Symbol in the tile
+    let heading: String
+    let blurb: String
+    let symbol: String
 
     init(level: Level) {
         number = level.order
@@ -16,7 +16,6 @@ struct LevelRecommendation: Hashable {
         symbol = copy.symbol
     }
 
-    /// Level 3 is from Figma. TODO(copy): levels 1, 2 and 4 have no result frame yet.
     private static let copy: [Int: (blurb: String, symbol: String)] = [
         1: ("Notice when sounds start and stop.", "ear"),
         2: ("Tell different sounds apart.", "waveform.path"),

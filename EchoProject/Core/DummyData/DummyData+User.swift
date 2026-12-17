@@ -1,11 +1,9 @@
+// Foundation: for Date, UUID and Calendar.
 import Foundation
 
+// Quick Check questions, a sample child profile and sample session history.
 extension DummyData {
 
-    // MARK: - Onboarding
-
-    /// The 8 Quick Check questions (answered Often / Sometimes / Never), two per level.
-    /// Copy from Figma: Precoding_FINAL › 02 · Onboarding › onboarding-listening-questionnaire.
     static let quickCheckQuestions: [QuickCheckQuestion] = [
         QuickCheckQuestion(
             id: "qc-1",
@@ -57,19 +55,13 @@ extension DummyData {
         )
     ]
 
-    /// A child who has finished onboarding, for screens that start past it
-    /// (Home, Progress, previews).
     static let sampleProfile = ChildProfile(
         name: nil,
         hearingDevice: .cochlearImplant,
-        recommendedLevel: 3,                        // "Great start! Level 3: Sound Identification"
+        recommendedLevel: 3,
         onboardingCompleted: true
     )
 
-    // MARK: - Progress
-
-    /// Practice on the last three days (a 3-day streak) plus one older session,
-    /// so the Progress tab looks populated. Dates are relative to `now`.
     static func sessionHistory(now: Date = Date()) -> [SessionRecord] {
         func daysAgo(_ days: Int) -> Date {
             Calendar.current.date(byAdding: .day, value: -days, to: now) ?? now
@@ -82,8 +74,5 @@ extension DummyData {
         ]
     }
 
-    /// Starting values for the "3/10" counters on exercise cards.
-    /// Empty: every exercise starts at 0, so the demo looks like a first-time user.
-    /// Add `ExerciseProgress(...)` entries here to show progress again.
     static let exerciseProgress: [ExerciseProgress] = []
 }

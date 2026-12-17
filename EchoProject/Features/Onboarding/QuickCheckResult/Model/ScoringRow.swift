@@ -1,7 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// One line in "How scoring works": a label on the left and a value on the right,
-/// e.g. "Has the skill · 2 points" or "Level 1 · Detection · Questions 1–2".
+// One row in the How scoring works sheet.
 struct ScoringRow: Identifiable, Hashable {
     let label: String
     let value: String

@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// One dot per question; the current question is a wider blue capsule.
+// Dots showing which question the parent is on.
 struct QuestionProgressDots: View {
     let count: Int
     let current: Int

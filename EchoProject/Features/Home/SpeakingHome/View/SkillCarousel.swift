@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Your speech skills": Sounds, Words and Sentences as compact cards scrolling sideways.
+// Swipeable Speaking skill cards; tapping one opens that skill's exercise list.
 struct SkillCarousel: View {
     let cards: [SkillCard]
     let onSelect: (SkillCard) -> Void

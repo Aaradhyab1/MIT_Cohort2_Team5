@@ -1,7 +1,9 @@
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
-/// Catches broken sample data (a typo in an id crashes the in-memory repository).
+// Checks the sample content is consistent: unique ids, valid levels and items.
 @MainActor
 struct DummyDataTests {
     @Test func exerciseIdsAreUnique() {

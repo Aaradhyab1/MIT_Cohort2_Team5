@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The 4 levels at a glance, 2 × 2 with hairlines between them. Information only, not tappable.
-/// Figma: "Level overview (information, not tappable)".
+// Grid summarising all levels on Choose your path.
 struct LevelOverviewGrid: View {
     let levels: [LevelGuide]
 

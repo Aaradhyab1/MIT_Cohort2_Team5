@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Figma: Precoding_FINAL › Progress_v2 · Revamp › 03 · Speaking.
+// Screen: Speaking progress; level, accuracy, new words and speech moments.
 struct SpeakingProgressView: View {
     @State private var vm: SpeakingProgressViewModel
 

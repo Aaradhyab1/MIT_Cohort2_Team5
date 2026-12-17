@@ -1,7 +1,9 @@
+// Charts: draws the progress chart.
 import Charts
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Accuracy this week": a Swift Charts line and area chart with a callout on the latest day.
+// Card with a bar chart of accuracy over the week.
 struct AccuracyChartCard: View {
     let weeklyAccuracy: Double
     let change: Double
@@ -12,18 +14,14 @@ struct AccuracyChartCard: View {
     @State private var isRevealed = false
 
     private let tint = ProgressPalette.blue
-    /// Bottom of the y scale: 60% normally, lowered in 20% steps when a day scored
-    /// lower, so the line never drops below the axis (e.g. a child who is struggling).
     private var floor: Double {
         let lowest = scored.compactMap(\.value).min() ?? 0.6
         return min(0.6, max(0, (lowest * 5).rounded(.down) / 5))
     }
 
-    /// Grid lines every 20% from the floor up to 100%.
     private var yMarks: [Double] {
         Array(stride(from: floor, through: 1.0001, by: 0.2))
     }
-    /// Top of the y scale, a little above 100%, so the latest-day callout has room.
     private let headroom = 1.12
 
     var body: some View {
@@ -90,7 +88,6 @@ struct AccuracyChartCard: View {
                             .strokeBorder(isLatest ? .white : tint, lineWidth: isLatest ? 3 : 2.5)
                             .frame(width: isLatest ? 14 : 9, height: isLatest ? 14 : 9)
                     }
-                    // Keep the callout inside the chart so it never runs into the axis labels.
                     .annotation(position: .top, spacing: 6,
                                 overflowResolution: .init(x: .fit(to: .chart), y: .fit(to: .chart))) {
                         if day.id == latestDayId, let accuracy = day.value {
@@ -108,7 +105,6 @@ struct AccuracyChartCard: View {
             }
         }
         .chartXScale(domain: -0.5...(Double(days.count) - 0.5))
-        // Headroom above 100% so a high latest value leaves room for its callout.
         .chartYScale(domain: floor...headroom)
         .chartXAxis {
             AxisMarks(values: days.map { Double($0.id) }) { value in

@@ -1,9 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// ViewModel factories for choosing Quick Check or a level.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the Choose your path ViewModel.
 extension AppContainer {
     func makeChoosePathViewModel() -> ChoosePathViewModel {
         ChoosePathViewModel(router: router, content: content, profile: profile)

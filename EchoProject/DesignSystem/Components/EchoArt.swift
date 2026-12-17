@@ -1,11 +1,9 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
+// UIKit: UIImage(named:), to check whether an artwork asset exists yet.
 import UIKit
 
-/// An image from the asset catalog that shows a dashed placeholder, labelled with the
-/// asset name, until the artwork is added. Drop a file with that name into
-/// Assets.xcassets and it replaces the placeholder with no code change.
-///
-///     EchoAssetImage(name: "img_grass_mound")
+// Shows an artwork asset by name, scaled to fit; an empty space if the asset is missing.
 struct EchoAssetImage: View {
     let name: String
 
@@ -31,21 +29,10 @@ struct EchoAssetImage: View {
     }
 }
 
-/// A character standing on the grass mound shared by the splash, onboarding and Home.
-///
-/// Layers, back to front: the mound with bushes, the character, a strip of grass over
-/// their feet. Every size and position is a fraction of `size`, taken from the Figma
-/// "Echo art" frame, so the scene looks the same at any size.
-///
-///     EchoGrassStage(size: 210) {
-///         EchoAssetImage(name: "img_echo_hero")
-///     }
+// A character standing on a soft grass mound.
 struct EchoGrassStage<Character: View>: View {
-    /// Width and height of the square the character stands in.
     let size: CGFloat
-    /// Character size as a multiple of `size`.
     var characterScale: CGFloat = 1.064
-    /// Character top edge as a fraction of `size` (negative = above the square).
     var characterTop: CGFloat = -0.029
     var showsFrontGrass = true
     @ViewBuilder let character: () -> Character
@@ -69,11 +56,10 @@ struct EchoGrassStage<Character: View>: View {
     }
 }
 
+// Fades an image's edges into a soft circle.
 extension View {
-    /// Softens the edges into a circle, like the "Feather mask" on Echo's video in Figma.
     func echoFeatheredCircle() -> some View {
         mask {
-            // Fractions of the view's size: solid to 78 % of the radius, then fades out.
             EllipticalGradient(
                 stops: [
                     .init(color: .black, location: 0),

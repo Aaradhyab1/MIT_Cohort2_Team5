@@ -1,9 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// ViewModel factories for the Listening home tab.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the Listening home ViewModel, including the progress engine used for level suggestions.
 extension AppContainer {
     func makeListeningHomeViewModel() -> ListeningHomeViewModel {
         ListeningHomeViewModel(

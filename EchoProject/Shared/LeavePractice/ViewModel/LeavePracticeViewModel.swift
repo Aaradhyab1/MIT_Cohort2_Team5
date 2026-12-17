@@ -1,10 +1,9 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// "Leave this practice?" — the confirmation shown over an exercise when the child taps close.
-///
-/// An exercise opens it with `router.presentLeavePractice()`; RootView draws it on top
-/// of everything while `router.overlay == .leavePractice`.
+// Keep practising just closes the overlay; Leave stops sounds and returns to where the exercise was started.
 @Observable
 @MainActor
 final class LeavePracticeViewModel {
@@ -16,12 +15,10 @@ final class LeavePracticeViewModel {
         self.router = router
     }
 
-    /// Closes the overlay; the exercise carries on where it was.
     func keepPractising() {
         router.dismissOverlay()
     }
 
-    /// Stops any sound, closes the overlay and goes back to where the exercise was started from.
     func leave() {
         audio.stop()
         router.leavePractice()

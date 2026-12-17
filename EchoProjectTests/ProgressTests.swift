@@ -1,12 +1,15 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// SwiftUI: lets these tests use the SwiftUI types that the app code exposes.
 import SwiftUI
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
+// Progress tab view models and report states.
 @MainActor
 struct ProgressTests {
-
-    // MARK: - Overview
 
     @Test func overviewStartsLoadingThenShowsTheWeekAndBothPaths() async throws {
         let vm = ProgressOverviewViewModel(service: MockProgressReportService(), router: AppRouter(isOnboardingComplete: true))
@@ -90,8 +93,6 @@ struct ProgressTests {
         #expect(router.progressPath.count == 2)
     }
 
-    // MARK: - Listening
-
     @Test func listeningShowsTheCurrentLevelAndChartCallout() async throws {
         let vm = ListeningProgressViewModel(service: MockProgressReportService(), router: AppRouter(isOnboardingComplete: true))
         await vm.load()
@@ -137,8 +138,6 @@ struct ProgressTests {
             #expect(path.map(\.number) == [1, 2, 3, 4])
         }
     }
-
-    // MARK: - Speaking
 
     @Test func speakingWordsAddUpToTheWeeklyTotal() async throws {
         let vm = SpeakingProgressViewModel(service: MockProgressReportService(), router: AppRouter(isOnboardingComplete: true))

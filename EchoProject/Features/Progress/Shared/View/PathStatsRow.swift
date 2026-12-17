@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Three figures separated by thin dividers.
+// Row of small stats under a learning path.
 struct PathStatsRow: View {
     let stats: [ProgressPathStat]
 

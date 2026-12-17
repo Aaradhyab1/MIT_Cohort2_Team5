@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Round sticker of a friend met today, on the last screen.
+// Round sticker of a friend met today, on the finished screen.
 struct FriendSticker: View {
     let image: String
 

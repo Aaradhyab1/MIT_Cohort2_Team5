@@ -1,12 +1,9 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
-import UIKit    // UIApplication.openSettingsURLString
+// UIKit: for UIApplication (opening Settings).
+import UIKit
 
-/// Conversation role-play at the ice cream shop.
-/// Figma: kalp › 14 · Speech — Conversation. Draws one layout per `ConversationPhase`;
-/// all decisions live in ConversationViewModel.
-///
-/// Pictures are not added yet: every picture has a `ConversationImageSlot` that stays
-/// empty until an image with its name is added to Assets. Only the shop background is used.
+// Screen: the spoken role-play; draws the intro, chat, finished or recovery layout for the current phase.
 struct ConversationView: View {
     @State private var vm: ConversationViewModel
     @Environment(\.openURL) private var openURL
@@ -24,12 +21,7 @@ struct ConversationView: View {
             .onDisappear { vm.stopAll() }
     }
 
-    /// Full-screen ice cream stall, the same on every screen. Mia is drawn into the intro
-    /// and each turn's picture (the counter changes with the question); the ice cream
-    /// screen uses the empty stall.
-    ///
-    /// Pinned to the full screen with GeometryReader, so it never shifts when the content
-    /// changes. On the ice cream screen the finished ice cream stands on the counter.
+    // Full-screen scene picture, pinned so it never shifts when the chat content changes.
     private var backdrop: some View {
         GeometryReader { geometry in
             let size = geometry.size
@@ -40,7 +32,6 @@ struct ConversationView: View {
                     .frame(width: size.width, height: size.height)
                     .clipped()
                 if vm.phase == .finished, let picture = vm.finishedPictureName {
-                    // Bottom of the ice cream on the counter top (about 54% down the art).
                     let height = size.height * 0.17
                     Image(picture)
                         .resizable()
@@ -52,7 +43,7 @@ struct ConversationView: View {
             }
         }
         .ignoresSafeArea()
-        .transaction { $0.animation = nil }     // swap pictures instantly, no sliding
+        .transaction { $0.animation = nil }
         .accessibilityHidden(true)
     }
 
@@ -68,8 +59,6 @@ struct ConversationView: View {
     private var content: some View {
         switch vm.phase {
         case .intro:
-            // No second instructions screen: the shared Before you start screen already
-            // explained the game, so the conversation begins as soon as this screen opens.
             Color.clear
                 .task { vm.didTapStart() }
         case .finished:
@@ -87,8 +76,7 @@ struct ConversationView: View {
         }
     }
 
-    // MARK: - The conversation
-
+    // Chat layout: the shopkeeper's bubble, the child's last answer and the speak controls.
     private var chatView: some View {
         VStack(spacing: EchoSpacing.m) {
             Text(vm.turnText)
@@ -101,7 +89,6 @@ struct ConversationView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, EchoSpacing.m)
 
-            // Mia and the counter are part of the background; the mic sits below the counter.
             Spacer(minLength: 0)
             roundControl
 
@@ -115,7 +102,6 @@ struct ConversationView: View {
         .padding(.bottom, EchoSpacing.bottomAction)
     }
 
-    /// The child's last answer, centred so it is easy to see.
     private func childBubble(_ text: String) -> some View {
         VStack(alignment: .center, spacing: EchoSpacing.xxs) {
             Text("YOU")
@@ -133,8 +119,8 @@ struct ConversationView: View {
         .accessibilityLabel("You said \(text)")
     }
 
-    /// Recording starts by itself after each question; the red button stops it early.
     @ViewBuilder
+    // Mic button while waiting, red stop button while recording.
     private var roundControl: some View {
         switch vm.phase {
         case .preparing, .checking:
@@ -148,8 +134,8 @@ struct ConversationView: View {
         }
     }
 
-    /// Text at the bottom, which changes with each step.
     @ViewBuilder
+    // Status line under the controls: listening, checking, or the shopkeeper talking.
     private var bottom: some View {
         VStack(spacing: EchoSpacing.s) {
             if let notice = vm.notice {
@@ -173,14 +159,12 @@ struct ConversationView: View {
                     .echoFont(.body)
                     .foregroundStyle(EchoColor.speakingBody)
             default:
-                // Recording starts by itself; the button only appears after two silent tries.
                 if vm.needsTapToSpeak { tapToSpeakCapsule }
             }
         }
         .frame(minHeight: 58)
     }
 
-    /// Glass capsule: "Tap to speak" / "Tell the shopkeeper what you would like."
     private var tapToSpeakCapsule: some View {
         Button(action: vm.didTapSpeak) {
             VStack(spacing: EchoSpacing.xxs) {
@@ -200,12 +184,9 @@ struct ConversationView: View {
         .glassEffect(.regular.interactive(), in: Capsule())
     }
 
-    // MARK: - The end
-
-    /// "Here you go! Your ice cream is ready." with the ice cream the child ordered.
+    // End screen: the order built from the child's choices and a button back to home.
     private var iceCreamReady: some View {
         VStack(spacing: EchoSpacing.l) {
-            // The ice cream itself stands on the counter in `backdrop`.
             Spacer(minLength: 0)
 
             VStack(spacing: EchoSpacing.s) {
@@ -233,8 +214,7 @@ struct ConversationView: View {
         .padding(.bottom, EchoSpacing.bottomAction)
     }
 
-    // MARK: - Recovery
-
+    // Recovery screen for mic denied or speech unavailable, with one action button.
     private func message(_ text: String, button: String, action: @escaping () -> Void) -> some View {
         VStack(spacing: EchoSpacing.l) {
             Spacer()

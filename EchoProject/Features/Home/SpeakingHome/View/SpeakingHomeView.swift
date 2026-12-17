@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Speaking tab home: greeting, Today's practice, the speech skills and Conversation time.
-/// Figma: Precoding_FINAL › 03 v3 · Home › Home · Speaking.
+// Screen: Speaking tab home; greeting, Today's practice, skill cards and the conversation card.
 struct SpeakingHomeView: View {
     @State private var vm: SpeakingHomeViewModel
 

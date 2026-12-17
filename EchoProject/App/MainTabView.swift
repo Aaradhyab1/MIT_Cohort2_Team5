@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The Listening / Speaking / Progress tab shell. Each tab keeps its own
-/// navigation stack, so switching tabs does not lose your place.
+// The Listening, Speaking and Progress tabs, each with its own navigation stack so switching tabs keeps your place.
 struct MainTabView: View {
     @Environment(AppContainer.self) private var container
     @Environment(AppRouter.self) private var router
@@ -35,6 +35,7 @@ struct MainTabView: View {
 }
 
 private extension View {
+    // Every stack resolves pushed routes through RouteDestinationView.
     func withRouteDestinations() -> some View {
         navigationDestination(for: Route.self) { route in
             RouteDestinationView(route: route)

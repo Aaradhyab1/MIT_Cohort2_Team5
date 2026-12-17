@@ -1,15 +1,14 @@
+// Foundation: for Date and Calendar.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// Parent-facing Profile: the child's card, "About", "Learning", and links to Settings.
-/// Figma: 15 · Profile & Settings › Profile / Overview. Opened from the profile button on Home.
+// Builds the profile rows from the saved profile, content and progress.
 @Observable
 @MainActor
 final class ProfileOverviewViewModel {
     private(set) var name = ""
-    /// "5 years old · Cochlear implant"
     private(set) var details = ""
-    /// "Listening · Level 3"
     private(set) var badge = ""
     private(set) var aboutTitle = "About your child"
     private(set) var aboutRows: [ProfileRow] = []
@@ -36,7 +35,6 @@ final class ProfileOverviewViewModel {
         refresh()
     }
 
-    /// Read again on appear, so a demo-child switch or a reset shows straight away.
     func refresh() {
         let child = profile.currentProfile()
         let level = child?.recommendedLevel ?? 1
@@ -69,8 +67,6 @@ final class ProfileOverviewViewModel {
         router.back()
     }
 
-    // MARK: - Private
-
     private func ageText(_ birth: Date?) -> String? {
         guard let birth,
               let years = Calendar.current.dateComponents([.year], from: birth, to: now()).year,
@@ -78,7 +74,6 @@ final class ProfileOverviewViewModel {
         return years == 1 ? "1 year old" : "\(years) years old"
     }
 
-    /// The first Speaking skill with an exercise still to finish, as on Speaking home.
     private func currentSpeakingSkill() -> String? {
         let skills = content.levels(for: .speaking)
             .filter { content.exercises(inLevel: $0.id).first?.type != .conversation }

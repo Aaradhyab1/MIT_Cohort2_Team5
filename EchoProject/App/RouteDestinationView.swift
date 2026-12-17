@@ -1,16 +1,13 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Maps each Route to its screen. The only place navigation destinations are built.
-///
-/// Every screen is built from its ViewModel factory (`container.make…ViewModel`).
-/// When you replace a placeholder screen, edit only your own lines here.
+// Maps a Route to its screen, building each screen's ViewModel from the container.
 struct RouteDestinationView: View {
     @Environment(AppContainer.self) private var container
     let route: Route
 
     var body: some View {
         switch route {
-        // Onboarding — Features/Onboarding
         case .childProfile:
             ChildProfileView(vm: container.makeChildProfileViewModel())
         case .choosePath:
@@ -20,7 +17,6 @@ struct RouteDestinationView: View {
         case .quickCheckResult:
             QuickCheckResultView(vm: container.makeQuickCheckResultViewModel())
 
-        // Shared screens — Shared/
         case .levelLibrary(let levelId):
             LevelLibraryView(vm: container.makeLevelLibraryViewModel(levelId: levelId))
         case .exerciseCollection(let levelId, let collection):
@@ -36,8 +32,6 @@ struct RouteDestinationView: View {
         case .earlierLevels(let order):
             EarlierLevelsView(vm: container.makeEarlierLevelsViewModel(beforeLevel: order))
 
-        // Progress — Features/Progress
-        // Profile — Features/Profile
         case .profile:
             ProfileOverviewView(vm: container.makeProfileOverviewViewModel())
         case .settings:
@@ -50,11 +44,10 @@ struct RouteDestinationView: View {
         }
     }
 
-    /// One screen per exercise template; every exercise of that type reuses it.
+    // Picks the game screen from the exercise's type (and level, for Speaking) in the content data.
     @ViewBuilder
     private func exerciseScreen(for exerciseId: String) -> some View {
         switch container.exerciseType(for: exerciseId) {
-        // Listening — Features/Listening/<Level>
         case .listenAndRespond:
             ListenAndRespondView(vm: container.makeListenAndRespondViewModel(exerciseId: exerciseId))
         case .oddOneOut:
@@ -64,10 +57,8 @@ struct RouteDestinationView: View {
         case .storyPlayer:
             StoryPlayerView(vm: container.makeStoryPlayerViewModel(exerciseId: exerciseId))
         case .ordering, .matching:
-            // Ordering and Matching are played inside each story (StoryPlayerView).
             PlaceholderScreen(title: "Play these inside a story", note: exerciseId)
 
-        // Speaking — Features/Speaking/<Category>
         case .listenAndRecord:
             if exerciseId.hasPrefix("sounds.") {
                 VowelPracticeView(vm: container.makeVowelPracticeViewModel(exerciseId: exerciseId))

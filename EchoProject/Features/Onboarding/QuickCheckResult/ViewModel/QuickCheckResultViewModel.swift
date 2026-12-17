@@ -1,31 +1,25 @@
+// Foundation: for Date.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// "Great start!": reveals the recommended level step by step (1 → 2 → 3),
-/// then shows Continue, which saves the level and opens Home.
-/// Figma: "Assessment / Result reveal — step 1", "— step 2", "— final" and "Great start / Level 3".
+// Works out the recommended level from the Quick Check (or profile) and the child's hearing age, then reveals it step by step.
 @Observable
 @MainActor
 final class QuickCheckResultViewModel {
-    /// Number of level steps on the progress row (a ✓ follows them).
     let levelCount: Int
     let recommendation: LevelRecommendation?
-    /// Shown under the card when hearing age moved the start to Level 1. nil otherwise.
     let hearingAgeNote: String?
 
-    /// How many steps are lit so far; counts up to the recommended level.
     private(set) var revealedStep = 1
     private(set) var isContinueVisible = false
 
-    /// "How scoring works" sheet, opened from the ⓘ on the card.
     var isScoringInfoPresented = false
-    /// "Has the skill · 2 points", "Getting there · 1 point", "Not yet · 0 points".
     let answerValueRows: [ScoringRow] = [
         ScoringRow(label: "Has the skill", value: "2 points"),
         ScoringRow(label: "Getting there", value: "1 point"),
         ScoringRow(label: "Not yet", value: "0 points")
     ]
-    /// "Level 1 · Detection · Questions 1–2", one row per level.
     let placementRows: [ScoringRow]
 
     private let router: AppRouter
@@ -48,8 +42,6 @@ final class QuickCheckResultViewModel {
         let scored = profile.quickCheckResult()?.recommendedLevel
             ?? profile.currentProfile()?.recommendedLevel
             ?? 1
-        // Hearing age: a child switched on less than 6 months ago starts at Level 1,
-        // even if the answers pointed higher (listening skills build in order).
         let hearingMonths = HearingAge.months(from: profile.currentProfile()?.activationDate, to: now)
         let isEarlyListener = (hearingMonths ?? Int.max) < HearingAge.earlyListeningMonths
         let recommended = isEarlyListener ? 1 : scored
@@ -70,19 +62,15 @@ final class QuickCheckResultViewModel {
         }
     }
 
-    /// [1, 2] → "Questions 1–2", [5] → "Question 5".
     private static func questionRange(_ numbers: [Int]) -> String {
         guard let first = numbers.first, let last = numbers.last else { return "" }
         return first == last ? "Question \(first)" : "Questions \(first)\u{2013}\(last)"
     }
 
-    /// "Level 3 of 4", read by VoiceOver for the progress row.
     var progressDescription: String {
         "Level \(revealedStep) of \(levelCount)"
     }
 
-    /// Lights the steps one at a time, then shows Continue.
-    /// With Reduce Motion everything appears at once.
     func didAppear(reduceMotion: Bool) async {
         let target = recommendation?.number ?? 1
         guard revealedStep < target || !isContinueVisible else { return }
@@ -101,7 +89,6 @@ final class QuickCheckResultViewModel {
             try await Task.sleep(for: stepDelay)
             isContinueVisible = true
         } catch {
-            // The screen went away; nothing to do.
         }
     }
 
@@ -113,11 +100,11 @@ final class QuickCheckResultViewModel {
         isScoringInfoPresented = false
     }
 
-    /// Saves the recommended level as the starting level and opens Home.
+    // Saves the recommended level and finishes onboarding.
     func didTapContinue() {
         var child = profile.currentProfile() ?? ChildProfile()
         child.recommendedLevel = recommendation?.number ?? 1
-        child.levelStartedAt = Date()   // fresh start: no level nudges from older games
+        child.levelStartedAt = Date()
         child.onboardingCompleted = true
         profile.save(child)
         router.finishOnboarding()

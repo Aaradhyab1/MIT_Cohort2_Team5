@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The card used for charts and lists. Same translucent `echoCard()` surface as the
-/// Listening and Speaking home tiles, so every tab looks alike.
+// Plain white card surface used on the Progress screens.
 struct ProgressPlainCard<Content: View>: View {
     var padding: CGFloat = 16
     @ViewBuilder let content: Content
@@ -15,8 +15,6 @@ struct ProgressPlainCard<Content: View>: View {
 }
 
 extension View {
-    /// Same surface as the Listening hero card (`echoHeroCard()`): heroSurface fill,
-    /// white hairline and hero shadow, at the normal card corner radius.
     func progressGlassSurface(cornerRadius: CGFloat = EchoRadius.card) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
         return background(EchoColor.heroSurface, in: shape)

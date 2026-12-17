@@ -1,9 +1,10 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// One card in "Your speech skills" (Sounds, Words, Sentences).
+// One Speaking skill card: Sounds, Words or Sentences, with progress.
 struct SkillCard: Identifiable, Hashable {
-    let id: String          // level id
-    let title: String       // "Sounds"
-    let meta: String        // "Skill 1 · 4 min"
+    let id: String
+    let title: String
+    let meta: String
     let imageName: String
 }

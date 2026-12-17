@@ -1,6 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The hero card on the Progress overview: streak, sessions and the week's days.
+// The week's streak and days practised.
 struct ProgressWeekSummary: Hashable {
     let streakDays: Int
     let sessions: Int

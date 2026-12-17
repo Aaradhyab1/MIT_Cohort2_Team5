@@ -1,11 +1,11 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The recurring cast drawn in the "Echo Paper" illustration style.
-/// Used to show who is speaking in exercises and conversations.
+// The app's recurring characters, used as speakers in exercises.
 enum EchoCharacter: String, Codable, Hashable, CaseIterable {
-    case echo   // elephant mascot
-    case pip    // puppy
+    case echo
+    case pip
     case mia
-    case leo    // wears a hearing aid
-    case zoe    // wears glasses
+    case leo
+    case zoe
 }

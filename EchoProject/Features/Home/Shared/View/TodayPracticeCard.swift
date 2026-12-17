@@ -1,8 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The big card at the top of Home: level badge, the character on the grass,
-/// the exercise name and line, time and count pills, and Start exercise.
-/// Figma: "Hero (single image)" in Home · Listening and Home · Speaking.
+// Hero card for today's practice: title, summary, art and a Start button.
 struct TodayPracticeCard<Art: View>: View {
     let practice: TodaysPractice
     let onStart: () -> Void

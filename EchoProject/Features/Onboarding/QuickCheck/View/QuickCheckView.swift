@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Quick Check": one question card at a time, dots showing progress, Leo and Echo listening below.
-/// Figma: Precoding_FINAL › 02 · Onboarding › onboarding-listening-questionnaire (questions 1–8).
+// Screen: Quick Check; one question card at a time with progress dots; answering moves to the next.
 struct QuickCheckView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var vm: QuickCheckViewModel
@@ -41,7 +41,6 @@ struct QuickCheckView: View {
 
             Spacer(minLength: EchoSpacing.l)
 
-            // Figma: "Art · Duo · Listening". Shrinks on small screens.
             EchoAssetImage(name: "img_duo_listening")
                 .frame(maxWidth: 176, maxHeight: 176)
                 .frame(maxWidth: .infinity)
@@ -53,7 +52,6 @@ struct QuickCheckView: View {
         .toolbar(.hidden, for: .navigationBar)
     }
 
-    /// The next card slides in from the right; with Reduce Motion it fades instead.
     private var cardTransition: AnyTransition {
         reduceMotion
             ? .opacity

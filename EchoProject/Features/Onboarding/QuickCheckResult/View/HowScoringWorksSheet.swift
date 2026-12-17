@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "How scoring works": what each answer is worth, and which questions decide each level.
-/// Figma: "Level completion · How scoring works open". Shown as a bottom sheet.
+// Sheet explaining answer points and which scores lead to each level.
 struct HowScoringWorksSheet: View {
     let answerValueRows: [ScoringRow]
     let placementRows: [ScoringRow]

@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// A small grey heading ("ABOUT AARAV"), a white rounded card of rows, and an optional
-/// grey note under it. Figma: 15 · Profile & Settings, "Echo v2 / Settings row".
+// Titled card grouping profile rows.
 struct ProfileSection<Rows: View>: View {
     var title: String? = nil
     var footer: String? = nil

@@ -1,7 +1,11 @@
+// Foundation: for Date.
 import Foundation
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
+// Saving sessions, counts, best outcome, streaks and reset.
 @MainActor
 struct InMemoryProgressRepositoryTests {
     private func makeRepository(sessions: [SessionRecord] = [], now: Date = Date()) -> InMemoryProgressRepository {

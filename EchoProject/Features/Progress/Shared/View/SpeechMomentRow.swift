@@ -1,5 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
+// One speech highlight row.
 struct SpeechMomentRow: View {
     let moment: ProgressSpeechMoment
 

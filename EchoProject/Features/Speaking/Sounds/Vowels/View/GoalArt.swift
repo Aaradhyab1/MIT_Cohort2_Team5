@@ -1,11 +1,9 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
+// UIKit: UIImage(named:), to check whether an artwork asset exists yet.
 import UIKit
 
-/// The destination at the end of a sound friend's path.
-///
-/// Shows the goal's artwork once it's in Assets.xcassets. Until then it draws a native
-/// stand-in (SF Symbols for the cloud and moon, a drawn wedge for the cheese), so the
-/// path never shows a dashed placeholder.
+// The goal at the end of the path; uses its asset, or a drawn stand-in until the art exists.
 struct GoalArt: View {
     let name: String
 
@@ -43,7 +41,6 @@ struct GoalArt: View {
     }
 }
 
-/// A soft yellow cheese wedge with a few holes, drawn with SwiftUI shapes.
 private struct CheeseWedge: View {
     var body: some View {
         GeometryReader { proxy in

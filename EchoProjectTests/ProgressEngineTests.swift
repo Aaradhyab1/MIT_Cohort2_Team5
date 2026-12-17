@@ -1,7 +1,11 @@
+// Foundation: for Date, UUID and Calendar.
 import Foundation
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
+// Skill stages and level up or down suggestions from session history.
 @MainActor
 struct ProgressEngineTests {
     private let now = Date()
@@ -18,12 +22,9 @@ struct ProgressEngineTests {
         let profile = InMemoryProfileRepository(profile: demo.profile)
         let vm = ListeningHomeViewModel(content: content, profile: profile, progress: progress,
                                         router: AppRouter(isOnboardingComplete: true), now: { now })
-        // The nudge only shows after picking a demo child, like double-tapping the profile button.
         vm.switchDemo(to: demo)
         return (vm, progress)
     }
-
-    // MARK: Stages
 
     @Test func stagesFollowTheThresholds() {
         #expect(SkillStage(score: 0.35) == .justStarting)
@@ -33,8 +34,6 @@ struct ProgressEngineTests {
         #expect(SessionProgressEngine.state(id: "x", sessions: [record("x", daysAgo: 1, 1, 4)])?.stage == .justStarting)
         #expect(SessionProgressEngine.state(id: "x", sessions: []) == nil)
     }
-
-    // MARK: Two demo children
 
     @Test func noNudgeWithoutTheDemoSwitcher() {
         let content = InMemoryContentRepository()
@@ -109,7 +108,7 @@ struct ProgressEngineTests {
         let content = InMemoryContentRepository()
         let progress = InMemoryProgressRepository(content: content, sessions: DemoProfile.aarav.sessions(now: now))
         var child = DemoProfile.aarav.profile
-        child.recommendedLevel = 1          // parent picked Level 1 (Aarav's Level 1 is "Got it!")
+        child.recommendedLevel = 1
         child.levelStartedAt = now
         let vm = ListeningHomeViewModel(content: content, profile: InMemoryProfileRepository(profile: child),
                                         progress: progress, router: AppRouter(isOnboardingComplete: true))

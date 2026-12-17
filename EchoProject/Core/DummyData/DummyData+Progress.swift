@@ -1,6 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Hardcoded progress matching the Figma "Progress v2" screens.
+// Fixed sample reports for the Progress tab, used where real history doesn't exist yet.
 extension DummyData {
     private static let weekLetters = ["M", "T", "W", "T", "F", "S", "S"]
     private static let weekNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]

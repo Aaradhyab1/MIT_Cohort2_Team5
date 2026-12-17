@@ -1,19 +1,13 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-// Building blocks for the Speaking practice screens: Words uses them now, and Sounds,
-// Sentences and Conversation should reuse them. Measurements come from the "Speech —"
-// sections on the PRECODING page in Figma.
-
+// Shared pieces of the Speaking exercises: colours, header, controls and avatar.
 extension EchoColor {
-    /// Instruction text under the screen titles.
     static let speakingBody = Color(hex: 0x2B3B54)
-    /// Red stop-recording button.
     static let speakingStop = Color(hex: 0xF23B3B)
 }
 
-// MARK: - Header
-
-/// Large centred title with one line of instructions, e.g. "Sun" / "Tap play to hear the word."
+// Large title with one line of instructions under it.
 struct SpeakingHeader: View {
     let title: String
     let subtitle: String
@@ -33,9 +27,7 @@ struct SpeakingHeader: View {
     }
 }
 
-// MARK: - Round controls
-
-/// The big round button in the middle of a practice screen.
+// Which round control to show: play, pause, mic or stop.
 enum SpeakingControl {
     case play, pause, microphone, stop
 
@@ -58,8 +50,7 @@ enum SpeakingControl {
     }
 }
 
-/// 80 pt round button with an optional label underneath ("Play").
-/// Blue, except the stop button, which is red.
+// Big round control button under the character; tap to play, record or stop.
 struct SpeakingControlButton: View {
     let control: SpeakingControl
     var label: String? = nil
@@ -87,7 +78,7 @@ struct SpeakingControlButton: View {
     }
 }
 
-/// Small glass circle with a curved arrow: "Listen Again" or "Retry".
+// Smaller round button to listen again or retry.
 struct SpeakingReplayButton: View {
     let label: String
     let action: () -> Void
@@ -111,9 +102,7 @@ struct SpeakingReplayButton: View {
     }
 }
 
-// MARK: - Recording feedback
-
-/// Moving waveform shown while the microphone is recording.
+// Animated bars shown while recording.
 struct RecordingWaveform: View {
     var body: some View {
         Image(systemName: "waveform")
@@ -124,7 +113,7 @@ struct RecordingWaveform: View {
     }
 }
 
-/// White pill to replay the child's own recording: ▶︎ ∿∿∿ 0:03.
+// Plays back the child's own recording, with its length.
 struct RecordingReplayRow: View {
     let duration: String
     let isPlaying: Bool
@@ -153,7 +142,7 @@ struct RecordingReplayRow: View {
     }
 }
 
-/// Round character portrait in the middle of a practice screen.
+// The character picture in a circle.
 struct SpeakingAvatar: View {
     let imageName: String
     var size: CGFloat = 200
@@ -163,19 +152,13 @@ struct SpeakingAvatar: View {
             .resizable()
             .scaledToFill()
             .frame(width: size, height: size)
-            .clipShape(.circle)                                     // the square art is cut into a circle
-            .overlay(Circle().stroke(.white, lineWidth: size * 0.03))   // white ring, as in Figma
+            .clipShape(.circle)
+            .overlay(Circle().stroke(.white, lineWidth: size * 0.03))
             .accessibilityHidden(true)
     }
 }
 
-// MARK: - Buttons and navigation
-
-/// Secondary action under the main button, e.g. "Hear pronunciation":
-/// a full-width Liquid Glass capsule.
-///
-///     Button("Hear pronunciation", action: vm.didTapHearPronunciation)
-///         .buttonStyle(.speakingSecondary)
+// Clear glass secondary button, same size as the primary button.
 struct SpeakingSecondaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 

@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Conversation time": the ice cream shop picture, "SPEAK TOGETHER", and a Start talking pill.
-/// The whole card is one button, so tapping anywhere on it starts the conversation.
+// Card for the role-play conversation, with Start talking.
 struct ConversationCard: View {
     let info: ConversationInfo
     let onStart: () -> Void
@@ -29,7 +29,6 @@ struct ConversationCard: View {
                 Text(info.detail)
                     .echoFont(.supporting)
                     .foregroundStyle(EchoColor.textSecondary)
-                // Looks like a button; the tap is handled by the whole card.
                 Text("Start talking")
                     .echoFont(.supporting, .semibold)
                     .foregroundStyle(EchoColor.accent)

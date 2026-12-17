@@ -1,19 +1,20 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// "Earlier levels": every level below the child's current one, each as a dropdown
-/// listing its exercises. Opened from the chevron next to "Exercises from Levels 1 and 2".
+// Lists the levels before the current one; sections expand and collapse, rows open How to play.
 @Observable
 @MainActor
 final class EarlierLevelsViewModel {
     struct Section: Identifiable {
-        let id: String              // level id
-        let title: String           // "Level 1 · Detection"
+        let id: String
+        let title: String
         let rows: [Row]
     }
 
     struct Row: Identifiable {
-        let id: String              // exercise id
+        let id: String
         let title: String
         let summary: String
         let illustration: String
@@ -21,7 +22,6 @@ final class EarlierLevelsViewModel {
 
     let title = "Earlier levels"
     private(set) var sections: [Section] = []
-    /// Level ids whose dropdown is open. All closed at first.
     private(set) var expanded: Set<String> = []
 
     private let router: AppRouter

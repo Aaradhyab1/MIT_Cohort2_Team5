@@ -1,6 +1,9 @@
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
+// Score thresholds for Great Job, Almost There and Keep Practising.
 @MainActor
 struct OutcomeTests {
     @Test func eightyPercentOrMoreIsGreatJob() {

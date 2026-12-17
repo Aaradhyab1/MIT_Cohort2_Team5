@@ -1,7 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The child's profile and Quick Check result.
-/// This release: `InMemoryProfileRepository`; resets when the app relaunches.
+// The child's profile and Quick Check result.
 @MainActor
 protocol ProfileRepository: AnyObject {
     func currentProfile() -> ChildProfile?
@@ -10,12 +10,12 @@ protocol ProfileRepository: AnyObject {
     func saveQuickCheck(_ result: QuickCheckResult)
 }
 
+// Keeps the profile in memory only, so it resets when the app relaunches.
 @MainActor
 final class InMemoryProfileRepository: ProfileRepository {
     private var profile: ChildProfile?
     private var result: QuickCheckResult?
 
-    /// Pass `DummyData.sampleProfile` to start past onboarding, or nil to start at the splash.
     init(profile: ChildProfile? = nil, result: QuickCheckResult? = nil) {
         self.profile = profile
         self.result = result

@@ -1,12 +1,9 @@
+// Foundation: for Date.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// "Where should we start?": take the Quick Check, or pick a starting level yourself.
-///
-/// Two overlays sit on top of the screen:
-/// - Custom level: a dropdown of the 4 levels (closed → open → level selected → Continue).
-/// - Level information: "The 4 levels", opened from the ⓘ button.
-/// Continuing with a level saves it as the child's starting level and opens Home.
+// Handles both paths: Quick Check, or choosing a level, which is saved before onboarding ends.
 @Observable
 @MainActor
 final class ChoosePathViewModel {
@@ -15,7 +12,6 @@ final class ChoosePathViewModel {
         case levelInfo
     }
 
-    /// The 4 Listening levels, in order.
     let levels: [LevelGuide]
 
     private(set) var overlay: Overlay?
@@ -31,12 +27,9 @@ final class ChoosePathViewModel {
         levels = content.levels(for: .listening).map(LevelGuide.init)
     }
 
-    /// Continue shows once a level is picked and the list is closed.
     var canContinue: Bool {
         selectedLevel != nil && !isLevelListOpen
     }
-
-    // MARK: - Main screen
 
     func didTapBack() {
         router.back()
@@ -56,9 +49,6 @@ final class ChoosePathViewModel {
         overlay = .levelInfo
     }
 
-    // MARK: - Overlays
-
-    /// ✕ button or a tap outside the panel.
     func didDismissOverlay() {
         overlay = nil
         isLevelListOpen = false
@@ -73,12 +63,12 @@ final class ChoosePathViewModel {
         isLevelListOpen = false
     }
 
-    /// Saves the picked level as the starting level and opens Home.
+    // Saves the chosen level to the profile and finishes onboarding, which shows the tabs.
     func didTapContinue() {
         guard let selectedLevel else { return }
         var child = profile.currentProfile() ?? ChildProfile()
         child.recommendedLevel = selectedLevel.number
-        child.levelStartedAt = Date()   // fresh start: no level nudges from older games
+        child.levelStartedAt = Date()
         child.onboardingCompleted = true
         profile.save(child)
         overlay = nil

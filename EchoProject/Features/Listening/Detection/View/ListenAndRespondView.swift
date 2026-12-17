@@ -1,7 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Detection screen: speech bubble, the hiding place (bush or house), then Play / "I heard it" / Next.
-/// Layout only; every decision lives in ListenAndRespondViewModel.
+// Screen: Detection (Hide & Seek); play a sound, answer "I heard it" or not, then see what was hiding.
 struct ListenAndRespondView: View {
     @State private var vm: ListenAndRespondViewModel
 
@@ -11,8 +11,6 @@ struct ListenAndRespondView: View {
 
     var body: some View {
         ExerciseScaffold(title: vm.title, subtitle: vm.subtitle, onBack: vm.backTapped) {
-            // Positions below the heading come straight from the Figma frames:
-            // speech bubble at 14, hiding place standing on the hill (ground line at 414), buttons at 472.
             ZStack(alignment: .top) {
                 scene
                 bubble
@@ -25,8 +23,6 @@ struct ListenAndRespondView: View {
         .onDisappear { vm.stopAll() }
     }
 
-    // MARK: - Scene
-
     @ViewBuilder
     private var scene: some View {
         switch vm.story.hidingSpot {
@@ -35,15 +31,8 @@ struct ListenAndRespondView: View {
         }
     }
 
-    // MARK: Bush (Figma "Hiding spot / Bush")
-
-    /// The bush stands on the green hill of the background. It never moves while the
-    /// sound plays, so the child answers from what they heard, not from what they saw.
-    /// After the answer the animal rises up from behind it; on Next it just fades away.
     private var bushScene: some View {
         ZStack(alignment: .top) {
-            // Clipped just below the bush, so while the animal is still low
-            // it stays hidden behind the bush instead of showing underneath it.
             ZStack(alignment: .top) {
                 if let image = vm.revealImage {
                     Image(image)
@@ -52,8 +41,8 @@ struct ListenAndRespondView: View {
                         .frame(width: 170, height: 160, alignment: .bottom)
                         .padding(.top, 200)
                         .transition(.asymmetric(
-                            insertion: .offset(y: 120),     // starts hidden behind the bush, rises up
-                            removal: .opacity               // leaves without sliding back down
+                            insertion: .offset(y: 120),
+                            removal: .opacity
                         ))
                         .accessibilityLabel(vm.title)
                 }
@@ -69,23 +58,17 @@ struct ListenAndRespondView: View {
         .animation(.spring(duration: 0.5, bounce: 0.25), value: vm.revealImage)
     }
 
-    // MARK: House (Figma "Hiding spot / Front door")
-
-    /// The house stays the same while the sound plays. After the answer the picture
-    /// cross-fades to the doorbell ringing. On a silent round it stays the same.
     private var houseScene: some View {
         ZStack(alignment: .top) {
             Image(vm.houseImage)
-                .id(vm.houseImage)                  // a new picture fades in over the old one
+                .id(vm.houseImage)
                 .transition(.opacity)
-                .padding(.top, 174)                 // ground line of the house (240) sits at 414
+                .padding(.top, 174)
                 .accessibilityLabel(vm.phase == .reveal ? vm.title : "A house with a doorbell")
         }
         .frame(width: 362, alignment: .top)
         .animation(.easeInOut(duration: 0.35), value: vm.houseImage)
     }
-
-    // MARK: - Speech bubble (Figma "Encouragement")
 
     @ViewBuilder
     private var bubble: some View {
@@ -110,8 +93,6 @@ struct ListenAndRespondView: View {
             .shadow(color: Color(hex: 0x14334D, opacity: 0.14), radius: 12, y: 8)
         }
     }
-
-    // MARK: - Buttons (Figma "Actions")
 
     @ViewBuilder
     private var controls: some View {
@@ -159,9 +140,7 @@ struct ListenAndRespondView: View {
     }
 }
 
-/// Whole Detection flow in the canvas: Play → answer → Next → … → completion screen.
-/// Uses the real router stack so Next and Try Again work. The leave overlay is drawn by
-/// RootView, so run the app to see it.
+// Preview of the whole Detection flow.
 private struct DetectionFlowPreview: View {
     var exerciseId = "detection.hide-and-seek.animal"
     @State private var container = AppContainer.dummy(startPastOnboarding: true)

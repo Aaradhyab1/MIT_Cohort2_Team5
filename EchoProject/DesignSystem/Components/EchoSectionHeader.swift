@@ -1,18 +1,10 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Heading for a section of a scrolling screen: a title, an optional subtitle,
-/// and an optional trailing link such as "See all".
-///
-///     EchoSectionHeader(
-///         title: "Practise what you've learned",
-///         subtitle: "Replay games from Levels 1 and 2.",
-///         actionTitle: "See all",
-///         action: viewModel.showAll
-///     )
+// Section title with an optional subtitle and trailing action button.
 struct EchoSectionHeader: View {
     let title: String
     var subtitle: String? = nil
-    /// The link is shown only when both `actionTitle` and `action` are provided.
     var actionTitle: String? = nil
     var action: (() -> Void)? = nil
 
@@ -23,7 +15,7 @@ struct EchoSectionHeader: View {
                     .echoFont(.subheading, .semibold)
                     .foregroundStyle(EchoColor.textPrimary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.8)   // stays on one line on narrower phones
+                    .minimumScaleFactor(0.8)
                     .accessibilityAddTraits(.isHeader)
                 if let subtitle {
                     Text(subtitle)
@@ -35,7 +27,6 @@ struct EchoSectionHeader: View {
             }
             Spacer(minLength: EchoSpacing.s)
             if let actionTitle, let action {
-                // A chevron instead of "See all"; VoiceOver still reads `actionTitle`.
                 Button(action: action) {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 17, weight: .semibold))
@@ -45,7 +36,7 @@ struct EchoSectionHeader: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(actionTitle)
-                .padding(.trailing, -12)   // lines the chevron up with the content edge
+                .padding(.trailing, -12)
             }
         }
     }

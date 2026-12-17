@@ -1,13 +1,11 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// Dimmed screen with a frosted panel: title, subtitle and a ✕ button, then `content`.
-/// Shared by "Choose a starting level" and "The 4 levels". Tapping outside the panel closes it.
+// Dimmed backdrop and sheet used by the onboarding overlays; tapping outside closes it.
 struct OnboardingOverlay<Content: View>: View {
     let title: String
     let subtitle: String
     let onClose: () -> Void
-    /// Pinned panels stay at a fixed spot near the top and grow downward
-    /// (used when the content changes height, like the level dropdown).
     var pinnedToTop: Bool = false
     @ViewBuilder let content: () -> Content
 
@@ -15,7 +13,6 @@ struct OnboardingOverlay<Content: View>: View {
         let shape = RoundedRectangle(cornerRadius: 32, style: .continuous)
 
         ZStack {
-            // "Scrim (tap outside to close)". Hidden from VoiceOver: the ✕ button does the same.
             Button(action: onClose) {
                 EchoColor.scrim
             }
@@ -52,7 +49,7 @@ struct OnboardingOverlay<Content: View>: View {
                 content()
             }
             .frame(maxWidth: 354)
-            .clipShape(shape)   // scrolling content stays inside the rounded panel
+            .clipShape(shape)
             .background(EchoColor.overlaySheet, in: shape)
             .background(.ultraThinMaterial, in: shape)
             .overlay(shape.stroke(.white.opacity(0.95), lineWidth: 1))

@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// A list of everyday speaking wins, separated by inset hairlines.
+// Card listing recent speech highlights.
 struct SpeechMomentsCard: View {
     let moments: [ProgressSpeechMoment]
 

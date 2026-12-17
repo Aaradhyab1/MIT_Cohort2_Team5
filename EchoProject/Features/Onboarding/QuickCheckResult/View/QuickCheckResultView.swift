@@ -1,8 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Great start!": Leo and Echo celebrating, then the recommended starting level,
-/// lit step by step, and Continue to Home.
-/// Figma: Precoding_FINAL › 02 · Onboarding › "Assessment / Result reveal" and "Great start / Level 3".
+// Screen: "Great start!"; the steps light up to the recommended level, then Continue appears.
 struct QuickCheckResultView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var vm: QuickCheckResultViewModel
@@ -14,7 +13,6 @@ struct QuickCheckResultView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                // Figma: "Art · Duo · Celebrating", exported as one picture with its grass mound.
                 EchoAssetImage(name: "img_duo_celebrating")
                     .frame(width: 373, height: 259)
                     .padding(.top, 30)
@@ -60,7 +58,6 @@ struct QuickCheckResultView: View {
                 .buttonStyle(.echoPrimary)
                 .frame(maxWidth: EchoSize.buttonWidth)
                 .padding(.bottom, EchoSpacing.bottomAction)
-                // Fades and rises into place once the reveal finishes.
                 .opacity(vm.isContinueVisible ? 1 : 0)
                 .offset(y: vm.isContinueVisible || reduceMotion ? 0 : 18)
                 .disabled(!vm.isContinueVisible)

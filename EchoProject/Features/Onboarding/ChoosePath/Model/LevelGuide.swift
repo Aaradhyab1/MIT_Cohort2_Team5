@@ -1,17 +1,14 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Everything onboarding shows about one Listening level: the overview on
-/// Choose path, the custom level dropdown and the "The 4 levels" overlay.
-///
-/// The level's title comes from the content repository; the rest is onboarding
-/// copy taken from Figma (Precoding_FINAL › 02 · Onboarding).
+// Name and description of a level, for the overview grid and the level picker.
 struct LevelGuide: Identifiable, Hashable {
-    let number: Int             // 1…4
-    let title: String           // "Detection"
-    let summary: String         // "Notice when a sound is there"
-    let detail: String          // paragraph in "The 4 levels"
-    let example: String         // "Turning to look when a bell rings."
-    let symbol: String          // SF Symbol shown with the level
+    let number: Int
+    let title: String
+    let summary: String
+    let detail: String
+    let example: String
+    let symbol: String
 
     var id: Int { number }
 

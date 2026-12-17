@@ -1,9 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// ViewModel factories for Speaking — Conversation.
-///
-/// Every screen folder has its own factory file, so a teammate adding or changing a
-/// screen only edits files inside their own folder.
+// Builds the Conversation ViewModel with the content, recorder, speech recogniser, shared voice, progress and router.
 extension AppContainer {
     func makeConversationViewModel(exerciseId: String) -> ConversationViewModel {
         ConversationViewModel(exerciseId: exerciseId, content: content, recording: recording,

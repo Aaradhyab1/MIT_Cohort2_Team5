@@ -1,15 +1,9 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The "How to play" steps and item word shown on Before you start.
-///
-/// The copy depends only on the game template (ExerciseType), not on the single exercise,
-/// so every exercise of a type shares it. Kept here rather than in `Core/Models`
-/// so the frozen models do not change.
-///
-/// `TODO(copy)`: only the picture-choice text is taken from Figma
-/// ("Exercise intro — Before you start · Animals"). The rest follows the same voice
-/// and should be checked against the design.
+// The numbered How to play steps for each game type.
 struct ExerciseInstructions {
+    // One numbered step: a short title and a detail line.
     struct Step: Identifiable, Hashable {
         let number: Int
         let title: String
@@ -18,7 +12,6 @@ struct ExerciseInstructions {
     }
 
     let steps: [Step]
-    /// What one round is called on the meta pill, e.g. "10 sounds".
     let itemWord: String
 
     static func forType(_ type: ExerciseType) -> ExerciseInstructions {
@@ -74,7 +67,6 @@ struct ExerciseInstructions {
                 itemWord: "rounds"
             )
         case .listenAndRecord:
-            // Words; Sounds uses `forExercise`, which picks `soundSteps`.
             return ExerciseInstructions(
                 steps: makeSteps([
                     ("Listen first", "Tap play to hear the word."),
@@ -104,8 +96,6 @@ struct ExerciseInstructions {
         }
     }
 
-    /// The steps for one exercise. Same as `forType`, except Sounds, which shares its
-    /// template with Words but plays differently.
     static func forExercise(_ exercise: Exercise) -> ExerciseInstructions {
         if exercise.id == "conversation.doctor-visit" {
             return ExerciseInstructions(steps: doctorSteps, itemWord: "turns")
@@ -119,30 +109,24 @@ struct ExerciseInstructions {
         return forType(exercise.type)
     }
 
-    /// Doctor Visit: Mia is the doctor.
     private static let doctorSteps = makeSteps([
         ("Listen to the doctor", "Doctor Mia asks a question with 2 or 3 choices."),
         ("Say your choice", "The microphone turns on by itself."),
         ("Get your sticker", "Answer all her questions to finish.")
     ])
 
-    /// New Friend: Mia meets the child at the park.
     private static let newFriendSteps = makeSteps([
         ("Listen to your new friend", "Mia asks about you, with 2 or 3 choices."),
         ("Say your choice", "The microphone turns on by itself."),
         ("Make a plan", "Answer all her questions to plan your playdate.")
     ])
 
-    /// Every Sounds exercise: the sound-friend game with stars.
     private static let soundFriendSteps = makeSteps([
         ("Meet a sound friend", "Tap play to hear the sound your friend makes, like “mmm” for Cow."),
         ("Say it 3 times", "Tap the microphone and copy the sound. Each good try moves your friend one step closer to home."),
         ("Collect stars", "Every good try lights up a star. Bring all 3 friends home to finish.")
     ])
 
-    // MARK: - Helpers
-
-    /// Numbers the steps 1, 2, 3 in the order given.
     private static func makeSteps(_ pairs: [(String, String)]) -> [Step] {
         var steps: [Step] = []
         for (index, pair) in pairs.enumerated() {

@@ -1,29 +1,15 @@
+// Foundation: for URL, TimeInterval, DispatchQueue and Locale.
 import Foundation
+// AVFoundation: audio and speech, via AVAudioFile and AVAudioPCMBuffer.
 import AVFoundation
+// Accelerate: fast signal maths (vDSP) for analysing the recorded voice.
 import Accelerate
+// Speech: on-device speech recognition via SFSpeechRecognizer and SFSpeechURLRecognitionRequest.
 import Speech
+// os: OSAllocatedUnfairLock, a lock that is safe to use across threads.
 import os
 
-/// Checks the vowel in a recording by measuring its formants on the iPhone.
-///
-/// A vowel is shaped by the mouth, which boosts two bands of the voice: F1 (how open the
-/// mouth is) and F2 (how far forward the tongue is). "aaa" has a high F1, "eee" a very
-/// high F2, "ooo" a low F1 and F2. The service:
-/// 1. reads the recording (AVFoundation),
-/// 2. cuts it into 25 ms frames and keeps the voiced ones,
-/// 3. estimates F1 and F2 in each frame with linear prediction (Accelerate),
-/// 4. matches each frame to the nearest vowel on a chart of men's, women's and
-///    children's voices (Hillenbrand et al., 1995),
-/// 5. counts a try when the expected vowel family wins and lasts long enough.
-///
-/// Apple's speech recogniser is asked too, as a second opinion. It writes a held vowel in
-/// many ways ("a", "aa", "aaa", "Ah", "Ahh", "Uh"), so its text is never compared exactly:
-/// `VowelTranscript` collapses repeated letters and maps the result to a vowel family.
-/// - The recogniser heard the expected vowel: the try counts.
-/// - It heard a different vowel ("ee" for Plane): the try doesn't count.
-/// - It heard nothing useful (common for a lone vowel): the formant check decides.
-///
-/// Everything runs on the device; no audio leaves the phone.
+// Real vowel check: combines sound analysis with on-device speech recognition as a second opinion.
 @MainActor
 final class LiveVowelCheckService: VowelCheckService {
     func check(_ recording: RecordingResult, expecting ipa: String) async -> VowelCheck {
@@ -47,7 +33,6 @@ final class LiveVowelCheckService: VowelCheckService {
         return result
     }
 
-    /// The Sounds screen only asks for the microphone; ask for speech recognition once here.
     private static func askForSpeechPermissionIfNeeded() async {
         guard SFSpeechRecognizer.authorizationStatus() == .notDetermined else { return }
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
@@ -56,18 +41,14 @@ final class LiveVowelCheckService: VowelCheckService {
     }
 }
 
-/// Turns the recogniser's text for a held vowel into a vowel family, without exact matching.
+// Maps what the recogniser wrote ("aa", "ah") to a vowel family.
 nonisolated enum VowelTranscript {
-    /// Spellings the recogniser uses for each held vowel, after `normalize`.
     static let spellings: [String: Set<String>] = [
         "ɑ": ["a", "ah", "ha", "aha", "ar", "uh", "huh", "aw"],
         "u": ["o", "oh", "u", "wo", "who", "ou", "you", "yo", "ew"],
         "i": ["e", "ea", "he", "ye", "we", "me", "y"],
     ]
 
-    /// "Aaaa!" → "a", "Ahhh" → "ah", "OOOH" → "oh", "ee ee ee" → "e".
-    /// Lowercases, keeps letters only, and squeezes each run of the same letter to one,
-    /// so however long the child holds the sound, it reads the same.
     static func normalize(_ text: String) -> [String] {
         text.lowercased()
             .split(whereSeparator: { !$0.isLetter })
@@ -79,8 +60,6 @@ nonisolated enum VowelTranscript {
             .filter { !$0.isEmpty }
     }
 
-    /// The vowel family the text stands for, or nil if it isn't a held vowel
-    /// (a real word, or a mix of different vowels).
     static func family(of text: String) -> String? {
         let words = normalize(text)
         guard !words.isEmpty else { return nil }
@@ -89,7 +68,6 @@ nonisolated enum VowelTranscript {
         return only
     }
 
-    /// Combines the recogniser's guesses (best first) with the formant check.
     static func decide(formants: VowelCheck, transcripts: [String], target: String?) -> VowelCheck {
         guard let target else { return formants }
         let heardFamilies = transcripts.compactMap(family(of:))
@@ -103,12 +81,10 @@ nonisolated enum VowelTranscript {
     }
 }
 
-/// Runs Apple's speech recogniser on a finished recording, on the device when it can.
+// Runs on-device speech recognition on the recording.
 nonisolated enum VowelTranscriber {
-    /// Give up after this long; the formant check is enough on its own.
     static let timeout: TimeInterval = 2
 
-    /// Up to five guesses, best first. Empty if recognition isn't allowed or heard nothing.
     static func transcribe(url: URL) async -> [String] {
         guard SFSpeechRecognizer.authorizationStatus() == .authorized,
               let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "en-US")),
@@ -142,7 +118,7 @@ nonisolated enum VowelTranscriber {
     }
 }
 
-/// The formant chart and vowel families used by the check.
+// Reference vowel sounds to compare the child's voice against.
 nonisolated enum VowelFormants {
     nonisolated struct Prototype {
         let vowel: String
@@ -150,7 +126,6 @@ nonisolated enum VowelFormants {
         let f2: Double
     }
 
-    /// Average F1/F2 (Hz) for men, women and children (Hillenbrand et al., 1995).
     static let chart: [Prototype] = {
         let rows: [(String, [(Double, Double)])] = [
             ("i", [(342, 2322), (437, 2761), (452, 3081)]),
@@ -168,22 +143,17 @@ nonisolated enum VowelFormants {
         return rows.flatMap { vowel, voices in voices.map { Prototype(vowel: vowel, f1: $0.0, f2: $0.1) } }
     }()
 
-    /// Vowels close enough to count for each practised sound. Young children and
-    /// hearing-aid users don't hit the exact vowel, so neighbours count; the other
-    /// sounds' vowels never do (saying "eee" won't move Plane).
     static let families: [String: Set<String>] = [
         "ɑ": ["ɑ", "ʌ", "ɔ", "æ"],
         "u": ["u", "ʊ", "o"],
         "i": ["i", "ɪ", "e"],
     ]
 
-    /// "ɑː" → "ɑ". Nil if the sound isn't one of the practised vowels.
     static func family(of ipa: String) -> String? {
         let base = ipa.replacingOccurrences(of: "ː", with: "")
         return families.keys.first { families[$0]?.contains(base) == true }
     }
 
-    /// The nearest vowel on the chart, or nil when the frame is far from every vowel.
     static func nearestVowel(f1: Double, f2: Double, maxDistance: Double = 0.32) -> String? {
         var best: (vowel: String, distance: Double)?
         for p in chart {
@@ -195,17 +165,14 @@ nonisolated enum VowelFormants {
         return best.vowel
     }
 
-    /// Which practised family a vowel belongs to.
     static func familyOfVowel(_ vowel: String) -> String? {
         families.first { $0.value.contains(vowel) }?.key
     }
 }
 
-/// The signal processing, kept free of the main actor so it can run in the background.
+// Analyses the recording's sound to find which vowel was held.
 nonisolated enum VowelAnalyzer {
-    /// The expected vowel must last at least this long ...
     static let minimumMatchingSeconds = 0.25
-    /// ... and make up at least this share of the frames that sounded like any vowel.
     static let minimumShare = 0.5
 
     static func analyze(url: URL, target: String?) -> VowelCheck {
@@ -234,8 +201,6 @@ nonisolated enum VowelAnalyzer {
         return VowelCheck(isMatch: isMatch, heard: heard, matchingSeconds: matchingSeconds)
     }
 
-    // MARK: - Reading the file
-
     static func readMono(url: URL) -> ([Float], Double)? {
         guard let file = try? AVAudioFile(forReading: url),
               let buffer = AVAudioPCMBuffer(pcmFormat: file.processingFormat,
@@ -246,15 +211,11 @@ nonisolated enum VowelAnalyzer {
         return (samples, file.processingFormat.sampleRate)
     }
 
-    // MARK: - Formants
-
-    /// F1 and F2 for every voiced 25 ms frame (10 ms apart).
     static func formantTrack(_ samples: [Float], sampleRate: Double) -> [(Double, Double)] {
         let frameLength = Int(sampleRate * 0.025)
         let hop = Int(sampleRate * 0.010)
         guard samples.count > frameLength, frameLength > 0, hop > 0 else { return [] }
 
-        // Pre-emphasis lifts the higher formants so linear prediction sees them.
         var emphasized = [Float](repeating: 0, count: samples.count)
         emphasized[0] = samples[0]
         for i in 1..<samples.count { emphasized[i] = samples[i] - 0.97 * samples[i - 1] }
@@ -262,7 +223,6 @@ nonisolated enum VowelAnalyzer {
         var window = [Float](repeating: 0, count: frameLength)
         vDSP_hamm_window(&window, vDSP_Length(frameLength), 0)
 
-        // Loudness of each frame, to keep only the voiced ones.
         let starts = Array(stride(from: 0, to: samples.count - frameLength, by: hop))
         let loudness: [Float] = starts.map { start in
             var rms: Float = 0
@@ -289,7 +249,6 @@ nonisolated enum VowelAnalyzer {
         return track
     }
 
-    /// Voiced sounds cross zero rarely; hissy ones ("sss", breath) often.
     static func zeroCrossingRate(_ samples: [Float], start: Int, length: Int) -> Double {
         var crossings = 0
         for i in (start + 1)..<(start + length) where (samples[i] >= 0) != (samples[i - 1] >= 0) {
@@ -298,7 +257,6 @@ nonisolated enum VowelAnalyzer {
         return Double(crossings) / Double(length)
     }
 
-    /// Linear prediction coefficients (autocorrelation + Levinson–Durbin).
     static func linearPrediction(_ frame: [Float], order: Int) -> [Double]? {
         var r = [Double](repeating: 0, count: order + 1)
         frame.withUnsafeBufferPointer { p in
@@ -309,7 +267,7 @@ nonisolated enum VowelAnalyzer {
             }
         }
         guard r[0] > 1e-9 else { return nil }
-        r[0] *= 1.0001          // tiny noise floor keeps the solution stable
+        r[0] *= 1.0001
 
         var a = [Double](repeating: 0, count: order + 1)
         a[0] = 1
@@ -328,7 +286,6 @@ nonisolated enum VowelAnalyzer {
         return a
     }
 
-    /// The first two peaks of the vocal-tract envelope, between 200 and 4000 Hz.
     static func formants(lpc a: [Double], sampleRate: Double) -> (Double, Double)? {
         let step = 10.0
         let frequencies = Array(stride(from: 150.0, through: min(4200, sampleRate / 2 - 100), by: step))

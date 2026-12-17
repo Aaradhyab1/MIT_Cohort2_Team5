@@ -1,12 +1,12 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// Observation: @Observable, so SwiftUI redraws whenever this ViewModel's state changes.
 import Observation
 
-/// A named group of exercises inside a level, e.g. "Story Hide & Seek" in Detection.
-/// Shows one card per exercise with its progress, and opens the exercise on tap.
+// Lists one collection's exercises with their progress; tapping a card opens its How to play screen.
 @Observable
 @MainActor
 final class ExerciseCollectionViewModel {
-    /// Everything one card needs, already worked out, so the View only draws.
     struct Row: Identifiable {
         let id: String
         let title: String
@@ -19,7 +19,6 @@ final class ExerciseCollectionViewModel {
     }
 
     let title: String
-    /// Comprehension story pictures are bright and high-contrast, so they are softened.
     var softensArtwork: Bool { levelId == "listening.comprehension" }
     private let levelId: String
     private let content: any ContentRepository
@@ -40,7 +39,6 @@ final class ExerciseCollectionViewModel {
         self.router = router
     }
 
-    /// Computed each time, so the cards show new progress after an exercise is finished.
     var rows: [Row] {
         content.exercises(inLevel: levelId)
             .filter { $0.collection == title }
@@ -56,7 +54,6 @@ final class ExerciseCollectionViewModel {
             }
     }
 
-    /// Every exercise opens through the shared "Before you start" screen.
     func rowTapped(_ row: Row) {
         router.go(.beforeYouStart(exerciseId: row.id))
     }

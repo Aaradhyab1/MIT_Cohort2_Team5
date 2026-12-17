@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Exercises from Levels 1 and 2": compact cards that scroll sideways, edge to edge.
+// Swipeable cards of earlier exercises to review.
 struct ReviewCarousel: View {
     let groups: [PracticeGroup]
     let onSelect: (PracticeGroup) -> Void
@@ -20,6 +21,6 @@ struct ReviewCarousel: View {
         }
         .contentMargins(.horizontal, EchoSpacing.screenHorizontal, for: .scrollContent)
         .scrollIndicators(.hidden)
-        .scrollClipDisabled()   // card shadows aren't cut off
+        .scrollClipDisabled()
     }
 }

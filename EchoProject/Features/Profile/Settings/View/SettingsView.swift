@@ -1,7 +1,9 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
-import UIKit    // UIApplication.openSettingsURLString for the Microphone row
+// UIKit: for UIApplication (opening Settings).
+import UIKit
 
-/// Parent Settings screen (Figma: 15 · Profile & Settings › Settings).
+// Screen: Settings; toggles for reminders, sound and haptics, and a confirmed Reset progress.
 struct SettingsView: View {
     @State private var vm: SettingsViewModel
     @Environment(\.openURL) private var openURL
@@ -34,7 +36,6 @@ struct SettingsView: View {
                 }
 
                 ProfileSection(title: "Help") {
-                    // TODO: Help & support and Privacy policy pages aren't designed yet.
                     ProfileLinkRow(label: "Help & support") {}
                     ProfileLinkRow(label: "Privacy policy") {}
                     ProfileValueRow(label: "About Echo", value: vm.version)
@@ -59,7 +60,6 @@ struct SettingsView: View {
         }
     }
 
-    /// Microphone permission lives in the iPhone's Settings app.
     private func openAppSettings() {
         if let url = URL(string: UIApplication.openSettingsURLString) {
             openURL(url)

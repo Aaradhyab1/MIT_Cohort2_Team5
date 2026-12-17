@@ -1,11 +1,9 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// How one stop on the sound path looks.
+// How a stop on the path looks: waiting, reached with a star, or try again.
 enum PathStop: Equatable {
-    /// Not reached yet.
     case waiting
-    /// Reached with a good try: yellow star.
     case reached
-    /// The last try for this stop didn't count. Soft coral ring, never red.
     case tryAgain
 }

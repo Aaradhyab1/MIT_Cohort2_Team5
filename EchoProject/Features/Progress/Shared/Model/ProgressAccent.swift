@@ -1,6 +1,7 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// The soft colour family used for small icon tiles and word chips.
+// Colour theme for a progress card or chart.
 enum ProgressAccent: Hashable {
     case blue
     case green

@@ -1,7 +1,9 @@
+// Charts: draws the progress chart.
 import Charts
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// A donut chart (Swift Charts `SectorMark`) showing how far through the level the child is.
+// Ring showing progress through the current level.
 struct LevelRingChart: View {
     let completion: Double
     let tint: Color

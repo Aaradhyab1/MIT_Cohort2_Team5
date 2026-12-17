@@ -1,7 +1,11 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
+// Testing: Swift Testing's @Test and #expect for these unit tests.
 import Testing
+// EchoProject: @testable gives these tests access to the app's internal types.
 @testable import EchoProject
 
+// Live word alignment while reading.
 @MainActor
 struct ReadingTrackerTests {
     private let words = ["every", "morning", "i", "wake", "up", "early"]
@@ -21,7 +25,7 @@ struct ReadingTrackerTests {
 
         tracker.align(heard: "I brush my tooth")
 
-        #expect(tracker.isFinished)         // "tooth" is not "teeth", but reading goes on
+        #expect(tracker.isFinished)
         #expect(tracker.incorrect == [3])
         #expect(tracker.correctCount == 3)
     }
@@ -96,7 +100,7 @@ struct ReadingTrackerTests {
         var tracker = ReadingTracker(words: words)
         tracker.align(heard: "every morning I")
 
-        tracker.align(heard: "every")   // the recogniser changed its mind
+        tracker.align(heard: "every")
 
         #expect(tracker.position == 3)
     }
@@ -105,7 +109,6 @@ struct ReadingTrackerTests {
         var tracker = ReadingTracker(words: words)
         tracker.align(heard: "every morning")
 
-        // Everything heard in this passage: the first session, then the resumed one.
         tracker.align(heard: "every morning I wake up early")
 
         #expect(tracker.isFinished)
@@ -118,6 +121,7 @@ struct ReadingTrackerTests {
     }
 }
 
+// Building passages and word chips from items.
 @MainActor
 struct ReadingPassageTests {
     @Test func splitsTextIntoWordsWithSyllables() {
@@ -136,6 +140,7 @@ struct ReadingPassageTests {
     }
 }
 
+// Reading flow, pausing, finishing and saving progress.
 @MainActor
 struct SentencesPracticeViewModelTests {
     private func makeViewModel(
@@ -154,7 +159,6 @@ struct SentencesPracticeViewModelTests {
         )
     }
 
-    /// Waits until the pretend reader has finished the passage and its score shows.
     private func waitForPassage(_ vm: SentencesPracticeViewModel) async {
         for _ in 0..<200 where vm.result == nil {
             try? await Task.sleep(for: .milliseconds(10))
@@ -233,7 +237,6 @@ struct SentencesPracticeViewModelTests {
         let vm = makeViewModel()
 
         vm.didTapMicrophone()
-        // The pretend reader says every word with no gap; nothing should wait on a timer.
         for _ in 0..<20 where vm.result == nil { try? await Task.sleep(for: .milliseconds(10)) }
 
         #expect(vm.result != nil)
@@ -324,6 +327,7 @@ struct SentencesPracticeViewModelTests {
     }
 }
 
+// Accuracy scoring and result tiers.
 @MainActor
 struct ReadingAccuracyTests {
     private let expected = ["the", "little", "cat", "sleeps"]
@@ -381,11 +385,12 @@ struct ReadingAccuracyTests {
     }
 
     @Test func tryAgainIsOfferedBelowNinetyPercent() {
-        #expect(SentencesResult(correctWords: 17, totalWords: 20).tier.offersTryAgain)    // 85 %
-        #expect(!SentencesResult(correctWords: 18, totalWords: 20).tier.offersTryAgain)   // 90 %
+        #expect(SentencesResult(correctWords: 17, totalWords: 20).tier.offersTryAgain)
+        #expect(!SentencesResult(correctWords: 18, totalWords: 20).tier.offersTryAgain)
     }
 }
 
+// Recogniser words and their alternatives.
 @MainActor
 struct HeardWordTests {
     @Test func anAlternativeSpellingCountsAsHeard() {
@@ -404,10 +409,7 @@ struct HeardWordTests {
     }
 }
 
-// MARK: - Edge cases
-
-/// A reader the test drives step by step: what the recogniser "hears", when the child
-/// goes quiet, and how listening ends.
+// Test double that replays scripted heard words.
 @MainActor
 final class ScriptedReadAloudService: ReadAloudService {
     var allowsMicrophone = true
@@ -447,7 +449,6 @@ final class ScriptedReadAloudService: ReadAloudService {
         isListening = false
     }
 
-    /// Everything heard in this session so far, as the recogniser sends it.
     func hear(_ text: String) { onHeard?(HeardWord.words(in: text)) }
     func hear(_ words: [HeardWord]) { onHeard?(words) }
     func goQuiet(_ quiet: ReadAloudQuiet) { onQuiet?(quiet) }
@@ -458,9 +459,9 @@ final class ScriptedReadAloudService: ReadAloudService {
     }
 }
 
+// Tricky reading cases: skips, repeats, silences and interruptions.
 @MainActor
 struct SentencesEdgeCaseTests {
-    /// Short sentences, first passage: "I am hungry."
     private func makeViewModel(
         _ reader: ScriptedReadAloudService,
         exerciseId: String = "sentences.short-sentences"
@@ -476,7 +477,6 @@ struct SentencesEdgeCaseTests {
         )
     }
 
-    /// Taps the mic and waits until it is listening (permission is asked first).
     private func startReading(_ vm: SentencesPracticeViewModel) async {
         vm.didTapMicrophone()
         for _ in 0..<100 where vm.phase != .reading && vm.phase != .micDenied {
@@ -489,8 +489,6 @@ struct SentencesEdgeCaseTests {
         vm.highlight(for: vm.words[index])
     }
 
-    // Finishing
-
     @Test func readingEveryWordFinishesImmediately() async {
         let reader = ScriptedReadAloudService()
         let vm = makeViewModel(reader)
@@ -499,7 +497,7 @@ struct SentencesEdgeCaseTests {
         reader.hear("I am hungry")
 
         #expect(vm.result?.percent == 100)
-        #expect(reader.finishCount == 0)    // nothing to wait for
+        #expect(reader.finishCount == 0)
     }
 
     @Test func aWrongLastWordWaitsForThePauseNotForever() async {
@@ -508,11 +506,11 @@ struct SentencesEdgeCaseTests {
         await startReading(vm)
 
         reader.hear("I am angry")
-        #expect(vm.phase == .reading)                   // not finished early
+        #expect(vm.phase == .reading)
         #expect(highlight(vm, 2) == .incorrect)
 
-        reader.goQuiet(.pause)                          // the child stopped
-        #expect(reader.finishCount == 1)                // final words asked for now
+        reader.goQuiet(.pause)
+        #expect(reader.finishCount == 1)
         reader.end(.recognizerEnded)
 
         #expect(vm.result?.correctWords == 2)
@@ -520,7 +518,6 @@ struct SentencesEdgeCaseTests {
     }
 
     @Test func aWrongLastWordFinishesEvenIfNoPauseIsDetected() async {
-        // A noisy room: the microphone never reports a pause.
         let reader = ScriptedReadAloudService()
         let vm = makeViewModel(reader)
         await startReading(vm)
@@ -528,7 +525,7 @@ struct SentencesEdgeCaseTests {
         reader.hear("I am angry")
         try? await Task.sleep(for: .milliseconds(900))
 
-        #expect(reader.finishCount == 1)                // final words asked for
+        #expect(reader.finishCount == 1)
         reader.end(.recognizerEnded)
         #expect(vm.result?.correctWords == 2)
         #expect(vm.result?.totalWords == 3)
@@ -541,7 +538,7 @@ struct SentencesEdgeCaseTests {
 
         reader.hear("I am")
         try? await Task.sleep(for: .milliseconds(500))
-        #expect(reader.finishCount == 0)                // a breath before the last word
+        #expect(reader.finishCount == 0)
         try? await Task.sleep(for: .milliseconds(1800))
         #expect(reader.finishCount == 1)
         reader.end(.recognizerEnded)
@@ -554,7 +551,7 @@ struct SentencesEdgeCaseTests {
         await startReading(vm)
 
         reader.hear("I am angry")
-        reader.goQuiet(.pause)                          // asks for final words, which never come
+        reader.goQuiet(.pause)
         try? await Task.sleep(for: .milliseconds(2300))
 
         #expect(vm.result?.correctWords == 2)
@@ -579,7 +576,7 @@ struct SentencesEdgeCaseTests {
 
         reader.hear("I am angry")
         reader.goQuiet(.pause)
-        reader.hear("I am hungry")                      // the final result
+        reader.hear("I am hungry")
 
         #expect(vm.result?.percent == 100)
     }
@@ -657,12 +654,10 @@ struct SentencesEdgeCaseTests {
 
         reader.hear("I am angry")
         reader.goQuiet(.pause)
-        reader.end(.failed)                             // recogniser failed after finishing
+        reader.end(.failed)
 
         #expect(vm.result?.correctWords == 2)
     }
-
-    // Wrong, skipped, repeated and extra words
 
     @Test func aWrongFirstWordTurnsRedAndReadingGoesOn() async {
         let reader = ScriptedReadAloudService()
@@ -720,8 +715,6 @@ struct SentencesEdgeCaseTests {
         #expect(highlight(vm, teeth) == .read)
     }
 
-    // Pronunciation and spelling
-
     @Test func shortFormsAndSpellingsCount() async {
         let reader = ScriptedReadAloudService()
         let vm = makeViewModel(reader)
@@ -741,8 +734,6 @@ struct SentencesEdgeCaseTests {
 
         #expect(vm.result?.percent == 100)
     }
-
-    // Pauses, resuming and partial results
 
     @Test func pausingAndResumingKeepsProgress() async {
         let reader = ScriptedReadAloudService()
@@ -799,8 +790,6 @@ struct SentencesEdgeCaseTests {
         #expect(reader.lastExpected.hasPrefix("I wake up early."))
     }
 
-    // Silence, permissions, failures and interruptions
-
     @Test func silenceShowsNoSpeechAndNoScore() async {
         let reader = ScriptedReadAloudService()
         let vm = makeViewModel(reader)
@@ -853,7 +842,6 @@ struct SentencesEdgeCaseTests {
         reader.hear("I am")
 
         reader.end(.failed)
-        // No "I couldn't follow that": listening starts again from "hungry".
         #expect(vm.phase == .reading)
         #expect(vm.result == nil)
         #expect(reader.startCount == 2)
@@ -904,6 +892,7 @@ struct SentencesEdgeCaseTests {
     }
 }
 
+// Spelling variants, sound-alikes and joined or split words.
 @MainActor
 struct SpokenWordMatcherTests {
     @Test func spellingDifferencesMatch() {
@@ -933,6 +922,7 @@ struct SpokenWordMatcherTests {
     }
 }
 
+// Alignment across many reading variations.
 @MainActor
 struct ReadingTrackerVariationTests {
     @Test func compoundAndSpellingVariationsAllCount() {

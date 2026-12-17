@@ -1,6 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// "Right now" hero on a path screen: current level, a short note, a ring and a level chip.
+// Top card with the current level and its progress ring.
 struct LevelHeroCard: View {
     let track: ProgressTrack
     let level: ProgressLevel

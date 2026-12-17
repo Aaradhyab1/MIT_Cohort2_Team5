@@ -1,8 +1,8 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
+// Uses the rounds a game actually plays, for games that pick only some of their items.
 extension ExercisePlan {
-    /// The plan for the rounds the game actually plays. Some games don't play every item:
-    /// Words picks a few of its words each time, and Vowel sounds plays its sound friends.
     static func played(_ exercise: Exercise) -> ExercisePlan {
         let rounds: Int?
         if exercise.id == "sounds.vowel" {

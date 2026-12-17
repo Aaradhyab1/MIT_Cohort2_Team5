@@ -1,27 +1,17 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Everything that makes one conversation look and sound like its own place: who Mia is
-/// playing, the pictures behind the chat, and what she says at the end.
-/// The chat itself (questions, choices, checking) is the same for every conversation.
+// What makes one conversation its own place: who Mia plays, the backgrounds and the ending lines.
 struct ConversationScene: Hashable {
-    /// Who the child talks to, used in "Listen to the shopkeeper…".
     let partner: String
-    /// Name over the speech bubble, e.g. "SHOPKEEPER".
     let speakerLabel: String
-    /// Full-screen picture while the conversation is starting.
     let introBackground: String
-    /// Picture used when a turn has no picture of its own.
     let turnBackground: String
-    /// Empty version of the place, for the end screen.
     let endBackground: String
-    /// Big line on the end screen and the start of what Mia says last.
     let endTitle: String
-    /// Smaller line under it.
     let endLine: String
-    /// The ice cream shop builds a picture of the order on the counter; others show none.
     let showsOrderPicture: Bool
 
-    /// What Mia says after the last answer.
     var spokenEnding: String { "\(endTitle) \(endLine)" }
 
     static let iceCreamShop = ConversationScene(
@@ -57,7 +47,7 @@ struct ConversationScene: Hashable {
         showsOrderPicture: false
     )
 
-    /// The scene for one conversation exercise; the ice cream shop when the id is unknown.
+    // Picks the scene for an exercise id, falling back to the ice cream shop.
     static func forExercise(_ exerciseId: String) -> ConversationScene {
         switch exerciseId {
         case "conversation.doctor-visit": doctorVisit

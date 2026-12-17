@@ -1,14 +1,7 @@
+// SwiftUI: builds this file's views and layout.
 import SwiftUI
 
-/// The frame an exercise screen can sit in: landscape background, back button,
-/// centred title and the exercise's own content.
-///
-/// The back button should call a ViewModel method that runs `router.presentLeavePractice()`;
-/// RootView then shows the one shared "Leave this practice?" overlay.
-///
-///     ExerciseScaffold(title: "Did you hear it?", onBack: vm.backTapped) {
-///         // exercise content
-///     }
+// Reusable exercise layout: back button, centred title and subtitle, then the exercise content.
 struct ExerciseScaffold<Content: View>: View {
     let title: String
     var subtitle: String? = nil

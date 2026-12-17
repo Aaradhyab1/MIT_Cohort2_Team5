@@ -1,24 +1,14 @@
+// Foundation: Apple's base library of common types and utilities.
 import Foundation
 
-/// Hardcoded sample data for the clickable build (no database or backend yet).
-///
-/// Rules:
-/// - Only repositories read `DummyData`. Views and ViewModels never do
-///   (scripts/check-mvvm.sh fails the PR if they do).
-/// - Copy titles, counts and text from PRECODING so screens match the prototype.
-///   Lines marked `TODO(copy)` still need the exact prototype wording.
-/// - Asset names ("img_…", "snd_…", "level_…", "ex_…") are the contract with the
-///   illustrators: add art to Assets.xcassets under these names and it appears
-///   with no code change.
+// Hardcoded sample content for this release; only repositories read it, never Views or ViewModels.
 enum DummyData {
     static let levels: [Level] = listeningLevels + speakingLevels
     static let exercises: [Exercise] = listeningExercises + speakingExercises
 }
 
-// MARK: - Item builders shared by the content files
-
+// Small builders that turn plain values into ExerciseItems for each game type.
 extension DummyData {
-    /// Detection: play a sound, ask "Did you hear it?".
     static func listenItem(_ id: String, sound: String) -> ExerciseItem {
         ExerciseItem(
             id: id,
@@ -28,7 +18,6 @@ extension DummyData {
         )
     }
 
-    /// Differentiation: Mia, Leo and Zoe each make a sound; one is different.
     static func oddOneOutItem(_ id: String, prompt: String, odd: EchoCharacter) -> ExerciseItem {
         let friends: [EchoCharacter] = [.mia, .leo, .zoe]
         return ExerciseItem(
@@ -46,11 +35,8 @@ extension DummyData {
         )
     }
 
-    /// Identification: hear a word, pick it from four pictures.
-    /// Each option plays Resources/Audio/<id>.mp3; `sounds` renames a file when it differs
-    /// from the option ("drums" plays drum.mp3). The item's audio is the answer's sound.
     static func pictureItem(_ id: String, answer: String, choices: [String],
-                            prompt: String = "Which one did you hear?",   // TODO(copy)
+                            prompt: String = "Which one did you hear?",
                             sounds: [String: String] = [:]) -> ExerciseItem {
         ExerciseItem(
             id: id,
@@ -63,11 +49,10 @@ extension DummyData {
         )
     }
 
-    /// Speaking: the model sound or word the child listens to, then records.
     static func recordItem(_ id: String, text: String) -> ExerciseItem {
         ExerciseItem(
             id: id,
-            prompt: "Listen, then say it",               // TODO(copy)
+            prompt: "Listen, then say it",
             audio: "snd_\(id)",
             image: "img_\(id)",
             text: text,
